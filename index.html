@@ -1259,6 +1259,17 @@ body { background:radial-gradient(ellipse at 8% 12%,rgba(255,225,233,.55),transp
         @keyframes subhaShimmer { 0%,55% {left:-40%;opacity:0} 65% {opacity:1} 100% {left:130%;opacity:0} }
         @keyframes subhaSoftPulse { 0%,100% {box-shadow:0 2px 8px rgba(255,111,97,.22)} 50% {box-shadow:0 4px 18px rgba(255,111,97,.4)} }
         @media (prefers-reduced-motion:reduce) { *,*::before,*::after {animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important} }
+
+        /* Subha Medical admin/product editor finishing touches */
+        @keyframes subhaAdminGlow { 0%,100%{box-shadow:0 8px 22px rgba(201,31,69,.07)} 50%{box-shadow:0 12px 30px rgba(201,31,69,.15)} }
+        @keyframes subhaPhotoIn { from{opacity:0;transform:translateY(8px) scale(.97)} to{opacity:1;transform:translateY(0) scale(1)} }
+        #adm-prod-image-preview > div { animation:subhaPhotoIn .28s ease both; transition:transform .2s ease,box-shadow .2s ease; }
+        #adm-prod-image-preview > div:hover { transform:translateY(-3px); box-shadow:0 8px 18px rgba(201,31,69,.12); }
+        #adm-prod-upload-progress { animation:subhaAdminGlow 3.5s ease-in-out infinite; }
+        .admin-tab,.primary-btn,.secondary-btn,.danger-btn { transition:transform .2s ease,box-shadow .2s ease,filter .2s ease; }
+        .admin-tab:active,.primary-btn:active,.secondary-btn:active { transform:scale(.97); }
+        .panel-card { box-shadow:0 8px 24px rgba(15,23,42,.055); }
+        @media(prefers-reduced-motion:reduce){#adm-prod-image-preview > div,#adm-prod-upload-progress{animation:none!important;}}
 </style>
  </head>
  <body>
@@ -1674,7 +1685,7 @@ body { background:radial-gradient(ellipse at 8% 12%,rgba(255,225,233,.55),transp
         <label class="form-label">Stock Quantity *</label> <input type="number" id="adm-prod-stock" class="form-control" placeholder="e.g. 50">
        </div>
        <div>
-        <label class="form-label">Product Image (upload from device)</label> <input type="file" id="adm-prod-image-file" class="form-control" accept="image/*,.jpg,.jpeg,.png,.webp,.avif" multiple> <small class="muted">Choose several photos at once. The first photo becomes the main image; the rest appear as selectable gallery thumbnails on the product card.</small>
+        <label class="form-label">Product Image (upload from device)</label> <input type="file" id="adm-prod-image-file" class="form-control" accept="image/*,.jpg,.jpeg,.png,.webp,.avif" multiple onchange="previewSelectedProductImages()"> <small class="muted">Choose several photos, then tap “Make main photo” on the picture you want customers to see first. Other photos remain in the gallery.</small>
         <div id="adm-prod-image-preview" aria-live="polite" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;"></div>
         <input type="url" id="adm-prod-img" class="form-control hidden" aria-hidden="true" tabindex="-1">
        </div>
@@ -2008,7 +2019,11 @@ body { background:radial-gradient(ellipse at 8% 12%,rgba(255,225,233,.55),transp
             p.salt = p.salt || p.generic_name || p.composition || p.active_ingredient || '';
             p.brand = p.brand || p.manufacturer || p.company || '';
             p.uses = p.uses || p.usage || p.indications || p.description || '';
-            p.category = p.category || p.category_name || 'General';
+            const primaryCategory = String(p.category || '').trim();
+            const alternateCategory = String(p.category_name || '').trim();
+            p.category = (!primaryCategory || /^(all|all items)$/i.test(primaryCategory)) && alternateCategory
+                ? alternateCategory
+                : (primaryCategory || alternateCategory || 'General');
             p.price = Number(p.price ?? p.selling_price ?? p.sale_price ?? p.offer_price ?? 0);
             p.mrp = Number(p.mrp ?? p.mrp_price ?? p.price ?? p.selling_price ?? 0);
             p.stock = Number(p.stock ?? p.quantity ?? p.qty ?? 0);
@@ -2884,7 +2899,21 @@ body { background-color:#f7f8fb; }
                 });
                 wrap.innerHTML = html;
  
-                selectEl.innerHTML = categories.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+                if (selectEl) {
+                    const previousValue = selectEl.value;
+                    selectEl.innerHTML = '';
+                    categories.forEach(c => {
+                        const option = document.createElement('option');
+                        option.value = String(c.name || '').trim();
+                        option.textContent = String(c.name || '').trim();
+                        selectEl.appendChild(option);
+                    });
+                    if (categories.some(c => String(c.name || '').trim() === previousValue)) {
+                        selectEl.value = previousValue;
+                    } else if (categories.length) {
+                        selectEl.selectedIndex = 0;
+                    }
+                }
             }
  
             const admList = document.getElementById('adm-categories-list');
@@ -3603,39 +3632,60 @@ body { background-color:#f7f8fb; }
             const video=document.createElement('video');video.src=URL.createObjectURL(file);video.controls=true;video.playsInline=true;video.style.cssText='width:100%;max-width:320px;max-height:180px;background:#111;border-radius:8px;';target.appendChild(video);
         }
  
+        // The selected photo is always moved to position zero before upload/save.
+        window.subhaMainPhotoIndex = 0;
         function renderAdminProductImagePreview(urls) {
             const box = document.getElementById('adm-prod-image-preview');
             if (!box) return;
             box.innerHTML = '';
-            (urls || []).filter(Boolean).forEach((url, index) => {
+            const list = (urls || []).filter(Boolean);
+            if (!list.length) return;
+            if (window.subhaMainPhotoIndex >= list.length) window.subhaMainPhotoIndex = 0;
+            list.forEach((url, index) => {
                 const wrap = document.createElement('div');
-                wrap.style.cssText = 'width:68px;text-align:center;font-size:10px;color:var(--text-light);';
+                wrap.style.cssText = 'width:92px;text-align:center;font-size:10px;color:var(--text-light);padding:5px;border:1px solid ' + (index === window.subhaMainPhotoIndex ? 'var(--brand)' : 'var(--border-color)') + ';border-radius:12px;background:' + (index === window.subhaMainPhotoIndex ? 'var(--brand-light)' : 'var(--card-bg)') + ';';
                 const img = document.createElement('img');
                 img.src = url;
                 img.alt = `Product photo ${index + 1}`;
-                img.style.cssText = 'width:64px;height:64px;object-fit:contain;background:#fff;border:1px solid var(--border-color);border-radius:8px;';
+                img.style.cssText = 'width:78px;height:72px;object-fit:contain;background:#fff;border:1px solid var(--border-color);border-radius:9px;margin:0 auto 5px;';
                 img.onerror = () => wrap.remove();
                 const caption = document.createElement('div');
-                caption.textContent = index === 0 ? 'Main photo' : `Photo ${index + 1}`;
-                wrap.append(img, caption);
+                caption.textContent = index === window.subhaMainPhotoIndex ? '★ Main photo' : `Photo ${index + 1}`;
+                caption.style.cssText = 'font-weight:800;margin-bottom:5px;';
+                const choose = document.createElement('button');
+                choose.type = 'button';
+                choose.textContent = index === window.subhaMainPhotoIndex ? 'Selected first' : 'Make main photo';
+                choose.disabled = index === window.subhaMainPhotoIndex;
+                choose.style.cssText = 'width:100%;padding:5px 3px;border:1px solid var(--brand);border-radius:7px;background:' + (choose.disabled ? 'var(--brand)' : 'var(--card-bg)') + ';color:' + (choose.disabled ? '#fff' : 'var(--brand)') + ';font-size:9px;font-weight:800;';
+                choose.onclick = () => {
+                    window.subhaMainPhotoIndex = index;
+                    renderAdminProductImagePreview(list);
+                };
+                wrap.append(img, caption, choose);
                 box.appendChild(wrap);
             });
         }
- 
+
         function previewSelectedProductImages() {
             const input = document.getElementById('adm-prod-image-file');
             const files = Array.from(input?.files || []);
-            if (!files.length) return;
+            if (!files.length) {
+                window.subhaMainPhotoIndex = 0;
+                renderAdminProductImagePreview([]);
+                return;
+            }
             const invalid = files.find(file => !['image/jpeg','image/png','image/webp','image/avif'].includes(file.type) || file.size > 8 * 1024 * 1024);
             if (invalid) {
                 input.value = '';
+                window.subhaMainPhotoIndex = 0;
                 renderAdminProductImagePreview([]);
                 return showToast('Choose JPG, PNG, WEBP or AVIF photos, each 8 MB or smaller.', 'error');
             }
+            window.subhaMainPhotoIndex = 0;
             renderAdminProductImagePreview(files.map(file => URL.createObjectURL(file)));
-            showToast(`${files.length} product photo(s) selected. They will upload when you save the medicine.`, 'success');
+            showToast(`${files.length} product photo(s) selected. Choose which photo should appear first, then save the medicine.`, 'success');
         }
- 
+
         function updateProductUploadProgress(percent, title, detail, stage) {
             const box=document.getElementById('adm-prod-upload-progress');
             const fill=document.getElementById('adm-prod-progress-fill');
@@ -3660,7 +3710,9 @@ body { background-color:#f7f8fb; }
             const salt = document.getElementById('adm-prod-salt').value.trim();
             const brand = document.getElementById('adm-prod-brand').value.trim();
             const uses = document.getElementById('adm-prod-uses')?.value.trim() || '';
-            const category = document.getElementById('adm-prod-cat').value || 'General';
+            const categorySelect = document.getElementById('adm-prod-cat');
+            const category = String(categorySelect?.selectedOptions?.[0]?.value || categorySelect?.value || '').trim();
+            const selectedCategoryRecord = categories.find(c => String(c.name || '').trim() === category);
             const batch = document.getElementById('adm-prod-batch').value.trim().toUpperCase();
             const expiry = document.getElementById('adm-prod-expiry').value.trim();
             const mrp = parseFloat(document.getElementById('adm-prod-mrp').value) || 0;
@@ -3669,11 +3721,18 @@ body { background-color:#f7f8fb; }
             const searchKeywords = document.getElementById('adm-prod-search-keywords')?.value.trim() || '';
             let image = document.getElementById('adm-prod-img').value.trim();
             let video = document.getElementById('adm-prod-video').value.trim();
-            const imageFiles = Array.from(document.getElementById('adm-prod-image-file')?.files || []);
+            let imageFiles = Array.from(document.getElementById('adm-prod-image-file')?.files || []);
             const existingProduct = products.find(p => String(p.id) === String(id));
             let images = Array.isArray(existingProduct?.images) ? [...existingProduct.images] : (existingProduct?.image ? [existingProduct.image] : (image ? [image] : []));
+            if (imageFiles.length && window.subhaMainPhotoIndex > 0 && window.subhaMainPhotoIndex < imageFiles.length) {
+                imageFiles = [imageFiles[window.subhaMainPhotoIndex], ...imageFiles.filter((_, i) => i !== window.subhaMainPhotoIndex)];
+            } else if (!imageFiles.length && images.length && window.subhaMainPhotoIndex > 0 && window.subhaMainPhotoIndex < images.length) {
+                images = [images[window.subhaMainPhotoIndex], ...images.filter((_, i) => i !== window.subhaMainPhotoIndex)];
+                image = images[0];
+            }
             const videoFile = document.getElementById('adm-prod-video-file')?.files?.[0];
             if (!name || price <= 0) {finish();return showToast('Please enter Medicine Name and valid Price', 'error');}
+            if (!category || /^(all|all items)$/i.test(category)) {finish();return showToast('Please select a valid product category (for example, Vitamin Care).', 'error');}
             if (existingProduct && Number(existingProduct.stock || 0) !== stock) {
                 const confirmed = window.confirm(`Overwrite stock for ${name}?\nCurrent stock: ${Number(existingProduct.stock || 0)}\nNew stock: ${stock}\n\nThis will replace the current quantity in the cloud.`);
                 if (!confirmed) {finish();return showToast('Product save cancelled. Existing stock was not changed.', 'error');}
@@ -3690,14 +3749,14 @@ body { background-color:#f7f8fb; }
                     catch(err){updateProductUploadProgress((completedUploads/totalUploads)*75,'Photo upload failed',err.message||'Check internet and Storage permissions.',0);throw new Error((err.message||'Photo upload failed')+'. Product stock was not saved.');}
                     completedUploads++;updateProductUploadProgress((completedUploads/totalUploads)*75,'Photos uploaded',`${completedUploads} of ${totalUploads} file(s) uploaded`,0);
                 }
-                images=uploadedImages;image=uploadedImages[0]||image;renderAdminProductImagePreview(images);
+                images=uploadedImages;image=uploadedImages[0]||image;window.subhaMainPhotoIndex=0;renderAdminProductImagePreview(images);
             }
             if (!images.length && image) images=[image];
             if(videoFile){let current=0;try{video=await subhaUploadStorage(videoFile,PRODUCT_VIDEO_BUCKET,'videos','video',(percent)=>{current=percent;updateProductUploadProgress(((completedUploads+current/100)/totalUploads)*75,'Uploading product video',`${percent}% uploaded`,0);});completedUploads++;}catch(err){updateProductUploadProgress(0,'Video upload failed',err.message||'Product not saved.',0);throw err;}}
             const rx=document.getElementById('adm-prod-rx').checked;
             const featured=document.getElementById('adm-prod-featured').checked;
             const gallery=images.length?images:(existingProduct?.images||(image?[image]:[]));
-            const item={id,name,salt,generic_name:salt,brand,manufacturer:brand,uses,usage:uses,indications:uses,description:uses,category,category_name:category,batch,batch_number:batch,expiry,expiry_date:expiry,mrp:mrp||price,price,selling_price:price,stock,image,image_url:image,images:gallery,video,video_url:video,search_keywords:searchKeywords,rx,featured,updated_at:new Date().toISOString()};
+            const item={id,name,salt,generic_name:salt,brand,manufacturer:brand,uses,usage:uses,indications:uses,description:uses,category,category_name:category,...(selectedCategoryRecord?.id?{category_id:selectedCategoryRecord.id}:{}),batch,batch_number:batch,expiry,expiry_date:expiry,mrp:mrp||price,price,selling_price:price,stock,image,image_url:image,images:gallery,video,video_url:video,search_keywords:searchKeywords,rx,featured,updated_at:new Date().toISOString()};
             updateProductUploadProgress(82,'Saving medicine and stock','Sending product details to the database…',1);
             if(supabaseClient){
                 const result=await upsertWithSchemaFallback('subha_products',item);
@@ -3741,7 +3800,10 @@ body { background-color:#f7f8fb; }
             document.getElementById('adm-prod-video').value = p.video || '';
             document.getElementById('adm-prod-image-file').value = '';
             document.getElementById('adm-prod-video-file').value = '';
-            renderAdminProductImagePreview(getProductGalleryImages(p));
+            const editGallery = getProductGalleryImages(p);
+            const currentMain = p.image || editGallery[0] || '';
+            window.subhaMainPhotoIndex = Math.max(0, editGallery.indexOf(currentMain));
+            renderAdminProductImagePreview(editGallery);
             document.getElementById('adm-prod-rx').checked = !!p.rx;
             document.getElementById('adm-prod-featured').checked = !!p.featured;
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3763,6 +3825,9 @@ body { background-color:#f7f8fb; }
             });
             document.getElementById('adm-prod-image-file').value = '';
             document.getElementById('adm-prod-video-file').value = '';
+            window.subhaMainPhotoIndex = 0;
+            const photoPreview = document.getElementById('adm-prod-image-preview');
+            if (photoPreview) photoPreview.innerHTML = '';
             document.getElementById('adm-prod-rx').checked = false;
             document.getElementById('adm-prod-featured').checked = true;
         }
