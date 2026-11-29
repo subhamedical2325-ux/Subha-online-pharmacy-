@@ -1229,6 +1229,13 @@ body { background:radial-gradient(ellipse at 8% 12%,rgba(255,225,233,.55),transp
 }
 
 
+
+        .adm-stock-alert{display:flex;align-items:flex-start;gap:12px;margin:0 0 14px;padding:13px 15px;border:1px solid rgba(220,38,38,.25);border-radius:16px;background:linear-gradient(120deg,rgba(254,226,226,.95),rgba(255,247,237,.96));color:#991b1b;box-shadow:0 8px 22px rgba(185,28,28,.08);animation:admStockAlertIn .4s ease both;position:relative;overflow:hidden}
+        .adm-stock-alert:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(#ef4444,#f97316)}
+        .adm-stock-alert-icon{width:36px;height:36px;flex:0 0 36px;border-radius:12px;display:grid;place-items:center;background:#fee2e2;color:#b91c1c;font-size:20px;animation:admStockAlertPulse 1.8s ease-in-out infinite}
+        .adm-stock-alert strong{display:block;font-size:13px;font-weight:900}.adm-stock-alert small{display:block;margin-top:4px;font-size:12px;line-height:1.5;color:#7f1d1d}.adm-stock-alert .adm-stock-alert-action{margin-left:auto;flex:0 0 auto;border:1px solid rgba(185,28,28,.25);border-radius:10px;padding:7px 10px;background:#fff;color:#991b1b;font-size:11px;font-weight:800}
+        @keyframes admStockAlertIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}@keyframes admStockAlertPulse{50%{transform:scale(1.08);box-shadow:0 0 0 6px rgba(239,68,68,.08)}}
+        @media(prefers-reduced-motion:reduce){.adm-stock-alert,.adm-stock-alert-icon{animation:none!important}}
         .stock-upload-progress{margin-top:14px;padding:14px;border:1px solid rgba(26,171,42,.25);border-radius:18px;background:linear-gradient(135deg,rgba(26,171,42,.09),rgba(59,130,246,.07),rgba(255,184,0,.08));box-shadow:0 10px 28px rgba(15,23,42,.08);animation:fadeInUp .35s ease both;overflow:hidden;position:relative}
         .stock-upload-progress:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.35) 48%,transparent 70%);transform:translateX(-110%);animation:stockShine 2.8s ease-in-out infinite}
         .stock-progress-top{display:flex;align-items:center;gap:10px;position:relative;z-index:1}.stock-progress-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(135deg,#16a34a,#0ea5e9);color:#fff;font-size:20px;box-shadow:0 5px 14px rgba(14,165,90,.22);animation:stockPulse 1.8s ease-in-out infinite}
@@ -1270,6 +1277,25 @@ body { background:radial-gradient(ellipse at 8% 12%,rgba(255,225,233,.55),transp
         .admin-tab:active,.primary-btn:active,.secondary-btn:active { transform:scale(.97); }
         .panel-card { box-shadow:0 8px 24px rgba(15,23,42,.055); }
         @media(prefers-reduced-motion:reduce){#adm-prod-image-preview > div,#adm-prod-upload-progress{animation:none!important;}}
+
+/* Admin workspace: remove customer storefront navigation while managing products */
+body.admin-view .navbar,
+body.admin-view .moving-ticker-wrap,
+body.admin-view .bottom-nav { display:none !important; }
+body.admin-view main.container-max { padding-top: max(12px, env(safe-area-inset-top)); padding-bottom: 28px; }
+body.admin-view #view-admin { animation: adminWorkspaceIn .38s cubic-bezier(.2,.75,.25,1) both; }
+body.admin-view #view-admin .section-header { padding: 15px 16px; border-radius: 18px; background: linear-gradient(120deg, rgba(0,137,128,.12), rgba(30,136,229,.08), rgba(255,255,255,.9)); border: 1px solid rgba(0,137,128,.14); box-shadow: 0 8px 24px rgba(15,50,70,.07); }
+body.admin-view #view-admin .admin-tabs { gap: 9px; padding: 8px 2px 14px; }
+body.admin-view #view-admin .admin-tab { transition: transform .22s ease, box-shadow .22s ease, background .22s ease; }
+body.admin-view #view-admin .admin-tab:hover, body.admin-view #view-admin .admin-tab.active { transform: translateY(-2px); box-shadow: 0 7px 18px rgba(0,137,128,.15); }
+body.admin-view #view-admin .panel-card { border: 1px solid rgba(15,80,90,.10); box-shadow: 0 9px 26px rgba(18,45,65,.07); transition: box-shadow .25s ease, transform .25s ease; }
+body.admin-view #view-admin .form-control:focus, body.admin-view #view-admin select:focus { border-color: #078f87 !important; box-shadow: 0 0 0 4px rgba(0,150,136,.13) !important; outline: none; }
+body.admin-view #view-admin button { transition: transform .18s ease, box-shadow .18s ease, filter .18s ease; }
+body.admin-view #view-admin button:active { transform: scale(.97); }
+@keyframes adminWorkspaceIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+@keyframes subhaOrderFade { from { opacity:0; } to { opacity:1; } }
+@keyframes subhaOrderPop { from { opacity:0; transform:translateY(18px) scale(.96); } to { opacity:1; transform:translateY(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) { body.admin-view #view-admin, body.admin-view #view-admin * { animation:none !important; transition:none !important; } }
 </style>
  </head>
  <body>
@@ -1711,6 +1737,12 @@ body { background:radial-gradient(ellipse at 8% 12%,rgba(255,225,233,.55),transp
      </div>
      <div class="panel-card" style="overflow-x: auto;">
       <h4 style="margin: 0 0 10px;">Live Inventory (<span id="adm-inv-count">0</span> Products • Auto-Deducts on Order)</h4>
+      <div id="adm-out-stock-alert" class="adm-stock-alert" role="status" aria-live="polite" style="display:none;"></div>
+      <div class="admin-inventory-search" style="display:flex;gap:8px;align-items:center;margin:0 0 12px;max-width:560px;">
+       <input type="search" id="adm-inv-search" class="form-control" placeholder="Search product by medicine name…" aria-label="Search inventory by product name" oninput="renderAdminInventory()">
+       <button type="button" class="secondary-btn" onclick="document.getElementById('adm-inv-search').value='';renderAdminInventory();" style="white-space:nowrap;">Clear</button>
+      </div>
+      <div id="adm-inv-search-status" class="muted" aria-live="polite" style="font-size:12px;margin:-4px 0 8px;"></div>
       <table class="admin-table">
        <thead>
         <tr>
@@ -2718,6 +2750,48 @@ body { background-color:#f7f8fb; }
             } catch (err) { showToast(err?.message || 'Could not enable notifications.', 'error'); }
         }
  
+        function showAdminNewOrderPopup(order) {
+            if (!appCurrentUser?.isAdmin || !order) return;
+            const old = document.getElementById('subha-new-order-popup');
+            if (old) old.remove();
+            const overlay = document.createElement('div');
+            overlay.id = 'subha-new-order-popup';
+            overlay.setAttribute('role', 'dialog');
+            overlay.setAttribute('aria-modal', 'true');
+            overlay.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(8,24,36,.62);display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(7px);animation:subhaOrderFade .22s ease;';
+            const card = document.createElement('div');
+            card.style.cssText = 'width:min(440px,100%);background:linear-gradient(145deg,#fff,#f1fffc);border:1px solid rgba(0,137,128,.22);border-radius:24px;padding:24px;box-shadow:0 24px 70px rgba(0,40,50,.3);text-align:center;animation:subhaOrderPop .28s cubic-bezier(.2,.8,.2,1);';
+            const icon = document.createElement('div');
+            icon.textContent = '🛍️';
+            icon.style.cssText = 'width:76px;height:76px;margin:0 auto 12px;border-radius:24px;display:grid;place-items:center;font-size:38px;background:linear-gradient(135deg,#d9fff5,#b8f2e7);box-shadow:0 8px 24px rgba(0,137,128,.16);';
+            const heading = document.createElement('h2');
+            heading.textContent = 'New Customer Order!';
+            heading.style.cssText = 'margin:0 0 8px;color:#087f78;font-size:23px;font-weight:850;';
+            const sub = document.createElement('p');
+            sub.textContent = 'A customer has successfully placed an order.';
+            sub.style.cssText = 'margin:0 0 16px;color:#52616b;font-size:14px;';
+            const details = document.createElement('div');
+            details.style.cssText = 'background:#f5faf9;border:1px solid #dceeea;border-radius:15px;padding:13px;text-align:left;line-height:1.8;color:#263b42;font-size:14px;';
+            const orderId = document.createElement('div'); orderId.textContent = `Order ID: #${order.id}`;
+            const customer = document.createElement('div'); customer.textContent = `Customer: ${order.customer_name || 'Customer'}`;
+            const phone = document.createElement('div'); phone.textContent = `Phone: ${order.customer_phone || 'Not provided'}`;
+            const total = document.createElement('div'); total.textContent = `Order Total: ₹${Number(order.total || order.total_amount || 0).toFixed(2)}`; total.style.fontWeight = '800';
+            details.append(orderId, customer, phone, total);
+            const actions = document.createElement('div');
+            actions.style.cssText = 'display:flex;gap:10px;margin-top:19px;';
+            const view = document.createElement('button'); view.type='button'; view.textContent='View Order';
+            view.style.cssText = 'flex:1;border:0;border-radius:12px;padding:13px 10px;background:linear-gradient(135deg,#078f87,#06a99b);color:#fff;font-weight:800;font-size:14px;box-shadow:0 7px 18px rgba(0,137,128,.22);';
+            view.onclick = () => { overlay.remove(); switchView('admin'); const tabBtn=document.querySelectorAll('.admin-tab')[3]; if(tabBtn) openAdminTab('tab-orders',tabBtn); };
+            const close = document.createElement('button'); close.type='button'; close.textContent='Later';
+            close.style.cssText = 'border:1px solid #d7e4e1;border-radius:12px;padding:13px 18px;background:#fff;color:#40545a;font-weight:700;';
+            close.onclick = () => overlay.remove();
+            actions.append(view, close);
+            card.append(icon, heading, sub, details, actions);
+            overlay.append(card);
+            overlay.addEventListener('click', e => { if (e.target === overlay) overlay.remove(); });
+            document.body.append(overlay);
+        }
+
         let subhaOrderRealtimeChannel = null;
         function setupSubhaOrderRealtime() {
             if (!supabaseClient || !appCurrentUser?.id || subhaOrderRealtimeChannel) return;
@@ -2731,6 +2805,7 @@ body { background-color:#f7f8fb; }
                     const title = `New order received – #${freshOrder.id}`;
                     const body = `${freshOrder.customer_name || 'Customer'} • ₹${Number(freshOrder.total || freshOrder.total_amount || 0).toFixed(2)} • ${freshOrder.customer_phone || ''}`;
                     showToast(`🔔 ${title}. Open Orders to view customer and item details.`);
+                    showAdminNewOrderPopup(freshOrder);
                     // Audible and vibration alert while the admin page is open.
                     try {
                         if (navigator.vibrate) navigator.vibrate([250,120,250,120,500]);
@@ -2975,7 +3050,7 @@ body { background-color:#f7f8fb; }
                     ${p.video ? `<div class="product-video-wrap" style="margin:8px 0;"><video controls playsinline preload="metadata" style="width:100%;max-height:180px;border-radius:10px;background:#111" aria-label="${p.name} product video"><source src="${p.video}">Your browser does not support video playback.</video></div>` : ''}
                     <div class="p-title">${p.name}</div>
                     <div class="p-salt">${p.salt || 'Standard Formulation'}</div>
-                    <div class="p-brand-text">${p.brand || 'Subha Verified'} • ${p.category || 'Healthcare'}</div>
+                    <div class="p-brand-text">${[p.brand, p.category].filter(Boolean).join(' • ')}</div>
                     ${p.uses ? `<div class="p-uses-text" style="font-size:11px;color:var(--text-muted);margin:5px 0;line-height:1.4;"><strong>Uses:</strong> ${String(p.uses).replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>` : ''}
                     ${(p.batch || p.expiry) ? `
                         <div class="p-batch-meta">
@@ -3183,37 +3258,45 @@ body { background-color:#f7f8fb; }
                 grid.innerHTML = list.map(createProductCardHTML).join('');
             }
  
-            document.getElementById('adm-inv-count').textContent = products.length;
+            renderAdminInventory();
+        }
+ 
+        function renderAdminInventory() {
             const tbody = document.getElementById('adm-products-tbody');
-            tbody.innerHTML = products.map(p => {
+            if (!tbody) return;
+            const query = String(document.getElementById('adm-inv-search')?.value || '').trim().toLocaleLowerCase().replace(/\s+/g, ' ');
+            const filtered = products.filter(p => !query || String(p.name || '').toLocaleLowerCase().replace(/\s+/g, ' ').includes(query));
+            const outOfStock = products.filter(p => Number(p.stock) <= 0);
+            const alertBox = document.getElementById('adm-out-stock-alert');
+            if (alertBox) {
+                if (outOfStock.length) {
+                    const names = outOfStock.slice(0, 5).map(p => String(p.name || 'Unnamed product')).join(', ');
+                    const more = outOfStock.length > 5 ? ` and ${outOfStock.length - 5} more` : '';
+                    alertBox.style.display = 'flex';
+                    alertBox.innerHTML = `<span class="adm-stock-alert-icon"><i class="ri-alarm-warning-line"></i></span><div style="min-width:0;flex:1"><strong>Out of Stock Alert · ${outOfStock.length} product${outOfStock.length === 1 ? '' : 's'}</strong><small>${names}${more}. Please update stock to make these medicines available for customers.</small></div><button type="button" class="adm-stock-alert-action" onclick="document.getElementById('adm-inv-search').value='';renderAdminInventory();document.getElementById('adm-products-tbody').scrollIntoView({behavior:'smooth',block:'center'});">View list</button>`;
+                } else { alertBox.style.display = 'none'; alertBox.innerHTML = ''; }
+            }
+            const count = document.getElementById('adm-inv-count');
+            if (count) count.textContent = query ? `${filtered.length} / ${products.length}` : products.length;
+            const status = document.getElementById('adm-inv-search-status');
+            if (status) status.textContent = query ? `Showing ${filtered.length} product(s) matching “${query}”` : 'Search by medicine or product name';
+            tbody.innerHTML = filtered.map(p => {
                 const s = Number(p.stock) || 0;
                 const sColor = s <= 0 ? 'var(--danger)' : (s <= 5 ? 'var(--warning)' : 'var(--success)');
+                const safeId = String(p.id || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
                 return `
                     <tr>
                         <td><img src="${(getProductGalleryImages(p)[0] || p.image || p.image_url || '').replace(/"/g,'&quot;')}" alt="${String(p.name||'Product').replace(/"/g,'&quot;')}" onclick="openProductImageZoom(this.src,this.alt)" onerror="this.style.display='none'" style="width:54px;height:54px;object-fit:contain;background:#fff;border:1px solid var(--border-color);border-radius:8px;cursor:zoom-in;"></td>
-                        <td>
-                            <strong>${p.name}</strong> ${p.rx ? '<span class="rx-badge">Rx</span>' : ''}<br>
-                            <span class="muted">${p.salt || ''}</span>
-                        </td>
-                        <td>
-                            <span style="font-family:monospace;font-weight:700;">${p.batch || '--'}</span><br>
-                            <span class="muted">Exp: ${formatExpiryDisplay(p.expiry)}</span>
-                        </td>
+                        <td><strong>${p.name || ''}</strong> ${p.rx ? '<span class="rx-badge">Rx</span>' : ''}<br><span class="muted">${p.salt || ''}</span></td>
+                        <td><span style="font-family:monospace;font-weight:700;">${p.batch || '--'}</span><br><span class="muted">Exp: ${formatExpiryDisplay(p.expiry)}</span></td>
                         <td>${p.category || '-'}</td>
-                        <td>₹${Number(p.price).toFixed(2)} <span class="muted">(MRP ₹${Number(p.mrp).toFixed(2)})</span></td>
-                        <td>
-                            <strong style="color:${sColor};">${s} units</strong>
-                            ${s <= 0 ? '<br><span style="font-size:10px;color:var(--danger);font-weight:700;">OUT OF STOCK</span>' : (s <= 5 ? '<br><span style="font-size:10px;color:var(--warning);font-weight:700;">LOW STOCK</span>' : '')}
-                        </td>
-                        <td>
-                            <button class="secondary-btn" style="padding:4px 8px;" onclick="editProductAdmin('${p.id}')">Edit</button>
-                            <button class="danger-btn" onclick="deleteProductAdmin('${p.id}')">Delete</button>
-                        </td>
-                    </tr>
-                `;
-            }).join('') || `<tr><td colspan="7" class="muted">No products in inventory. Add your first product above.</td></tr>`;
+                        <td>₹${Number(p.price || 0).toFixed(2)} <span class="muted">(MRP ₹${Number(p.mrp || 0).toFixed(2)})</span></td>
+                        <td><strong style="color:${sColor};">${s} units</strong>${s <= 0 ? '<br><span style="font-size:10px;color:var(--danger);font-weight:700;">OUT OF STOCK</span>' : (s <= 5 ? '<br><span style="font-size:10px;color:var(--warning);font-weight:700;">LOW STOCK</span>' : '')}</td>
+                        <td><button class="secondary-btn" style="padding:4px 8px;" onclick="editProductAdmin('${safeId}')">Edit</button> <button class="danger-btn" onclick="deleteProductAdmin('${safeId}')">Delete</button></td>
+                    </tr>`;
+            }).join('') || `<tr><td colspan="7" class="muted">${query ? 'No products found. Try another medicine name.' : 'No products in inventory. Add your first product above.'}</td></tr>`;
         }
- 
+
         function showLoginHeartAnimation() {
             const overlay = document.getElementById('login-heart-overlay');
             if (!overlay) return;
@@ -3723,6 +3806,16 @@ body { background-color:#f7f8fb; }
             let video = document.getElementById('adm-prod-video').value.trim();
             let imageFiles = Array.from(document.getElementById('adm-prod-image-file')?.files || []);
             const existingProduct = products.find(p => String(p.id) === String(id));
+            const normalizeDuplicateKey = value => String(value || '').trim().toLocaleLowerCase().replace(/\s+/g, ' ');
+            if (name && batch) {
+                const duplicate = products.find(p => String(p.id) !== String(id) && normalizeDuplicateKey(p.name) === normalizeDuplicateKey(name) && normalizeDuplicateKey(p.batch || p.batch_number || p.batch_no) === normalizeDuplicateKey(batch));
+                if (duplicate) {
+                    finish();
+                    showToast(`Duplicate product blocked: “${name}” with batch “${batch}” already exists. Edit the existing product to update its stock.`, 'error');
+                    document.getElementById('adm-prod-batch')?.focus();
+                    return;
+                }
+            }
             let images = Array.isArray(existingProduct?.images) ? [...existingProduct.images] : (existingProduct?.image ? [existingProduct.image] : (image ? [image] : []));
             if (imageFiles.length && window.subhaMainPhotoIndex > 0 && window.subhaMainPhotoIndex < imageFiles.length) {
                 imageFiles = [imageFiles[window.subhaMainPhotoIndex], ...imageFiles.filter((_, i) => i !== window.subhaMainPhotoIndex)];
@@ -4795,6 +4888,7 @@ body { background-color:#f7f8fb; }
            12. NAVIGATION & HELPERS
         ========================================================================= */
         function switchView(view) {
+            document.body.classList.toggle('admin-view', view === 'admin');
             if (view === 'admin' && (!appCurrentUser || !appCurrentUser.isAdmin)) {
                 showToast('Sign in with your Admin Email first to open Admin Panel', 'error');
                 view = 'account';
