@@ -1297,6 +1297,22 @@ body.admin-view #view-admin button:active { transform: scale(.97); }
 @keyframes subhaOrderPop { from { opacity:0; transform:translateY(18px) scale(.96); } to { opacity:1; transform:translateY(0) scale(1); } }
 @media (prefers-reduced-motion: reduce) { body.admin-view #view-admin, body.admin-view #view-admin * { animation:none !important; transition:none !important; } }
 
+        /* Product browsing mode: hide the entire storefront header while scrolling products */
+        body.product-scroll-mode:not(.admin-view) .navbar {
+          display: none !important;
+        }
+        body.product-scroll-mode:not(.admin-view) .moving-ticker-wrap,
+        body.product-scroll-mode:not(.admin-view) #view-home .promo-banner-wrap {
+          display: none !important;
+        }
+        body.product-scroll-mode:not(.admin-view) #view-home {
+          padding-top: 0 !important;
+          margin-top: 0 !important;
+        }
+        @media (prefers-reduced-motion: no-preference) {
+          body:not(.product-scroll-mode) .navbar { transition: opacity .18s ease, transform .18s ease; }
+        }
+
         /* Compact product-search mode: keep only the search field visible */
         .search-focus-close { display:none; border:0; background:transparent; color:var(--text-muted,#64748b); width:34px; min-width:34px; height:34px; border-radius:10px; align-items:center; justify-content:center; font-size:21px; cursor:pointer; }
         body.search-focus-mode { scroll-padding-top:72px; }
@@ -3229,6 +3245,32 @@ body { background-color:#f7f8fb; }
  
         let subhaSearchSuggestionProducts=[];
         function subhaSearchEscape(value) { return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
+
+        // Keep the product grid as the main visible area while the customer scrolls.
+        // Restore the full header automatically when the page returns near the top.
+        (function initProductOnlyScrollMode(){
+            let scheduled = false;
+            const update = () => {
+                scheduled = false;
+                if (document.body.classList.contains('admin-view')) {
+                    document.body.classList.remove('product-scroll-mode');
+                    return;
+                }
+                const onHome = !document.getElementById('view-home') ||
+                    !document.getElementById('view-home').classList.contains('hidden');
+                document.body.classList.toggle('product-scroll-mode', onHome && window.scrollY > 150);
+            };
+            window.addEventListener('scroll', () => {
+                if (!scheduled) {
+                    scheduled = true;
+                    window.requestAnimationFrame(update);
+                }
+            }, {passive:true});
+            window.addEventListener('resize', update, {passive:true});
+            document.addEventListener('DOMContentLoaded', update);
+            update();
+        })();
+
         function enterSearchFocusMode() {
             if (document.body.classList.contains('admin-view')) return;
             document.body.classList.add('search-focus-mode');
