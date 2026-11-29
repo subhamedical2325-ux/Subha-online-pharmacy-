@@ -1296,6 +1296,33 @@ body.admin-view #view-admin button:active { transform: scale(.97); }
 @keyframes subhaOrderFade { from { opacity:0; } to { opacity:1; } }
 @keyframes subhaOrderPop { from { opacity:0; transform:translateY(18px) scale(.96); } to { opacity:1; transform:translateY(0) scale(1); } }
 @media (prefers-reduced-motion: reduce) { body.admin-view #view-admin, body.admin-view #view-admin * { animation:none !important; transition:none !important; } }
+
+        /* Compact product-search mode: keep only the search field visible */
+        .search-focus-close { display:none; border:0; background:transparent; color:var(--text-muted,#64748b); width:34px; min-width:34px; height:34px; border-radius:10px; align-items:center; justify-content:center; font-size:21px; cursor:pointer; }
+        body.search-focus-mode { scroll-padding-top:72px; }
+        body.search-focus-mode .moving-ticker-wrap { display:none !important; }
+        body.search-focus-mode .navbar { padding-top:5px !important; padding-bottom:5px !important; }
+        body.search-focus-mode .navbar .nav-top,
+        body.search-focus-mode .navbar .loc-chip,
+        body.search-focus-mode .navbar #voice-search-language,
+        body.search-focus-mode .navbar #sort-select,
+        body.search-focus-mode .navbar .action-bar-row,
+        body.search-focus-mode #view-home .promo-banner-wrap { display:none !important; }
+        /* Explicitly collapse every header row except the search field while focused. */
+        body.search-focus-mode .navbar .search-row { display:flex !important; flex-direction:column !important; gap:0 !important; }
+        body.search-focus-mode .navbar .search-row > :not(.search-bar) { display:none !important; }
+        body.search-focus-mode .navbar .container-max { padding-top:4px !important; padding-bottom:4px !important; }
+        body.search-focus-mode .navbar { position:sticky !important; top:0 !important; z-index:1000 !important; }
+        body.search-focus-mode .navbar .search-row { display:block !important; margin:0 !important; }
+        body.search-focus-mode .navbar .search-bar { width:100% !important; max-width:none !important; min-height:48px !important; border-radius:14px !important; box-shadow:0 5px 18px rgba(13,148,136,.12); border:1px solid rgba(13,148,136,.28) !important; }
+        body.search-focus-mode .navbar .search-bar input { font-size:15px !important; }
+        body.search-focus-mode .search-focus-close { display:flex !important; }
+        body.search-focus-mode .navbar { box-shadow:0 5px 18px rgba(15,23,42,.08); }
+        @media (max-width:600px) {
+          body.search-focus-mode .navbar .container-max { padding-left:10px !important; padding-right:10px !important; }
+          body.search-focus-mode .navbar .search-bar { min-height:46px !important; padding:0 9px !important; }
+        }
+
 </style>
  </head>
  <body>
@@ -1346,9 +1373,10 @@ body.admin-view #view-admin button:active { transform: scale(.97); }
       <i class="ri-map-pin-2-fill"></i><span id="nav-location-short">Vallipuram, Tiruppur</span>
      </div>
      <div class="search-bar">
-      <i class="ri-search-line"></i> <input type="search" id="search-input" placeholder="Search medicines, brand, salt, strength, or batch..." oninput="handleSubhaSearchInput()" onfocus="handleSubhaSearchInput()" autocomplete="off">
+      <i class="ri-search-line"></i> <input type="search" id="search-input" placeholder="Search medicines, brand, salt, strength, or batch..." oninput="handleSubhaSearchInput()" onfocus="enterSearchFocusMode(); handleSubhaSearchInput()" onclick="enterSearchFocusMode()" autocomplete="off">
       <div id="subha-search-suggestions" class="subha-search-suggestions" role="listbox"></div>
       <button type="button" id="voice-search-btn" class="voice-search-btn" aria-label="Search by voice" title="Search by voice" onclick="startSubhaVoiceSearch()"><i class="ri-mic-line"></i></button>
+      <button type="button" id="search-focus-close" class="search-focus-close" aria-label="Close compact search" title="Show full header" onclick="exitSearchFocusMode()"><i class="ri-close-line"></i></button>
      </div>
      <select id="voice-search-language" class="sort-select voice-language-select" aria-label="Voice search language" title="Voice search language"> <option value="ta-IN">தமிழ்</option><option value="en-IN">English</option><option value="hi-IN">हिन्दी</option><option value="ml-IN">മലയാളം</option><option value="te-IN">తెలుగు</option><option value="kn-IN">ಕನ್ನಡ</option><option value="bn-IN">বাংলা</option><option value="mr-IN">मराठी</option><option value="ur-IN">اردو</option> </select> <select id="sort-select" class="sort-select" onchange="renderStoreProducts()"> <option value="featured">Sort: Relevance</option> <option value="az">Name: A to Z</option> <option value="price-asc">Price: Low to High</option> <option value="price-desc">Price: High to Low</option> </select>
     </div>
@@ -3201,6 +3229,29 @@ body { background-color:#f7f8fb; }
  
         let subhaSearchSuggestionProducts=[];
         function subhaSearchEscape(value) { return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
+        function enterSearchFocusMode() {
+            if (document.body.classList.contains('admin-view')) return;
+            document.body.classList.add('search-focus-mode');
+            const header = document.querySelector('.navbar');
+            if (header) header.classList.add('search-compact-active');
+        }
+
+        function exitSearchFocusMode() {
+            document.body.classList.remove('search-focus-mode');
+            const header = document.querySelector('.navbar');
+            if (header) header.classList.remove('search-compact-active');
+            const input = document.getElementById('search-input');
+            if (input) input.blur();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('search-input');
+            if (searchInput) searchInput.addEventListener('focus', enterSearchFocusMode);
+            document.addEventListener('keydown', event => {
+                if (event.key === 'Escape' && document.body.classList.contains('search-focus-mode')) exitSearchFocusMode();
+            });
+        });
+
         function handleSubhaSearchInput() {
             renderStoreProducts();
             const input=document.getElementById('search-input');
@@ -4888,6 +4939,7 @@ body { background-color:#f7f8fb; }
            12. NAVIGATION & HELPERS
         ========================================================================= */
         function switchView(view) {
+            if (view !== 'home') exitSearchFocusMode();
             document.body.classList.toggle('admin-view', view === 'admin');
             if (view === 'admin' && (!appCurrentUser || !appCurrentUser.isAdmin)) {
                 showToast('Sign in with your Admin Email first to open Admin Panel', 'error');
