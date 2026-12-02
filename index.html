@@ -1428,6 +1428,9 @@ body.admin-view #view-admin button:active { transform: scale(.97); }
      </div>
      <button class="primary-btn" style="padding: 7px 12px; font-size: 11px;" onclick="copyCouponCode()">COPY CODE</button>
     </div>
+    <div id="subha-special-offer-strip" class="subha-special-offer-strip hidden" aria-live="polite">
+     <span class="subha-offer-gift">🎁</span><div><strong id="subha-special-offer-title">Buy 1 Get 1 Free</strong><small id="subha-special-offer-note">Limited-time offer</small></div><span class="subha-offer-tag">SPECIAL</span>
+    </div>
     <!-- Shop by Category -->
     <div class="section-header">
      <h3>🛍️ Shop by Health Category</h3>
@@ -1886,6 +1889,19 @@ body.admin-view #view-admin button:active { transform: scale(.97); }
        <button class="secondary-btn" type="button" onclick="toggleSingleCoupon()"><i class="ri-toggle-line"></i> Save Enable / Disable</button>
       </div>
       <div id="adm-single-coupon-status" class="muted" style="margin-top:8px;" aria-live="polite"></div>
+      <hr style="border:0;border-top:1px solid var(--border-color);margin:18px 0;">
+      <h4>🎁 Buy 1 + 1 / Free Offer Settings</h4>
+      <p class="muted">Create and publish a customer-facing special offer. This controls the offer display; it does not change medicine prices or order quantities.</p>
+      <label style="display:flex;align-items:center;gap:8px;margin:10px 0;"><input type="checkbox" id="adm-special-offer-enabled"> Enable special offer</label>
+      <label class="form-label">Offer type</label>
+      <select id="adm-special-offer-type" class="form-control"><option value="buy_get">Buy X Get Y Free</option><option value="free_gift">Free Gift Offer</option><option value="one_plus_one">Buy 1 + 1 Free</option></select>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+       <div><label class="form-label">Buy quantity</label><input type="number" id="adm-special-offer-buy" class="form-control" min="1" max="99" value="1"></div>
+       <div><label class="form-label">Free quantity</label><input type="number" id="adm-special-offer-free" class="form-control" min="1" max="99" value="1"></div>
+      </div>
+      <label class="form-label">Offer note shown to customers</label><input type="text" id="adm-special-offer-note" class="form-control" maxlength="100" value="Buy 1 Get 1 Free" placeholder="Example: Buy 1 Get 1 Free">
+      <button class="primary-btn" type="button" style="margin-top:12px;" onclick="saveSpecialOfferSettings()"><i class="ri-gift-line"></i> Save Special Offer</button>
+      <div id="adm-special-offer-status" class="muted" style="margin-top:8px;" aria-live="polite"></div>
      </div>
     </div>
     <!-- ADMIN TAB 4: ORDERS, RX & GST BILLING -->
@@ -2061,7 +2077,8 @@ body.admin-view #view-admin button:active { transform: scale(.97); }
             promo_video: '',
             promo_title: 'Your Trusted Neighbourhood Healthcare Partner',
             promo_sub: 'பெருமாநல்லூர் – குன்னத்தூர் சாலை, வள்ளிபுரம், திருப்பூர் - 638103',
-            coupon_enabled: false, coupon_code: 'SUBHA10', coupon_discount: 10
+            coupon_enabled: false, coupon_code: 'SUBHA10', coupon_discount: 10,
+            special_offer_enabled: false, special_offer_type: 'buy_get', special_offer_buy_qty: 1, special_offer_free_qty: 1, special_offer_note: 'Buy 1 Get 1 Free'
         }));
  
         function formatExpiryDisplay(expStr) {
@@ -2212,7 +2229,7 @@ body.admin-view #view-admin button:active { transform: scale(.97); }
         // Only these columns are written to the public store-settings table.
         // Never send admin_pin or other local-only fields to Supabase.
         function cloudSettingsPayload() {
-            const allowed = ['store_name','whatsapp','address','gstin','dl_no','gst_rate','admin_email','theme_color','dark_mode','bg_image','logo_image','promo_image','promo_video','promo_title','promo_sub','coupon_enabled','coupon_code','coupon_discount','coupons'];
+            const allowed = ['store_name','whatsapp','address','gstin','dl_no','gst_rate','admin_email','theme_color','dark_mode','bg_image','logo_image','promo_image','promo_video','promo_title','promo_sub','coupon_enabled','coupon_code','coupon_discount','coupons','special_offer_enabled','special_offer_type','special_offer_buy_qty','special_offer_free_qty','special_offer_note'];
             const payload = { id: 1, whatsapp: '918072956113' };
             allowed.forEach(key => { if (Object.prototype.hasOwnProperty.call(storeSettings, key)) payload[key] = storeSettings[key]; });
             return payload;
@@ -2745,7 +2762,33 @@ body { background-color:#f7f8fb; }
                             </div>
                         </div>
                     </div>
-                </body>
+                
+
+<style id="subha-scroll-stability-and-offer-polish">
+/* Stable mobile scrolling: remove continuously repainting fixed layers, blur and scroll-time transforms. */
+html{scroll-behavior:auto!important}
+body{background-attachment:scroll!important;isolation:auto!important}
+body:before,body:after{animation:none!important;display:none!important}
+.navbar,.bottom-nav,.modal-content,.modal-box,.auth-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.p-card,.cat-card,.panel-card,.quick-action-btn,.coupon-strip,.promo-banner-card,.product-card,.category-card{transform:none!important;backface-visibility:visible!important;transition:box-shadow .18s ease,border-color .18s ease!important}
+.p-card,.cat-card,.panel-card,.quick-action-btn,.coupon-strip,.promo-banner-card{animation:none!important}
+.p-card:nth-child(n),.cat-card:nth-child(n){animation:none!important}
+.p-card:hover,.cat-card:hover,.panel-card:hover,.quick-action-btn:hover{transform:none!important}
+.p-card:after,.cat-card:after,.panel-card:after,.promo-banner-card:before{display:none!important}
+.p-card .p-img-box img,.p-card img,.cat-card img,.promo-banner-card img{transition:none!important;transform:none!important;filter:none!important}
+.subha-fx-reveal,.subha-fx-reveal.subha-fx-visible{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+#subha-visual-progress{height:2px;box-shadow:none;transition:none!important}
+.subha-welcome-card{animation:subhaPopupIn .22s ease both}
+.subha-welcome-card.subha-popup-out{opacity:0;transform:translateY(8px);transition:opacity .18s ease,transform .18s ease}
+.subha-special-offer-strip{display:flex;align-items:center;gap:11px;margin:9px 12px;padding:13px 14px;border:1px solid #f5b6c4;border-radius:15px;background:linear-gradient(110deg,#fff0f4,#fff8ed 62%,#f0f9ff);box-shadow:0 5px 16px rgba(190,24,93,.08);color:#831843}
+.subha-special-offer-strip.hidden{display:none!important}
+.subha-offer-gift{font-size:27px;line-height:1}
+.subha-special-offer-strip strong{display:block;font-size:14px;font-weight:900}
+.subha-special-offer-strip small{display:block;margin-top:3px;color:#6b7280;font-size:11px}
+.subha-offer-tag{margin-left:auto;padding:5px 8px;border-radius:999px;background:#be123c;color:white;font-size:9px;font-weight:900;letter-spacing:.5px}
+@media(prefers-reduced-motion:reduce){.subha-welcome-card{animation:none!important}}
+</style>
+\n</body>
                 </html>
             `);
             printWin.document.close();
@@ -2975,6 +3018,14 @@ body { background-color:#f7f8fb; }
             const cc = document.getElementById('adm-coupon-code'); if (cc) cc.value = storeSettings.coupon_code || 'SUBHA10';
             const cd = document.getElementById('adm-coupon-discount'); if (cd) cd.value = Number(storeSettings.coupon_discount) || 10;
  
+            const offerEnabled=document.getElementById('adm-special-offer-enabled'); if(offerEnabled) offerEnabled.checked=!!storeSettings.special_offer_enabled;
+            const offerType=document.getElementById('adm-special-offer-type'); if(offerType) offerType.value=storeSettings.special_offer_type||'buy_get';
+            const offerBuy=document.getElementById('adm-special-offer-buy'); if(offerBuy) offerBuy.value=Number(storeSettings.special_offer_buy_qty)||1;
+            const offerFree=document.getElementById('adm-special-offer-free'); if(offerFree) offerFree.value=Number(storeSettings.special_offer_free_qty)||1;
+            const offerNote=document.getElementById('adm-special-offer-note'); if(offerNote) offerNote.value=storeSettings.special_offer_note||'Buy 1 Get 1 Free';
+            const offerStrip=document.getElementById('subha-special-offer-strip');
+            if(offerStrip){offerStrip.classList.toggle('hidden',!storeSettings.special_offer_enabled);const t=storeSettings.special_offer_type||'buy_get';const b=Number(storeSettings.special_offer_buy_qty)||1;const f=Number(storeSettings.special_offer_free_qty)||1;document.getElementById('subha-special-offer-title').textContent=t==='one_plus_one'?'🎁 Buy 1 + 1 Free':(t==='free_gift'?'🎁 Special Free Gift':'🎁 Buy '+b+' Get '+f+' Free');document.getElementById('subha-special-offer-note').textContent=storeSettings.special_offer_note||'Limited-time offer';}
+
             document.getElementById('adm-store-name').value = storeSettings.store_name || '';
             document.getElementById('adm-whatsapp').value = storeSettings.whatsapp || '';
             document.getElementById('adm-gstin').value = storeSettings.gstin || '33AAAAA0000A1Z5';
@@ -4319,6 +4370,24 @@ body { background-color:#f7f8fb; }
             if(showMessage)showToast('Coupon code and discount saved successfully.');
             return {ok:true};
         }
+        async function saveSpecialOfferSettings(){
+            if(!appCurrentUser?.isAdmin)return showToast('Admin sign-in is required to manage special offers.','error');
+            if(!supabaseClient)return showToast('Cloud connection unavailable. Offer settings were not saved.','error');
+            const enabled=!!document.getElementById('adm-special-offer-enabled')?.checked;
+            const type=document.getElementById('adm-special-offer-type')?.value||'buy_get';
+            const buy=Math.max(1,Math.min(99,Number(document.getElementById('adm-special-offer-buy')?.value)||1));
+            const free=Math.max(1,Math.min(99,Number(document.getElementById('adm-special-offer-free')?.value)||1));
+            const note=String(document.getElementById('adm-special-offer-note')?.value||'').trim().slice(0,100);
+            if(!note)return showToast('Enter the offer note customers should see.','error');
+            const previous={special_offer_enabled:storeSettings.special_offer_enabled,special_offer_type:storeSettings.special_offer_type,special_offer_buy_qty:storeSettings.special_offer_buy_qty,special_offer_free_qty:storeSettings.special_offer_free_qty,special_offer_note:storeSettings.special_offer_note};
+            Object.assign(storeSettings,{special_offer_enabled:enabled,special_offer_type:type,special_offer_buy_qty:buy,special_offer_free_qty:free,special_offer_note:note});
+            const {error}=await supabaseClient.from('subha_settings').upsert(cloudSettingsPayload());
+            if(error){Object.assign(storeSettings,previous);showToast('Offer save failed: '+error.message,'error');return;}
+            saveStateLocal();applyStoreBranding();
+            const status=document.getElementById('adm-special-offer-status');if(status)status.textContent=enabled?'Special offer saved and published to customers.':'Special offer disabled and saved.';
+            showToast(enabled?'Special offer published successfully.':'Special offer disabled successfully.','success');
+        }
+
         async function saveSingleCoupon(){
             const status=document.getElementById('adm-single-coupon-status');if(status)status.textContent='Saving coupon code…';
             const r=await persistCouponSettings(false);
@@ -5175,7 +5244,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(13,148,136,.55);outl
     el.querySelector('.subha-pop-close').onclick=()=>el.remove();
     if(actionLabel)el.querySelector('.subha-pop-action').onclick=()=>{el.remove();action&&action();};
     document.body.appendChild(el);
-    setTimeout(()=>el.remove(),10000);
+    setTimeout(()=>{if(el.isConnected){el.classList.add('subha-popup-out');setTimeout(()=>el.remove(),180);}},2000);
   }
   function showTamilWelcome(){
     const now=new Date(),key='subha_tamil_greeting_'+now.toLocaleDateString('en-CA');
@@ -5183,7 +5252,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(13,148,136,.55);outl
     sessionStorage.setItem(key,'1');
     const h=now.getHours(),g=h<12?'காலை வணக்கம்':h<16?'மதிய வணக்கம்':h<19?'மாலை வணக்கம்':'இனிய இரவு வணக்கம்';
     const name=(window.appCurrentUser&&appCurrentUser.name)?appCurrentUser.name.split(' ')[0]:'நண்பரே';
-    setTimeout(()=>popup(`🌸 ${g}, ${name}!`,'Subha Medical-க்கு வரவேற்கிறோம். ஆரோக்கியமாக இருங்கள்!','சரி',null),900);
+    setTimeout(()=>popup(`🌸 ${g}, ${name}!`,'Subha Medical-க்கு வரவேற்கிறோம். ஆரோக்கியமாக இருங்கள்!','சரி',null),2000);
   }
   function remindCart(){
     if(!Array.isArray(window.cart)||!cart.length)return;
@@ -5236,5 +5305,31 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(13,148,136,.55);outl
 })();
 </script>
 
-</body>
+
+
+<style id="subha-scroll-stability-and-offer-polish">
+/* Stable mobile scrolling: remove continuously repainting fixed layers, blur and scroll-time transforms. */
+html{scroll-behavior:auto!important}
+body{background-attachment:scroll!important;isolation:auto!important}
+body:before,body:after{animation:none!important;display:none!important}
+.navbar,.bottom-nav,.modal-content,.modal-box,.auth-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.p-card,.cat-card,.panel-card,.quick-action-btn,.coupon-strip,.promo-banner-card,.product-card,.category-card{transform:none!important;backface-visibility:visible!important;transition:box-shadow .18s ease,border-color .18s ease!important}
+.p-card,.cat-card,.panel-card,.quick-action-btn,.coupon-strip,.promo-banner-card{animation:none!important}
+.p-card:nth-child(n),.cat-card:nth-child(n){animation:none!important}
+.p-card:hover,.cat-card:hover,.panel-card:hover,.quick-action-btn:hover{transform:none!important}
+.p-card:after,.cat-card:after,.panel-card:after,.promo-banner-card:before{display:none!important}
+.p-card .p-img-box img,.p-card img,.cat-card img,.promo-banner-card img{transition:none!important;transform:none!important;filter:none!important}
+.subha-fx-reveal,.subha-fx-reveal.subha-fx-visible{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+#subha-visual-progress{height:2px;box-shadow:none;transition:none!important}
+.subha-welcome-card{animation:subhaPopupIn .22s ease both}
+.subha-welcome-card.subha-popup-out{opacity:0;transform:translateY(8px);transition:opacity .18s ease,transform .18s ease}
+.subha-special-offer-strip{display:flex;align-items:center;gap:11px;margin:9px 12px;padding:13px 14px;border:1px solid #f5b6c4;border-radius:15px;background:linear-gradient(110deg,#fff0f4,#fff8ed 62%,#f0f9ff);box-shadow:0 5px 16px rgba(190,24,93,.08);color:#831843}
+.subha-special-offer-strip.hidden{display:none!important}
+.subha-offer-gift{font-size:27px;line-height:1}
+.subha-special-offer-strip strong{display:block;font-size:14px;font-weight:900}
+.subha-special-offer-strip small{display:block;margin-top:3px;color:#6b7280;font-size:11px}
+.subha-offer-tag{margin-left:auto;padding:5px 8px;border-radius:999px;background:#be123c;color:white;font-size:9px;font-weight:900;letter-spacing:.5px}
+@media(prefers-reduced-motion:reduce){.subha-welcome-card{animation:none!important}}
+</style>
+\n</body>
 </html>
