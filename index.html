@@ -3129,60 +3129,86 @@ body:before,body:after{content:none!important;display:none!important;animation:n
             const stockCount = Number(p.stock) || 0;
             const disc = mrp > price ? Math.round(((mrp - price) / mrp) * 100) : 0;
             const wished = wishlist.includes(p.id);
-            const inStock = stockCount > 0;
-            const isLowStock = stockCount > 0 && stockCount <= 5;
             const fallbackImg = 'https://cdn-icons-png.flaticon.com/512/2966/2966327.png';
- 
-            let stockLabel = `In Stock (${stockCount})`;
-            let stockColor = 'var(--success)';
-            if (!inStock) {
-                stockLabel = 'Out of Stock';
-                stockColor = 'var(--danger)';
-            } else if (isLowStock) {
-                stockLabel = `Only ${stockCount} Left!`;
-                stockColor = 'var(--warning)';
-            }
- 
+            const safeId = String(p.id ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+            const image = resolveSubhaStorageUrl((getProductGalleryImages(p)[0] || p.image || p.image_url || fallbackImg), PRODUCT_IMAGE_BUCKET);
             return `
-                <div class="p-card animate-up">
-                    <div class="badge-top-left">
-                        ${disc > 0 ? `<span class="discount-badge">${disc}% OFF</span>` : ''}
-                        ${p.rx ? `<span class="rx-badge">Rx Required</span>` : ''}
+                <article class="p-card subha-product-tile" role="button" tabindex="0"
+                    aria-label="Open details for ${subhaSearchEscape(p.name || 'Medicine')}"
+                    onclick="openSubhaProductDetails('${safeId}')"
+                    onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSubhaProductDetails('${safeId}')}">
+                    <div class="subha-tile-photo">
+                        <img src="${subhaSearchEscape(image)}" alt="${subhaSearchEscape(p.name || 'Medicine')}"
+                            onerror="this.onerror=null;this.src='${fallbackImg}';this.style.padding='35px';">
+                        ${disc > 0 ? `<span class="discount-badge subha-tile-discount">${disc}% OFF</span>` : ''}
+                        ${p.rx ? `<span class="rx-badge subha-tile-rx">Rx</span>` : ''}
                     </div>
-                    <button class="wish-icon ${wished ? 'active' : ''}" onclick="toggleWishlist('${p.id}')">
+                    <div class="subha-tile-name">${subhaSearchEscape(p.name || 'Medicine')}</div>
+                    <div class="subha-tile-hint"><i class="ri-arrow-up-right-line"></i> Tap to view details</div>
+                    <button type="button" class="wish-icon ${wished ? 'active' : ''}" aria-label="Save to wishlist"
+                        onclick="event.stopPropagation();toggleWishlist('${safeId}')">
                         <i class="${wished ? 'ri-heart-3-fill' : 'ri-heart-3-line'}"></i>
                     </button>
-                    <div class="p-img-box" style="height:250px;display:flex;align-items:center;justify-content:center;background:#fff;overflow:hidden;">
-                        <img src="${resolveSubhaStorageUrl((getProductGalleryImages(p)[0] || p.image || p.image_url || fallbackImg), PRODUCT_IMAGE_BUCKET)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;cursor:zoom-in;" onclick="openProductImageZoom(this.src,'${String(p.name||'Product').replace(/'/g,"\\'")}')" onerror="this.onerror=null;this.src='${fallbackImg}';this.style.padding='35px';">
-                    </div>
-                    ${getProductGalleryImages(p).length > 1 ? `<div class="medicine-gallery-thumbs" aria-label="More product photos" style="display:flex;gap:6px;overflow-x:auto;padding:6px 0;">${getProductGalleryImages(p).map((src,ix)=>`<button type="button" onclick="this.closest('.p-card').querySelector('.p-img-box img').src=this.querySelector('img').src" aria-label="View product photo ${ix+1}" style="padding:0;border:1px solid var(--border-color);border-radius:6px;background:#fff;flex:0 0 48px;"><img src="${src}" alt="${p.name} photo ${ix+1}" style="width:46px;height:46px;object-fit:contain;display:block;"></button>`).join('')}</div>` : ''}
-                    ${p.video ? `<div class="product-video-wrap" style="margin:8px 0;"><video controls playsinline preload="metadata" style="width:100%;max-height:180px;border-radius:10px;background:#111" aria-label="${p.name} product video"><source src="${p.video}">Your browser does not support video playback.</video></div>` : ''}
-                    <div class="p-title">${p.name}</div>
-                    <div class="p-salt">${p.salt || 'Standard Formulation'}</div>
-                    <div class="p-brand-text">${[p.brand, p.category].filter(Boolean).join(' • ')}</div>
-                    ${p.uses ? `<div class="p-uses-text" style="font-size:11px;color:var(--text-muted);margin:5px 0;line-height:1.4;"><strong>Uses:</strong> ${String(p.uses).replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>` : ''}
-                    ${(p.batch || p.expiry) ? `
-                        <div class="p-batch-meta">
-                            <span>Batch: <strong>${p.batch || '--'}</strong></span>
-                            <span>Exp: <strong>${formatExpiryDisplay(p.expiry)}</strong></span>
-                        </div>
-                    ` : ''}
-                    <div class="p-price-row">
-                        <div>
-                            <span class="p-price">₹${price.toFixed(2)}</span>
-                            ${mrp > price ? `<span class="p-mrp">₹${mrp.toFixed(2)}</span>` : ''}
-                        </div>
-                        <span style="font-size:10px;font-weight:800;color:${stockColor}">
-                            ${stockLabel}
-                        </span>
-                    </div>
-                    <button class="add-cart-btn" ${!inStock ? 'disabled' : ''} onclick="addToCart('${p.id}')">
-                        ${inStock ? 'ADD TO CART' : 'OUT OF STOCK'}
-                    </button>
-                </div>
-            `;
+                </article>`;
         }
- 
+
+        function openSubhaProductDetails(productId) {
+            const p = products.find(item => String(item.id) === String(productId));
+            if (!p) return;
+            const esc = subhaSearchEscape;
+            const price = Number(p.price ?? p.selling_price ?? p.sale_price ?? 0) || 0;
+            const mrp = Number(p.mrp ?? p.mrp_price ?? price) || price;
+            const stock = Number(p.stock) || 0;
+            const gallery = getProductGalleryImages(p);
+            const photos = gallery.length ? gallery : [p.image || p.image_url].filter(Boolean);
+            const field = (label, value) => value ? `<div class="subha-detail-field"><span>${label}</span><strong>${esc(value)}</strong></div>` : '';
+            let modal = document.getElementById('subha-product-detail-modal');
+            if (!modal) {
+                modal = document.createElement('div');
+                modal.id = 'subha-product-detail-modal';
+                modal.className = 'subha-detail-backdrop';
+                modal.addEventListener('click', e => { if (e.target === modal) closeSubhaProductDetails(); });
+                document.body.appendChild(modal);
+            }
+            const safeId = String(p.id ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+            modal.innerHTML = `
+                <section class="subha-detail-sheet" role="dialog" aria-modal="true" aria-label="${esc(p.name || 'Medicine details')}">
+                    <header class="subha-detail-head">
+                        <div><span class="subha-detail-eyebrow">SUBHA MEDICAL · PRODUCT DETAILS</span><h2>${esc(p.name || 'Medicine')}</h2></div>
+                        <button type="button" class="subha-detail-close" aria-label="Close details" onclick="closeSubhaProductDetails()">×</button>
+                    </header>
+                    <div class="subha-detail-gallery">
+                        <img id="subha-detail-main-image" src="${esc(resolveSubhaStorageUrl(photos[0] || '', PRODUCT_IMAGE_BUCKET))}" alt="${esc(p.name || 'Medicine photo')}" onclick="openProductImageZoom(this.src,'${esc(p.name || 'Medicine').replace(/'/g, \"\\'\")}')">
+                    </div>
+                    ${photos.length > 1 ? `<div class="subha-detail-thumbs">${photos.map((src,i)=>`<button type="button" aria-label="Show photo ${i+1}" onclick="document.getElementById('subha-detail-main-image').src='${esc(resolveSubhaStorageUrl(src, PRODUCT_IMAGE_BUCKET))}'"><img src="${esc(resolveSubhaStorageUrl(src, PRODUCT_IMAGE_BUCKET))}" alt=""></button>`).join('')}</div>` : ''}
+                    <div class="subha-detail-price-row"><div><strong>₹${price.toFixed(2)}</strong>${mrp > price ? `<del>₹${mrp.toFixed(2)}</del><span class="discount-badge">${Math.round((mrp-price)/mrp*100)}% OFF</span>` : ''}</div><span class="${stock > 0 ? 'subha-in-stock' : 'subha-out-stock'}">${stock > 0 ? `In Stock · ${stock}` : 'Out of Stock'}</span></div>
+                    <div class="subha-detail-info">
+                        ${field('Salt / Generic name', p.salt || p.generic_name)}
+                        ${field('Brand / Manufacturer', p.brand || p.manufacturer)}
+                        ${field('Category', p.category || p.category_name)}
+                        ${field('Uses', p.uses || p.usage || p.indications)}
+                        ${field('Description', p.description)}
+                        ${field('Strength', p.strength)}
+                        ${field('Dosage', p.dosage)}
+                        ${field('Composition', p.composition)}
+                        ${field('Batch number', p.batch || p.batch_number)}
+                        ${field('Expiry date', formatExpiryDisplay(p.expiry || p.expiry_date))}
+                        ${field('Search keywords', p.search_keywords)}
+                        ${p.rx ? '<div class="subha-detail-rx"><i class="ri-file-list-3-line"></i> Prescription required</div>' : ''}
+                    </div>
+                    ${p.video || p.video_url ? `<video class="subha-detail-video" controls playsinline preload="metadata"><source src="${esc(p.video || p.video_url)}"></video>` : ''}
+                    <button type="button" class="subha-detail-add" ${stock <= 0 ? 'disabled' : ''} onclick="addToCart('${safeId}');closeSubhaProductDetails()">${stock > 0 ? '<i class="ri-shopping-bag-3-line"></i> ADD TO CART' : 'OUT OF STOCK'}</button>
+                </section>`;
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSubhaProductDetails() {
+            const modal = document.getElementById('subha-product-detail-modal');
+            if (modal) modal.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
         function getProductGalleryImages(product) {
             let list = product?.images;
             if (typeof list === 'string') { try { list = JSON.parse(list); } catch (_) { list = []; } }
@@ -5332,6 +5358,53 @@ body:before,body:after{animation:none!important;display:none!important}
 .subha-special-offer-strip small{display:block;margin-top:3px;color:#6b7280;font-size:11px}
 .subha-offer-tag{margin-left:auto;padding:5px 8px;border-radius:999px;background:#be123c;color:white;font-size:9px;font-weight:900;letter-spacing:.5px}
 @media(prefers-reduced-motion:reduce){.subha-welcome-card{animation:none!important}}
+
+        /* Product catalogue: clean photo + readable name; all other information opens on tap. */
+        .subha-product-tile { min-height:0; padding:9px !important; cursor:pointer; gap:0; }
+        .subha-tile-photo { height:clamp(150px,27vw,220px); position:relative; display:flex; align-items:center; justify-content:center; overflow:hidden; border-radius:11px; background:radial-gradient(circle at 50% 40%,#fff 0%,#f7f8fc 100%); }
+        .subha-tile-photo img { width:100%; height:100%; object-fit:contain; padding:8px; transition:transform .38s cubic-bezier(.2,.8,.2,1),filter .38s ease; }
+        .subha-product-tile:active .subha-tile-photo img,.subha-product-tile:hover .subha-tile-photo img { transform:scale(1.045); filter:saturate(1.06); }
+        .subha-tile-name { color:var(--text-dark); font-size:13px; font-weight:800; line-height:1.35; text-align:center; padding:9px 3px 2px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:45px; }
+        .subha-tile-hint { color:var(--brand); font-size:10px; font-weight:700; text-align:center; padding:2px 0 3px; }
+        .subha-tile-hint i { vertical-align:-1px; }
+        .subha-tile-discount { position:absolute; left:7px; top:7px; z-index:1; }
+        .subha-tile-rx { position:absolute; left:7px; bottom:7px; z-index:1; }
+        .subha-product-tile .wish-icon { z-index:3; top:7px; right:7px; width:31px; height:31px; border-radius:50%; background:rgba(255,255,255,.94); box-shadow:0 3px 12px rgba(0,0,0,.10); display:grid; place-items:center; }
+        .subha-detail-backdrop { position:fixed; inset:0; z-index:12000; background:rgba(9,15,29,.62); backdrop-filter:blur(5px); display:none; align-items:flex-end; justify-content:center; padding:12px; }
+        .subha-detail-backdrop.show { display:flex; animation:subhaDetailFade .2s ease both; }
+        .subha-detail-sheet { width:min(100%,620px); max-height:92dvh; overflow:auto; overscroll-behavior:contain; border-radius:22px 22px 14px 14px; background:var(--card-bg); color:var(--text-dark); padding:16px; box-shadow:0 24px 70px rgba(0,0,0,.28); animation:subhaDetailRise .28s cubic-bezier(.2,.8,.2,1) both; }
+        .subha-detail-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+        .subha-detail-head h2 { margin:4px 0 12px; font-size:19px; line-height:1.25; }
+        .subha-detail-eyebrow { color:var(--brand); font-size:9px; font-weight:900; letter-spacing:1px; }
+        .subha-detail-close { flex:0 0 36px; width:36px; height:36px; border:0; border-radius:50%; background:var(--input-bg); color:var(--text-dark); font-size:25px; line-height:1; }
+        .subha-detail-gallery { height:clamp(210px,42vh,340px); display:flex; justify-content:center; align-items:center; border-radius:15px; background:radial-gradient(circle,#fff,#f1f4f9); overflow:hidden; }
+        .subha-detail-gallery img { width:100%; height:100%; object-fit:contain; padding:12px; cursor:zoom-in; }
+        .subha-detail-thumbs { display:flex; gap:8px; overflow-x:auto; padding:9px 0; }
+        .subha-detail-thumbs button { flex:0 0 58px; height:58px; padding:3px; border:1px solid var(--border-color); border-radius:9px; background:#fff; }
+        .subha-detail-thumbs img { width:100%; height:100%; object-fit:contain; }
+        .subha-detail-price-row { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:13px 2px; border-bottom:1px solid var(--border-color); }
+        .subha-detail-price-row strong { font-size:22px; color:var(--brand); }
+        .subha-detail-price-row del { margin-left:8px; color:var(--text-light); font-size:12px; }
+        .subha-detail-price-row .discount-badge { margin-left:7px; }
+        .subha-in-stock,.subha-out-stock { font-size:11px; font-weight:800; color:#16803a; }
+        .subha-out-stock { color:var(--danger); }
+        .subha-detail-info { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding:12px 0; }
+        .subha-detail-field { min-width:0; padding:10px; border:1px solid var(--border-color); border-radius:10px; background:var(--input-bg); }
+        .subha-detail-field span { display:block; color:var(--text-light); font-size:10px; margin-bottom:4px; }
+        .subha-detail-field strong { display:block; font-size:12px; line-height:1.4; overflow-wrap:anywhere; }
+        .subha-detail-rx { grid-column:1/-1; padding:10px; border-radius:9px; color:#9a3412; background:#fff7ed; font-size:12px; font-weight:800; }
+        .subha-detail-video { width:100%; max-height:220px; border-radius:12px; background:#111; margin:4px 0 12px; }
+        .subha-detail-add { width:100%; min-height:46px; border:0; border-radius:12px; color:#fff; background:linear-gradient(100deg,#c91f45,#ef526f); font-size:13px; font-weight:900; box-shadow:0 8px 20px rgba(201,31,69,.2); }
+        .subha-detail-add:disabled { opacity:.55; }
+        @keyframes subhaDetailFade { from{opacity:0} to{opacity:1} }
+        @keyframes subhaDetailRise { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+        @media(max-width:600px) { .subha-detail-backdrop { padding:0; } .subha-detail-sheet { max-height:94dvh; border-radius:20px 20px 0 0; padding:14px 13px calc(14px + env(safe-area-inset-bottom)); } .subha-detail-info { grid-template-columns:1fr 1fr; } .subha-tile-name { font-size:12px; } }
+        @media(prefers-reduced-motion:reduce) { .subha-detail-sheet,.subha-detail-backdrop,.subha-tile-photo img { animation:none!important; transition:none!important; } }
 </style>
-\n</body>
+\n<script>
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') closeSubhaProductDetails();
+        });
+    </script>
+</body>
 </html>
