@@ -1339,21 +1339,6 @@ body.admin-view #view-admin button:active { transform: scale(.97); }
           body.search-focus-mode .navbar .search-bar { min-height:46px !important; padding:0 9px !important; }
         }
  
- 
-/* Subha Medical: product-level offers and subtle seasonal ambience */
-.subha-product-offer-fields{animation:subhaOfferReveal .24s ease both}
-@keyframes subhaOfferReveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-.subha-product-offer-badge{display:inline-flex;align-items:center;gap:3px;margin:4px 3px 0 0;padding:4px 7px;border-radius:7px;background:linear-gradient(110deg,#fff0c2,#ffe0a6);color:#854d0e;border:1px solid #f4c66b;font-size:10px;font-weight:900;box-shadow:0 2px 8px rgba(180,83,9,.12)}
-.festival-theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.festival-theme-btn{border:1px solid var(--border-color);border-radius:12px;background:var(--card-bg);color:var(--text-main);padding:10px 8px;font-weight:800;cursor:pointer;transition:box-shadow .2s ease,border-color .2s ease,background .2s ease}
-.festival-theme-btn:active{transform:scale(.98)}
-body[data-festival-theme="pongal"]{background-image:radial-gradient(ellipse at 4% 8%,rgba(245,158,11,.13),transparent 35%),radial-gradient(ellipse at 96% 12%,rgba(22,163,74,.10),transparent 34%),var(--bg-image)}
-body[data-festival-theme="diwali"],body[data-festival-theme="deepavali"]{background-image:radial-gradient(ellipse at 8% 6%,rgba(245,158,11,.16),transparent 28%),radial-gradient(ellipse at 92% 8%,rgba(249,115,22,.13),transparent 30%),var(--bg-image)}
-body[data-festival-theme="christmas"]{background-image:radial-gradient(ellipse at 6% 8%,rgba(22,163,74,.13),transparent 30%),radial-gradient(ellipse at 94% 8%,rgba(220,38,38,.12),transparent 30%),var(--bg-image)}
-body[data-festival-theme="newyear"]{background-image:radial-gradient(ellipse at 12% 5%,rgba(99,102,241,.13),transparent 30%),radial-gradient(ellipse at 90% 8%,rgba(217,70,239,.12),transparent 30%),var(--bg-image)}
-@media(max-width:520px){.festival-theme-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.subha-product-offer-editor{padding:11px!important}}
-@media(prefers-reduced-motion:reduce){.subha-product-offer-fields,.festival-theme-btn{animation:none!important;transition:none!important}}
- 
 </style>
  </head>
  <body>
@@ -1784,16 +1769,6 @@ body[data-festival-theme="newyear"]{background-image:radial-gradient(ellipse at 
       <div style="margin-top:10px;">
        <label class="form-label">Other-language search names (Tamil, Hindi, English, etc.)</label> <input type="text" id="adm-prod-search-keywords" class="form-control" placeholder="Example: பாராசிட்டமால், पैरासिटामोल, paracetamol, fever tablet"> <small class="muted">Separate names with commas. Customers can find this medicine using any of these names or voice search.</small>
       </div>
-      <div class="subha-product-offer-editor" style="margin-top:14px;padding:14px;border:1px solid rgba(37,99,235,.18);border-radius:16px;background:linear-gradient(135deg,rgba(37,99,235,.055),rgba(20,184,166,.06));">
-       <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px;"><span style="font-size:22px;">🎁</span><strong>Optional offer for this product</strong><span class="muted" style="font-size:11px;">(only this item)</span></div>
-       <label style="display:flex;align-items:center;gap:9px;margin:8px 0;font-weight:700;"><input type="checkbox" id="adm-prod-offer-enabled" onchange="toggleProductOfferEditor()"> Enable offer for this medicine</label>
-       <div id="adm-prod-offer-fields" class="subha-product-offer-fields" style="display:none;grid-template-columns:1fr 1fr;gap:10px;">
-        <div><label class="form-label">Buy quantity</label><input type="number" id="adm-prod-offer-buy" class="form-control" min="1" max="999" value="1"></div>
-        <div><label class="form-label">Free quantity</label><input type="number" id="adm-prod-offer-free" class="form-control" min="1" max="999" value="1"></div>
-        <div style="grid-column:1/-1;"><label class="form-label">Offer message shown to customers</label><input type="text" id="adm-prod-offer-note" class="form-control" maxlength="90" value="Buy 1 Get 1 Free" placeholder="Example: Buy 10 Get 1 Free"></div>
-       </div>
-       <small class="muted">Example: Buy 1 Get 1 Free or Buy 10 Get 1 Free. This is a product-level offer label; it does not automatically change cart prices or quantities.</small>
-      </div>
       <div style="display: flex; gap: 18px; margin-top: 12px; font-size: 12.5px; font-weight: 700;">
        <label><input type="checkbox" id="adm-prod-rx"> Requires Prescription (Rx)</label> <label><input type="checkbox" id="adm-prod-featured" checked> Featured Priority</label>
       </div>
@@ -1865,19 +1840,6 @@ body[data-festival-theme="newyear"]{background-image:radial-gradient(ellipse at 
        <button class="swatch-btn" onclick="updateThemeSettings('#2563eb', false)"><span class="swatch-dot" style="background:#2563eb;"></span> Clinical Royal Blue</button>
        <button class="swatch-btn" onclick="updateThemeSettings('#16a34a', false)"><span class="swatch-dot" style="background:#16a34a;"></span> Herbal Emerald</button>
        <button class="swatch-btn" onclick="updateThemeSettings('#ff6f61', true)"><span class="swatch-dot" style="background:#0f172a;"></span> Night Dark Mode</button>
-      </div>
-      <div class="festival-theme-panel" style="margin:16px 0;padding:14px;border:1px solid var(--border-color);border-radius:16px;background:var(--card-bg);">
-       <h4 style="margin:0 0 6px;">🎉 Festival Background Themes</h4>
-       <p class="muted" style="margin:0 0 10px;font-size:12px;">Choose a seasonal look for the storefront. Product cards and medicine details remain unchanged.</p>
-       <div class="festival-theme-grid">
-        <button type="button" class="festival-theme-btn" onclick="saveFestivalTheme('none')">✨ Classic</button>
-        <button type="button" class="festival-theme-btn" onclick="saveFestivalTheme('pongal')">🌾 Pongal</button>
-        <button type="button" class="festival-theme-btn" onclick="saveFestivalTheme('diwali')">🪔 Diwali</button>
-        <button type="button" class="festival-theme-btn" onclick="saveFestivalTheme('christmas')">🎄 Christmas</button>
-        <button type="button" class="festival-theme-btn" onclick="saveFestivalTheme('deepavali')">🪔 Deepavali Lights</button>
-        <button type="button" class="festival-theme-btn" onclick="saveFestivalTheme('newyear')">🎊 New Year</button>
-       </div>
-       <div id="festival-theme-status" class="muted" style="font-size:12px;margin-top:8px;">Current theme: Classic</div>
       </div>
       <button type="button" class="secondary-btn" style="margin-top:8px;" onclick="saveThemeOnly()"><i class="ri-save-line"></i> Save Theme Settings</button>
       <hr style="border: none; border-top: 1px solid var(--border-color); margin: 16px 0;">
@@ -2116,7 +2078,7 @@ body[data-festival-theme="newyear"]{background-image:radial-gradient(ellipse at 
             promo_title: 'Your Trusted Neighbourhood Healthcare Partner',
             promo_sub: 'பெருமாநல்லூர் – குன்னத்தூர் சாலை, வள்ளிபுரம், திருப்பூர் - 638103',
             coupon_enabled: false, coupon_code: 'SUBHA10', coupon_discount: 10,
-            special_offer_enabled: false, special_offer_type: 'buy_get', special_offer_buy_qty: 1, special_offer_free_qty: 1, special_offer_note: 'Buy 1 Get 1 Free', festival_theme: 'none'
+            special_offer_enabled: false, special_offer_type: 'buy_get', special_offer_buy_qty: 1, special_offer_free_qty: 1, special_offer_note: 'Buy 1 Get 1 Free'
         }));
  
         function formatExpiryDisplay(expStr) {
@@ -2267,7 +2229,7 @@ body[data-festival-theme="newyear"]{background-image:radial-gradient(ellipse at 
         // Only these columns are written to the public store-settings table.
         // Never send admin_pin or other local-only fields to Supabase.
         function cloudSettingsPayload() {
-            const allowed = ['store_name','whatsapp','address','gstin','dl_no','gst_rate','admin_email','theme_color','dark_mode','bg_image','logo_image','promo_image','promo_video','promo_title','promo_sub','coupon_enabled','coupon_code','coupon_discount','coupons','special_offer_enabled','special_offer_type','special_offer_buy_qty','special_offer_free_qty','special_offer_note','festival_theme'];
+            const allowed = ['store_name','whatsapp','address','gstin','dl_no','gst_rate','admin_email','theme_color','dark_mode','bg_image','logo_image','promo_image','promo_video','promo_title','promo_sub','coupon_enabled','coupon_code','coupon_discount','coupons','special_offer_enabled','special_offer_type','special_offer_buy_qty','special_offer_free_qty','special_offer_note'];
             const payload = { id: 1, whatsapp: '918072956113' };
             allowed.forEach(key => { if (Object.prototype.hasOwnProperty.call(storeSettings, key)) payload[key] = storeSettings[key]; });
             return payload;
@@ -3045,7 +3007,6 @@ body.admin-view #view-admin .primary-btn{border-radius:11px;background:linear-gr
         }
  
         function applyStoreBranding() {
-            applyFestivalTheme();
             document.documentElement.style.setProperty('--brand', storeSettings.theme_color || '#ff6f61');
             document.body.classList.toggle('dark-mode', !!storeSettings.dark_mode);
             document.documentElement.style.setProperty(
@@ -3228,7 +3189,6 @@ body.admin-view #view-admin .primary-btn{border-radius:11px;background:linear-gr
                     <div class="badge-top-left">
                         ${disc > 0 ? `<span class="discount-badge">${disc}% OFF</span>` : ''}
                         ${p.rx ? `<span class="rx-badge">Rx Required</span>` : ''}
-                        ${p.product_offer_enabled ? `<span class="subha-product-offer-badge">🎁 ${String(p.product_offer_note || `Buy ${p.product_offer_buy_qty||1} Get ${p.product_offer_free_qty||1} Free`).replace(/</g,'&lt;').replace(/>/g,'&gt;')}</span>` : ''}
                     </div>
                     <button class="wish-icon ${wished ? 'active' : ''}" onclick="toggleWishlist('${p.id}')">
                         <i class="${wished ? 'ri-heart-3-fill' : 'ri-heart-3-line'}"></i>
@@ -4135,11 +4095,7 @@ body.admin-view #view-admin .primary-btn{border-radius:11px;background:linear-gr
             const rx=document.getElementById('adm-prod-rx').checked;
             const featured=document.getElementById('adm-prod-featured').checked;
             const gallery=images.length?images:(existingProduct?.images||(image?[image]:[]));
-            const productOfferEnabled=!!document.getElementById('adm-prod-offer-enabled')?.checked;
-            const productOfferBuy=Math.max(1,Math.min(999,Number(document.getElementById('adm-prod-offer-buy')?.value)||1));
-            const productOfferFree=Math.max(1,Math.min(999,Number(document.getElementById('adm-prod-offer-free')?.value)||1));
-            const productOfferNote=String(document.getElementById('adm-prod-offer-note')?.value||`Buy ${productOfferBuy} Get ${productOfferFree} Free`).trim().slice(0,90);
-            const item={id,name,salt,generic_name:salt,brand,manufacturer:brand,uses,usage:uses,indications:uses,description:uses,category,category_name:category,...(selectedCategoryRecord?.id?{category_id:selectedCategoryRecord.id}:{}),batch,batch_number:batch,expiry,expiry_date:expiry,mrp:mrp||price,price,selling_price:price,stock,image,image_url:image,images:gallery,video,video_url:video,search_keywords:searchKeywords,rx,featured,product_offer_enabled:productOfferEnabled,product_offer_buy_qty:productOfferBuy,product_offer_free_qty:productOfferFree,product_offer_note:productOfferEnabled?(productOfferNote||`Buy ${productOfferBuy} Get ${productOfferFree} Free`):'',updated_at:new Date().toISOString()};
+            const item={id,name,salt,generic_name:salt,brand,manufacturer:brand,uses,usage:uses,indications:uses,description:uses,category,category_name:category,...(selectedCategoryRecord?.id?{category_id:selectedCategoryRecord.id}:{}),batch,batch_number:batch,expiry,expiry_date:expiry,mrp:mrp||price,price,selling_price:price,stock,image,image_url:image,images:gallery,video,video_url:video,search_keywords:searchKeywords,rx,featured,updated_at:new Date().toISOString()};
             updateProductUploadProgress(82,'Saving medicine and stock','Sending product details to the database…',1);
             if(supabaseClient){
                 const result=await upsertWithSchemaFallback('subha_products',item);
@@ -4189,11 +4145,6 @@ body.admin-view #view-admin .primary-btn{border-radius:11px;background:linear-gr
             renderAdminProductImagePreview(editGallery);
             document.getElementById('adm-prod-rx').checked = !!p.rx;
             document.getElementById('adm-prod-featured').checked = !!p.featured;
-            const offerOn=document.getElementById('adm-prod-offer-enabled');if(offerOn)offerOn.checked=!!p.product_offer_enabled;
-            const offerBuy=document.getElementById('adm-prod-offer-buy');if(offerBuy)offerBuy.value=p.product_offer_buy_qty||1;
-            const offerFree=document.getElementById('adm-prod-offer-free');if(offerFree)offerFree.value=p.product_offer_free_qty||1;
-            const offerNote=document.getElementById('adm-prod-offer-note');if(offerNote)offerNote.value=p.product_offer_note||`Buy ${p.product_offer_buy_qty||1} Get ${p.product_offer_free_qty||1} Free`;
-            toggleProductOfferEditor();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
  
@@ -4218,11 +4169,6 @@ body.admin-view #view-admin .primary-btn{border-radius:11px;background:linear-gr
             if (photoPreview) photoPreview.innerHTML = '';
             document.getElementById('adm-prod-rx').checked = false;
             document.getElementById('adm-prod-featured').checked = true;
-            const offerOn=document.getElementById('adm-prod-offer-enabled');if(offerOn)offerOn.checked=false;
-            const offerBuy=document.getElementById('adm-prod-offer-buy');if(offerBuy)offerBuy.value=1;
-            const offerFree=document.getElementById('adm-prod-offer-free');if(offerFree)offerFree.value=1;
-            const offerNote=document.getElementById('adm-prod-offer-note');if(offerNote)offerNote.value='Buy 1 Get 1 Free';
-            toggleProductOfferEditor();
         }
  
         async function saveCategoryAdmin() {
@@ -4313,35 +4259,6 @@ body.admin-view #view-admin .primary-btn{border-radius:11px;background:linear-gr
             if (supabaseClient) {
                 await supabaseClient.from('subha_categories').delete().eq('id', id);
             }
-        }
- 
-        function toggleProductOfferEditor(){
-            const enabled=!!document.getElementById('adm-prod-offer-enabled')?.checked;
-            const fields=document.getElementById('adm-prod-offer-fields');
-            if(fields)fields.style.display=enabled?'grid':'none';
-        }
- 
-        async function saveFestivalTheme(theme){
-            const allowed=['none','pongal','diwali','christmas','deepavali','newyear'];
-            if(!allowed.includes(theme))return;
-            const previous=storeSettings.festival_theme||'none';
-            storeSettings.festival_theme=theme;
-            applyFestivalTheme();
-            if(supabaseClient && appCurrentUser?.isAdmin){
-                const {error}=await supabaseClient.from('subha_settings').upsert(cloudSettingsPayload());
-                if(error){storeSettings.festival_theme=previous;applyFestivalTheme();return showToast('Festival theme save failed: '+error.message,'error');}
-            }
-            saveStateLocal();
-            const status=document.getElementById('festival-theme-status');
-            if(status)status.textContent='Current theme: '+({none:'Classic',pongal:'Pongal',diwali:'Diwali',christmas:'Christmas',deepavali:'Deepavali Lights',newyear:'New Year'}[theme]);
-            showToast('Festival theme applied.','success');
-        }
- 
-        function applyFestivalTheme(){
-            const theme=storeSettings.festival_theme||'none';
-            document.body.dataset.festivalTheme=theme;
-            const status=document.getElementById('festival-theme-status');
-            if(status)status.textContent='Current theme: '+({none:'Classic',pongal:'Pongal',diwali:'Diwali',christmas:'Christmas',deepavali:'Deepavali Lights',newyear:'New Year'}[theme]||'Classic');
         }
  
         async function updateThemeSettings(color, dark) {
@@ -4523,5 +4440,101 @@ body.admin-view #view-admin .primary-btn{border-radius:11px;background:linear-gr
  
         function updateCartQty(id, delta) {
             const item = cart.find(i => i.id === id);
+            if (!item) return;
  
-[Showing 4525 of 5509 lines. The Edit tab has the whole file.]
+            const liveProd = products.find(p => p.id === id);
+            const availableStock = liveProd ? (Number(liveProd.stock) || 0) : 999;
+ 
+            const nextPaidQty = item.qty + delta;
+            const nextFreeQty = getSubhaOfferFreeQty(nextPaidQty);
+            if (delta > 0 && nextPaidQty + nextFreeQty > availableStock) {
+                return showToast(`Including ${nextFreeQty} free unit(s), the offer needs ${nextPaidQty + nextFreeQty} units. Only ${availableStock} available.`, 'error');
+            }
+ 
+            item.qty += delta;
+            if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+            saveStateLocal();
+            renderCart();
+        }
+ 
+        function clearCart() {
+            cart = [];
+            appliedCouponDiscount = 0;
+            appliedRewardCoins = 0;
+            const rewardInput=document.getElementById('reward-coins-use'); if(rewardInput) rewardInput.value='0';
+            currentRxImageData = '';
+            saveStateLocal();
+            renderCart();
+        }
+ 
+        function syncSeparateCouponEditor(){
+            const enabled=document.getElementById('adm-coupon-enabled');if(enabled)enabled.checked=!!storeSettings.coupon_enabled;
+            const code=document.getElementById('adm-coupon-code');if(code)code.value=storeSettings.coupon_code||'SUBHA10';
+            const discount=document.getElementById('adm-coupon-discount');if(discount)discount.value=storeSettings.coupon_discount||10;
+        }
+ 
+        async function persistCouponSettings(showMessage=true){
+            if(!supabaseClient)return {ok:false,error:'Cloud is not connected. Sign in as admin.'};
+            const code=String(document.getElementById('adm-coupon-code')?.value||'').trim().toUpperCase();
+            const discount=Number(document.getElementById('adm-coupon-discount')?.value||10);
+            if(!/^[A-Z0-9_-]{3,32}$/.test(code))return {ok:false,error:'Enter a valid coupon code (3–32 letters or numbers).'};
+            if(!Number.isFinite(discount)||discount<1||discount>90)return {ok:false,error:'Discount must be between 1% and 90%.'};
+            storeSettings.coupon_code=code;storeSettings.coupon_discount=discount;
+            storeSettings.coupons=[{code,discount,enabled:!!storeSettings.coupon_enabled}];
+            const {error}=await supabaseClient.from('subha_settings').upsert(cloudSettingsPayload());
+            if(error)return {ok:false,error:error.message};
+            saveStateLocal();applyStoreBranding();
+            if(showMessage)showToast('Coupon code and discount saved successfully.');
+            return {ok:true};
+        }
+        async function saveSpecialOfferSettings(){
+            if(!appCurrentUser?.isAdmin)return showToast('Admin sign-in is required to manage special offers.','error');
+            if(!supabaseClient)return showToast('Cloud connection unavailable. Offer settings were not saved.','error');
+            const enabled=!!document.getElementById('adm-special-offer-enabled')?.checked;
+            const type=document.getElementById('adm-special-offer-type')?.value||'buy_get';
+            const buy=Math.max(1,Math.min(99,Number(document.getElementById('adm-special-offer-buy')?.value)||1));
+            const free=Math.max(1,Math.min(99,Number(document.getElementById('adm-special-offer-free')?.value)||1));
+            const note=String(document.getElementById('adm-special-offer-note')?.value||'').trim().slice(0,100);
+            if(!note)return showToast('Enter the offer note customers should see.','error');
+            const previous={special_offer_enabled:storeSettings.special_offer_enabled,special_offer_type:storeSettings.special_offer_type,special_offer_buy_qty:storeSettings.special_offer_buy_qty,special_offer_free_qty:storeSettings.special_offer_free_qty,special_offer_note:storeSettings.special_offer_note};
+            Object.assign(storeSettings,{special_offer_enabled:enabled,special_offer_type:type,special_offer_buy_qty:buy,special_offer_free_qty:free,special_offer_note:note});
+            const {error}=await supabaseClient.from('subha_settings').upsert(cloudSettingsPayload());
+            if(error){Object.assign(storeSettings,previous);showToast('Offer save failed: '+error.message,'error');return;}
+            saveStateLocal();applyStoreBranding();
+            const status=document.getElementById('adm-special-offer-status');if(status)status.textContent=enabled?'Special offer saved and published to customers.':'Special offer disabled and saved.';
+            showToast(enabled?'Special offer published successfully.':'Special offer disabled successfully.','success');
+        }
+ 
+        async function saveSingleCoupon(){
+            const status=document.getElementById('adm-single-coupon-status');if(status)status.textContent='Saving coupon code…';
+            const r=await persistCouponSettings(false);
+            if(status)status.textContent=r.ok?'Coupon code and discount saved to cloud.':('Save failed: '+r.error);
+            showToast(r.ok?'Coupon code saved successfully.':'Coupon save failed: '+r.error,r.ok?'success':'error');
+        }
+        async function toggleSingleCoupon(){
+            if(!supabaseClient)return showToast('Cloud is not connected. Sign in as admin.','error');
+            const checkbox=document.getElementById('adm-coupon-enabled');
+            const status=document.getElementById('adm-single-coupon-status');
+            const previous=!!storeSettings.coupon_enabled;storeSettings.coupon_enabled=!!checkbox?.checked;
+            const r=await persistCouponSettings(false);
+            if(!r.ok){storeSettings.coupon_enabled=previous;if(checkbox)checkbox.checked=previous;showToast('Coupon enable setting failed: '+r.error,'error');if(status)status.textContent='Enable setting not saved.';return;}
+            if(status)status.textContent=storeSettings.coupon_enabled?'Coupon is enabled for customers.':'Coupon is disabled for customers.';
+            showToast(storeSettings.coupon_enabled?'Coupon enabled for customers.':'Coupon disabled for customers.');
+        }
+        async function savePromoVideoOnly(){
+            if(!supabaseClient||!appCurrentUser?.isAdmin)return showToast('Admin sign-in and cloud connection are required.','error');
+            const file=document.getElementById('adm-promo-video-file')?.files?.[0];if(!file)return showToast('Choose a promotional video first.','error');
+            if(file.size>50*1024*1024)return showToast('Promotional video must be 50 MB or smaller.','error');
+            const progress=document.getElementById('adm-promo-video-progress'),bar=document.getElementById('adm-promo-video-progress-bar'),label=document.getElementById('adm-promo-video-progress-label');
+            try{if(progress)progress.style.display='block';if(bar)bar.style.width='0%';if(label)label.textContent='Uploading '+file.name+' — 0%';const url=await subhaUploadStorage(file,PRODUCT_VIDEO_BUCKET,'videos','video',(percent,loaded,total)=>{if(bar)bar.style.width=percent+'%';if(label)label.textContent=`Uploading ${file.name} — ${percent}% (${(loaded/1048576).toFixed(1)} / ${(total/1048576).toFixed(1)} MB)`;});storeSettings.promo_video=url;const {error}=await supabaseClient.from('subha_settings').upsert(cloudSettingsPayload());if(error)throw error;saveStateLocal();applyStoreBranding();const preview=document.getElementById('adm-promo-video-preview');if(preview){preview.innerHTML='';const v=document.createElement('video');v.src=url;v.controls=true;v.playsInline=true;v.style.cssText='width:100%;max-width:320px;max-height:180px;background:#111;border-radius:8px;';preview.appendChild(v);}document.getElementById('adm-promo-video-file').value='';if(bar)bar.style.width='100%';if(label)label.textContent='Saved successfully — video is published.';await loadSavedPromoVideoLibrary();showToast('Promotional video uploaded and saved.');}catch(e){if(label)label.textContent='Upload/save failed: '+(e.message||e);showToast('Promotional video save failed: '+(e.message||e),'error');}
+        }
+ 
+        async function saveBrandImageOnly(){
+            if(!supabaseClient||!appCurrentUser?.isAdmin)return showToast('Admin sign-in and cloud connection are required.','error');
+            const file=document.getElementById('adm-brand-image-file')?.files?.[0];if(!file)return showToast('Choose a brand image first.','error');
+            try{storeSettings.promo_image=await uploadAdminImage(file,'brand-images');const {error}=await supabaseClient.from('subha_settings').upsert(cloudSettingsPayload());if(error)throw error;saveStateLocal();applyStoreBranding();document.getElementById('adm-brand-image-file').value='';showToast('Brand image saved and published.');}catch(e){showToast('Brand image save failed: '+(e.message||e),'error');}
+        }
+        async function saveBackgroundBannerOnly(){
+            if(!supabaseClient||!appCurrentUser?.isAdmin)return showToast('Admin sign-in and cloud connection are required.','error');
+ 
+[Showing 4538 of 5426 lines. The Edit tab has the whole file.]
