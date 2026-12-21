@@ -1168,8 +1168,8 @@ img { -webkit-user-drag: none; }
         .promo-banner-overlay { padding:8px 10px !important; }
         .promo-banner-overlay h2 { font-size:15px !important; line-height:1.15 !important; margin:3px 0 !important; }
         .promo-banner-overlay p { font-size:9px !important; line-height:1.2 !important; }
-
-
+ 
+ 
 /* Subha Medical customer-facing visual experience: lightweight motion + premium graphics */
 :root { --subha-glow: rgba(201,31,69,.18); }
 @keyframes subhaHeroDrift { 0%,100% { transform:translate3d(0,0,0) scale(1); } 50% { transform:translate3d(0,-8px,0) scale(1.015); } }
@@ -1178,7 +1178,7 @@ img { -webkit-user-drag: none; }
 @keyframes subhaCardIn { from { opacity:0; transform:translateY(15px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }
 @keyframes subhaFloat { 0%,100% { transform:translateY(0) rotate(-4deg); } 50% { transform:translateY(-7px) rotate(4deg); } }
 @keyframes subhaTickerGlow { 0%,100% { text-shadow:0 0 0 transparent; } 50% { text-shadow:0 0 12px rgba(255,255,255,.38); } }
-
+ 
 body { background:radial-gradient(ellipse at 8% 12%,rgba(255,225,233,.55),transparent 32%),radial-gradient(ellipse at 92% 34%,rgba(219,234,254,.48),transparent 30%),#f7f8fb !important; }
 .navbar { border-bottom:1px solid rgba(201,31,69,.10); backdrop-filter:blur(14px); }
 .brand-logo-badge { box-shadow:0 7px 20px var(--subha-glow); animation:subhaFloat 4.2s ease-in-out infinite; }
@@ -1227,9 +1227,9 @@ body { background:radial-gradient(ellipse at 8% 12%,rgba(255,225,233,.55),transp
 @media(prefers-reduced-motion:reduce) {
  *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; }
 }
-
-
-
+ 
+ 
+ 
         .adm-stock-alert{display:flex;align-items:flex-start;gap:12px;margin:0 0 14px;padding:13px 15px;border:1px solid rgba(220,38,38,.25);border-radius:16px;background:linear-gradient(120deg,rgba(254,226,226,.95),rgba(255,247,237,.96));color:#991b1b;box-shadow:0 8px 22px rgba(185,28,28,.08);animation:admStockAlertIn .4s ease both;position:relative;overflow:hidden}
         .adm-stock-alert:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(#ef4444,#f97316)}
         .adm-stock-alert-icon{width:36px;height:36px;flex:0 0 36px;border-radius:12px;display:grid;place-items:center;background:#fee2e2;color:#b91c1c;font-size:20px;animation:admStockAlertPulse 1.8s ease-in-out infinite}
@@ -1244,7 +1244,7 @@ body { background:radial-gradient(ellipse at 8% 12%,rgba(255,225,233,.55),transp
         .stock-progress-steps{display:flex;justify-content:space-between;gap:5px;position:relative;z-index:1;font-size:10px;color:var(--text-light);flex-wrap:wrap}.stock-progress-steps .done{color:#16a34a;font-weight:800}.stock-progress-steps .active{color:var(--text-dark);font-weight:800}
         @keyframes stockShine{0%,45%{transform:translateX(-110%)}75%,100%{transform:translateX(110%)}}@keyframes stockPulse{50%{transform:scale(1.08) rotate(5deg);box-shadow:0 7px 20px rgba(14,165,90,.32)}}@keyframes stockGradient{to{background-position:200% 0}}
         @media(prefers-reduced-motion:reduce){.stock-upload-progress:after,.stock-progress-icon,.stock-progress-fill{animation:none!important}*{scroll-behavior:auto!important;}}
-
+ 
         /* Subha visual enhancement layer — preserves existing layout and behaviour */
         :root { --subha-ease:cubic-bezier(.22,.8,.25,1); }
         .promo-banner-card { isolation:isolate; box-shadow:0 12px 32px rgba(15,23,42,.13); }
@@ -1266,7 +1266,7 @@ body { background:radial-gradient(ellipse at 8% 12%,rgba(255,225,233,.55),transp
         @keyframes subhaShimmer { 0%,55% {left:-40%;opacity:0} 65% {opacity:1} 100% {left:130%;opacity:0} }
         @keyframes subhaSoftPulse { 0%,100% {box-shadow:0 2px 8px rgba(255,111,97,.22)} 50% {box-shadow:0 4px 18px rgba(255,111,97,.4)} }
         @media (prefers-reduced-motion:reduce) { *,*::before,*::after {animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important} }
-
+ 
         /* Subha Medical admin/product editor finishing touches */
         @keyframes subhaAdminGlow { 0%,100%{box-shadow:0 8px 22px rgba(201,31,69,.07)} 50%{box-shadow:0 12px 30px rgba(201,31,69,.15)} }
         @keyframes subhaPhotoIn { from{opacity:0;transform:translateY(8px) scale(.97)} to{opacity:1;transform:translateY(0) scale(1)} }
@@ -1277,7 +1277,7 @@ body { background:radial-gradient(ellipse at 8% 12%,rgba(255,225,233,.55),transp
         .admin-tab:active,.primary-btn:active,.secondary-btn:active { transform:scale(.97); }
         .panel-card { box-shadow:0 8px 24px rgba(15,23,42,.055); }
         @media(prefers-reduced-motion:reduce){#adm-prod-image-preview > div,#adm-prod-upload-progress{animation:none!important;}}
-
+ 
 /* Admin workspace: remove customer storefront navigation while managing products */
 body.admin-view .navbar,
 body.admin-view .moving-ticker-wrap,
@@ -1296,7 +1296,7 @@ body.admin-view #view-admin button:active { transform: scale(.97); }
 @keyframes subhaOrderFade { from { opacity:0; } to { opacity:1; } }
 @keyframes subhaOrderPop { from { opacity:0; transform:translateY(18px) scale(.96); } to { opacity:1; transform:translateY(0) scale(1); } }
 @media (prefers-reduced-motion: reduce) { body.admin-view #view-admin, body.admin-view #view-admin * { animation:none !important; transition:none !important; } }
-
+ 
         /* Product browsing mode: hide the entire storefront header while scrolling products */
         body.product-scroll-mode:not(.admin-view) .navbar {
           display: none !important;
@@ -1312,7 +1312,7 @@ body.admin-view #view-admin button:active { transform: scale(.97); }
         @media (prefers-reduced-motion: no-preference) {
           body:not(.product-scroll-mode) .navbar { transition: opacity .18s ease, transform .18s ease; }
         }
-
+ 
         /* Compact product-search mode: keep only the search field visible */
         .search-focus-close { display:none; border:0; background:transparent; color:var(--text-muted,#64748b); width:34px; min-width:34px; height:34px; border-radius:10px; align-items:center; justify-content:center; font-size:21px; cursor:pointer; }
         body.search-focus-mode { scroll-padding-top:72px; }
@@ -1338,7 +1338,22 @@ body.admin-view #view-admin button:active { transform: scale(.97); }
           body.search-focus-mode .navbar .container-max { padding-left:10px !important; padding-right:10px !important; }
           body.search-focus-mode .navbar .search-bar { min-height:46px !important; padding:0 9px !important; }
         }
-
+ 
+ 
+/* Subha Medical: product-level offers and subtle seasonal ambience */
+.subha-product-offer-fields{animation:subhaOfferReveal .24s ease both}
+@keyframes subhaOfferReveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.subha-product-offer-badge{display:inline-flex;align-items:center;gap:3px;margin:4px 3px 0 0;padding:4px 7px;border-radius:7px;background:linear-gradient(110deg,#fff0c2,#ffe0a6);color:#854d0e;border:1px solid #f4c66b;font-size:10px;font-weight:900;box-shadow:0 2px 8px rgba(180,83,9,.12)}
+.festival-theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.festival-theme-btn{border:1px solid var(--border-color);border-radius:12px;background:var(--card-bg);color:var(--text-main);padding:10px 8px;font-weight:800;cursor:pointer;transition:box-shadow .2s ease,border-color .2s ease,background .2s ease}
+.festival-theme-btn:active{transform:scale(.98)}
+body[data-festival-theme="pongal"]{background-image:radial-gradient(ellipse at 4% 8%,rgba(245,158,11,.13),transparent 35%),radial-gradient(ellipse at 96% 12%,rgba(22,163,74,.10),transparent 34%),var(--bg-image)}
+body[data-festival-theme="diwali"],body[data-festival-theme="deepavali"]{background-image:radial-gradient(ellipse at 8% 6%,rgba(245,158,11,.16),transparent 28%),radial-gradient(ellipse at 92% 8%,rgba(249,115,22,.13),transparent 30%),var(--bg-image)}
+body[data-festival-theme="christmas"]{background-image:radial-gradient(ellipse at 6% 8%,rgba(22,163,74,.13),transparent 30%),radial-gradient(ellipse at 94% 8%,rgba(220,38,38,.12),transparent 30%),var(--bg-image)}
+body[data-festival-theme="newyear"]{background-image:radial-gradient(ellipse at 12% 5%,rgba(99,102,241,.13),transparent 30%),radial-gradient(ellipse at 90% 8%,rgba(217,70,239,.12),transparent 30%),var(--bg-image)}
+@media(max-width:520px){.festival-theme-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.subha-product-offer-editor{padding:11px!important}}
+@media(prefers-reduced-motion:reduce){.subha-product-offer-fields,.festival-theme-btn{animation:none!important;transition:none!important}}
+ 
 </style>
  </head>
  <body>
@@ -1769,6 +1784,16 @@ body.admin-view #view-admin button:active { transform: scale(.97); }
       <div style="margin-top:10px;">
        <label class="form-label">Other-language search names (Tamil, Hindi, English, etc.)</label> <input type="text" id="adm-prod-search-keywords" class="form-control" placeholder="Example: பாராசிட்டமால், पैरासिटामोल, paracetamol, fever tablet"> <small class="muted">Separate names with commas. Customers can find this medicine using any of these names or voice search.</small>
       </div>
+      <div class="subha-product-offer-editor" style="margin-top:14px;padding:14px;border:1px solid rgba(37,99,235,.18);border-radius:16px;background:linear-gradient(135deg,rgba(37,99,235,.055),rgba(20,184,166,.06));">
+       <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px;"><span style="font-size:22px;">🎁</span><strong>Optional offer for this product</strong><span class="muted" style="font-size:11px;">(only this item)</span></div>
+       <label style="display:flex;align-items:center;gap:9px;margin:8px 0;font-weight:700;"><input type="checkbox" id="adm-prod-offer-enabled" onchange="toggleProductOfferEditor()"> Enable offer for this medicine</label>
+       <div id="adm-prod-offer-fields" class="subha-product-offer-fields" style="display:none;grid-template-columns:1fr 1fr;gap:10px;">
+        <div><label class="form-label">Buy quantity</label><input type="number" id="adm-prod-offer-buy" class="form-control" min="1" max="999" value="1"></div>
+        <div><label class="form-label">Free quantity</label><input type="number" id="adm-prod-offer-free" class="form-control" min="1" max="999" value="1"></div>
+        <div style="grid-column:1/-1;"><label class="form-label">Offer message shown to customers</label><input type="text" id="adm-prod-offer-note" class="form-control" maxlength="90" value="Buy 1 Get 1 Free" placeholder="Example: Buy 10 Get 1 Free"></div>
+       </div>
+       <small class="muted">Example: Buy 1 Get 1 Free or Buy 10 Get 1 Free. This is a product-level offer label; it does not automatically change cart prices or quantities.</small>
+      </div>
       <div style="display: flex; gap: 18px; margin-top: 12px; font-size: 12.5px; font-weight: 700;">
        <label><input type="checkbox" id="adm-prod-rx"> Requires Prescription (Rx)</label> <label><input type="checkbox" id="adm-prod-featured" checked> Featured Priority</label>
       </div>
@@ -1840,6 +1865,19 @@ body.admin-view #view-admin button:active { transform: scale(.97); }
        <button class="swatch-btn" onclick="updateThemeSettings('#2563eb', false)"><span class="swatch-dot" style="background:#2563eb;"></span> Clinical Royal Blue</button>
        <button class="swatch-btn" onclick="updateThemeSettings('#16a34a', false)"><span class="swatch-dot" style="background:#16a34a;"></span> Herbal Emerald</button>
        <button class="swatch-btn" onclick="updateThemeSettings('#ff6f61', true)"><span class="swatch-dot" style="background:#0f172a;"></span> Night Dark Mode</button>
+      </div>
+      <div class="festival-theme-panel" style="margin:16px 0;padding:14px;border:1px solid var(--border-color);border-radius:16px;background:var(--card-bg);">
+       <h4 style="margin:0 0 6px;">🎉 Festival Background Themes</h4>
+       <p class="muted" style="margin:0 0 10px;font-size:12px;">Choose a seasonal look for the storefront. Product cards and medicine details remain unchanged.</p>
+       <div class="festival-theme-grid">
+        <button type="button" class="festival-theme-btn" onclick="saveFestivalTheme('none')">✨ Classic</button>
+        <button type="button" class="festival-theme-btn" onclick="saveFestivalTheme('pongal')">🌾 Pongal</button>
+        <button type="button" class="festival-theme-btn" onclick="saveFestivalTheme('diwali')">🪔 Diwali</button>
+        <button type="button" class="festival-theme-btn" onclick="saveFestivalTheme('christmas')">🎄 Christmas</button>
+        <button type="button" class="festival-theme-btn" onclick="saveFestivalTheme('deepavali')">🪔 Deepavali Lights</button>
+        <button type="button" class="festival-theme-btn" onclick="saveFestivalTheme('newyear')">🎊 New Year</button>
+       </div>
+       <div id="festival-theme-status" class="muted" style="font-size:12px;margin-top:8px;">Current theme: Classic</div>
       </div>
       <button type="button" class="secondary-btn" style="margin-top:8px;" onclick="saveThemeOnly()"><i class="ri-save-line"></i> Save Theme Settings</button>
       <hr style="border: none; border-top: 1px solid var(--border-color); margin: 16px 0;">
@@ -2078,7 +2116,7 @@ body.admin-view #view-admin button:active { transform: scale(.97); }
             promo_title: 'Your Trusted Neighbourhood Healthcare Partner',
             promo_sub: 'பெருமாநல்லூர் – குன்னத்தூர் சாலை, வள்ளிபுரம், திருப்பூர் - 638103',
             coupon_enabled: false, coupon_code: 'SUBHA10', coupon_discount: 10,
-            special_offer_enabled: false, special_offer_type: 'buy_get', special_offer_buy_qty: 1, special_offer_free_qty: 1, special_offer_note: 'Buy 1 Get 1 Free'
+            special_offer_enabled: false, special_offer_type: 'buy_get', special_offer_buy_qty: 1, special_offer_free_qty: 1, special_offer_note: 'Buy 1 Get 1 Free', festival_theme: 'none'
         }));
  
         function formatExpiryDisplay(expStr) {
@@ -2229,7 +2267,7 @@ body.admin-view #view-admin button:active { transform: scale(.97); }
         // Only these columns are written to the public store-settings table.
         // Never send admin_pin or other local-only fields to Supabase.
         function cloudSettingsPayload() {
-            const allowed = ['store_name','whatsapp','address','gstin','dl_no','gst_rate','admin_email','theme_color','dark_mode','bg_image','logo_image','promo_image','promo_video','promo_title','promo_sub','coupon_enabled','coupon_code','coupon_discount','coupons','special_offer_enabled','special_offer_type','special_offer_buy_qty','special_offer_free_qty','special_offer_note'];
+            const allowed = ['store_name','whatsapp','address','gstin','dl_no','gst_rate','admin_email','theme_color','dark_mode','bg_image','logo_image','promo_image','promo_video','promo_title','promo_sub','coupon_enabled','coupon_code','coupon_discount','coupons','special_offer_enabled','special_offer_type','special_offer_buy_qty','special_offer_free_qty','special_offer_note','festival_theme'];
             const payload = { id: 1, whatsapp: '918072956113' };
             allowed.forEach(key => { if (Object.prototype.hasOwnProperty.call(storeSettings, key)) payload[key] = storeSettings[key]; });
             return payload;
@@ -2763,7 +2801,7 @@ body { background-color:#f7f8fb; }
                         </div>
                     </div>
                 
-
+ 
 <style id="subha-scroll-stability-and-offer-polish">
 /* Stable mobile scrolling: remove continuously repainting fixed layers, blur and scroll-time transforms. */
 html{scroll-behavior:auto!important}
@@ -2802,6 +2840,22 @@ body:before,body:after{content:none!important;display:none!important;animation:n
 .subha-fx-reveal,.subha-fx-reveal.subha-fx-visible{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
 @media(max-width:700px){.p-card,.cat-card,.panel-card{transform:none!important;filter:none!important}}
 </style>
+ 
+<style id="subha-admin-premium-finish">
+@keyframes subhaAdminEnter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes subhaAlertRing{0%,100%{box-shadow:0 0 0 0 rgba(8,145,130,.18)}50%{box-shadow:0 0 0 7px rgba(8,145,130,0)}}
+body.admin-view #view-admin .section-header{border:1px solid rgba(8,145,130,.18);background:linear-gradient(115deg,#effcf9 0%,#f4f8ff 55%,#fff5f7 100%);border-radius:18px;box-shadow:0 10px 28px rgba(15,50,70,.08)}
+body.admin-view #view-admin .admin-tab{border-radius:12px;font-weight:800}
+body.admin-view #view-admin .admin-tab.active{background:linear-gradient(135deg,#087f78,#10a89a);box-shadow:0 7px 18px rgba(8,127,120,.2)}
+body.admin-view #view-admin .panel-card{border-radius:17px;border-color:rgba(100,116,139,.18);box-shadow:0 8px 24px rgba(15,23,42,.055)}
+body.admin-view #view-admin .form-control{border-radius:11px}
+body.admin-view #view-admin .primary-btn{border-radius:11px;background:linear-gradient(120deg,#087f78,#10a89a);box-shadow:0 6px 16px rgba(8,127,120,.18)}
+#subha-new-order-popup>div{animation:subhaAdminEnter .28s cubic-bezier(.2,.8,.2,1) both}
+#subha-new-order-popup button:first-child{animation:subhaAlertRing 2s ease-in-out 2}
+.toast{border-radius:13px;box-shadow:0 12px 30px rgba(15,23,42,.16)}
+@media(prefers-reduced-motion:reduce){#subha-new-order-popup>div,#subha-new-order-popup button:first-child{animation:none!important}}
+</style>
+ 
 </body>
                 </html>
             `);
@@ -2877,12 +2931,14 @@ body:before,body:after{content:none!important;display:none!important;animation:n
             const customer = document.createElement('div'); customer.textContent = `Customer: ${order.customer_name || 'Customer'}`;
             const phone = document.createElement('div'); phone.textContent = `Phone: ${order.customer_phone || 'Not provided'}`;
             const total = document.createElement('div'); total.textContent = `Order Total: ₹${Number(order.total || order.total_amount || 0).toFixed(2)}`; total.style.fontWeight = '800';
-            details.append(orderId, customer, phone, total);
+            const itemCount = Array.isArray(order.items) ? order.items.reduce((n, item) => n + (Number(item.qty || item.quantity) || 1), 0) : 0;
+            const items = document.createElement('div'); items.textContent = `Items: ${itemCount || (Array.isArray(order.items) ? order.items.length : 'See order details')}`;
+            details.append(orderId, customer, phone, items, total);
             const actions = document.createElement('div');
             actions.style.cssText = 'display:flex;gap:10px;margin-top:19px;';
             const view = document.createElement('button'); view.type='button'; view.textContent='View Order';
             view.style.cssText = 'flex:1;border:0;border-radius:12px;padding:13px 10px;background:linear-gradient(135deg,#078f87,#06a99b);color:#fff;font-weight:800;font-size:14px;box-shadow:0 7px 18px rgba(0,137,128,.22);';
-            view.onclick = () => { overlay.remove(); switchView('admin'); const tabBtn=document.querySelectorAll('.admin-tab')[3]; if(tabBtn) openAdminTab('tab-orders',tabBtn); };
+            view.onclick = () => { overlay.remove(); switchView('admin'); const tabBtn=document.querySelector('.admin-tab[onclick*="tab-orders"]'); if(tabBtn) openAdminTab('tab-orders',tabBtn); };
             const close = document.createElement('button'); close.type='button'; close.textContent='Later';
             close.style.cssText = 'border:1px solid #d7e4e1;border-radius:12px;padding:13px 18px;background:#fff;color:#40545a;font-weight:700;';
             close.onclick = () => overlay.remove();
@@ -2892,7 +2948,7 @@ body:before,body:after{content:none!important;display:none!important;animation:n
             overlay.addEventListener('click', e => { if (e.target === overlay) overlay.remove(); });
             document.body.append(overlay);
         }
-
+ 
         let subhaOrderRealtimeChannel = null;
         function setupSubhaOrderRealtime() {
             if (!supabaseClient || !appCurrentUser?.id || subhaOrderRealtimeChannel) return;
@@ -2927,7 +2983,7 @@ body:before,body:after{content:none!important;display:none!important;animation:n
                     try {
                         if ('Notification' in window && Notification.permission === 'granted') {
                             const n = new Notification(title, { body: body + '\nTap to open order details.', tag: `subha-order-${freshOrder.id}`, renotify: true, requireInteraction: true });
-                            n.onclick = () => { window.focus(); switchView('admin'); const tabBtn = document.querySelectorAll('.admin-tab')[3]; if (tabBtn) openAdminTab('tab-orders', tabBtn); n.close(); };
+                            n.onclick = () => { window.focus(); switchView('admin'); const tabBtn = document.querySelector('.admin-tab[onclick*="tab-orders"]'); if (tabBtn) openAdminTab('tab-orders', tabBtn); n.close(); };
                         }
                     } catch (err) { console.warn('Order notification unavailable:', err); }
                 })
@@ -2950,7 +3006,30 @@ body:before,body:after{content:none!important;display:none!important;animation:n
                             }
                         } catch (_) {}
                     }
-                }).subscribe();
+                }).subscribe((status, err) => {
+                    if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') console.warn('Order realtime channel unavailable; admin order polling remains active.', err || status);
+                });
+            // Realtime is the instant path. This lightweight fallback catches orders
+            // if the browser temporarily loses its Supabase realtime connection.
+            if (appCurrentUser?.isAdmin && !window.subhaAdminOrderPollTimer) {
+                window.subhaAdminOrderPollTimer = window.setInterval(async () => {
+                    if (!supabaseClient || !appCurrentUser?.isAdmin || document.hidden) return;
+                    try {
+                        const result = await supabaseClient.from('subha_orders').select('*').order('created_at', { ascending: false }).limit(20);
+                        if (result.error) { console.warn('Admin order notification check failed:', result.error); return; }
+                        const known = new Set(orders.map(o => String(o.id)));
+                        const newOnes = (result.data || []).filter(o => o.id && !known.has(String(o.id)));
+                        for (const order of newOnes.reverse()) {
+                            orders.unshift(order);
+                            saveStateLocal();
+                            showToast(`🔔 New customer order received – #${order.id}`);
+                            showAdminNewOrderPopup(order);
+                            try { if (navigator.vibrate) navigator.vibrate([220,100,360]); } catch (_) {}
+                        }
+                        if (newOnes.length) renderOrders();
+                    } catch (pollErr) { console.warn('Admin order polling error:', pollErr); }
+                }, 15000);
+            }
         }
  
         /* =========================================================================
@@ -2966,6 +3045,7 @@ body:before,body:after{content:none!important;display:none!important;animation:n
         }
  
         function applyStoreBranding() {
+            applyFestivalTheme();
             document.documentElement.style.setProperty('--brand', storeSettings.theme_color || '#ff6f61');
             document.body.classList.toggle('dark-mode', !!storeSettings.dark_mode);
             document.documentElement.style.setProperty(
@@ -3039,7 +3119,7 @@ body:before,body:after{content:none!important;display:none!important;animation:n
             const offerNote=document.getElementById('adm-special-offer-note'); if(offerNote) offerNote.value=storeSettings.special_offer_note||'Buy 1 Get 1 Free';
             const offerStrip=document.getElementById('subha-special-offer-strip');
             if(offerStrip){offerStrip.classList.toggle('hidden',!storeSettings.special_offer_enabled);const t=storeSettings.special_offer_type||'buy_get';const b=Number(storeSettings.special_offer_buy_qty)||1;const f=Number(storeSettings.special_offer_free_qty)||1;document.getElementById('subha-special-offer-title').textContent=t==='one_plus_one'?'🎁 Buy 1 + 1 Free':(t==='free_gift'?'🎁 Special Free Gift':'🎁 Buy '+b+' Get '+f+' Free');document.getElementById('subha-special-offer-note').textContent=storeSettings.special_offer_note||'Limited-time offer';}
-
+ 
             document.getElementById('adm-store-name').value = storeSettings.store_name || '';
             document.getElementById('adm-whatsapp').value = storeSettings.whatsapp || '';
             document.getElementById('adm-gstin').value = storeSettings.gstin || '33AAAAA0000A1Z5';
@@ -3148,6 +3228,7 @@ body:before,body:after{content:none!important;display:none!important;animation:n
                     <div class="badge-top-left">
                         ${disc > 0 ? `<span class="discount-badge">${disc}% OFF</span>` : ''}
                         ${p.rx ? `<span class="rx-badge">Rx Required</span>` : ''}
+                        ${p.product_offer_enabled ? `<span class="subha-product-offer-badge">🎁 ${String(p.product_offer_note || `Buy ${p.product_offer_buy_qty||1} Get ${p.product_offer_free_qty||1} Free`).replace(/</g,'&lt;').replace(/>/g,'&gt;')}</span>` : ''}
                     </div>
                     <button class="wish-icon ${wished ? 'active' : ''}" onclick="toggleWishlist('${p.id}')">
                         <i class="${wished ? 'ri-heart-3-fill' : 'ri-heart-3-line'}"></i>
@@ -3310,7 +3391,7 @@ body:before,body:after{content:none!important;display:none!important;animation:n
  
         let subhaSearchSuggestionProducts=[];
         function subhaSearchEscape(value) { return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
-
+ 
         // Keep the product grid as the main visible area while the customer scrolls.
         // Restore the full header automatically when the page returns near the top.
         (function initProductOnlyScrollMode(){
@@ -3335,14 +3416,14 @@ body:before,body:after{content:none!important;display:none!important;animation:n
             document.addEventListener('DOMContentLoaded', update);
             update();
         })();
-
+ 
         function enterSearchFocusMode() {
             if (document.body.classList.contains('admin-view')) return;
             document.body.classList.add('search-focus-mode');
             const header = document.querySelector('.navbar');
             if (header) header.classList.add('search-compact-active');
         }
-
+ 
         function exitSearchFocusMode() {
             document.body.classList.remove('search-focus-mode');
             const header = document.querySelector('.navbar');
@@ -3350,7 +3431,7 @@ body:before,body:after{content:none!important;display:none!important;animation:n
             const input = document.getElementById('search-input');
             if (input) input.blur();
         }
-
+ 
         document.addEventListener('DOMContentLoaded', () => {
             const searchInput = document.getElementById('search-input');
             if (searchInput) searchInput.addEventListener('focus', enterSearchFocusMode);
@@ -3358,7 +3439,7 @@ body:before,body:after{content:none!important;display:none!important;animation:n
                 if (event.key === 'Escape' && document.body.classList.contains('search-focus-mode')) exitSearchFocusMode();
             });
         });
-
+ 
         function handleSubhaSearchInput() {
             renderStoreProducts();
             const input=document.getElementById('search-input');
@@ -3454,7 +3535,7 @@ body:before,body:after{content:none!important;display:none!important;animation:n
                     </tr>`;
             }).join('') || `<tr><td colspan="7" class="muted">${query ? 'No products found. Try another medicine name.' : 'No products in inventory. Add your first product above.'}</td></tr>`;
         }
-
+ 
         function showLoginHeartAnimation() {
             const overlay = document.getElementById('login-heart-overlay');
             if (!overlay) return;
@@ -3906,7 +3987,7 @@ body:before,body:after{content:none!important;display:none!important;animation:n
                 box.appendChild(wrap);
             });
         }
-
+ 
         function previewSelectedProductImages() {
             const input = document.getElementById('adm-prod-image-file');
             const files = Array.from(input?.files || []);
@@ -3926,7 +4007,7 @@ body:before,body:after{content:none!important;display:none!important;animation:n
             renderAdminProductImagePreview(files.map(file => URL.createObjectURL(file)));
             showToast(`${files.length} product photo(s) selected. Choose which photo should appear first, then save the medicine.`, 'success');
         }
-
+ 
         function updateProductUploadProgress(percent, title, detail, stage) {
             const box=document.getElementById('adm-prod-upload-progress');
             const fill=document.getElementById('adm-prod-progress-fill');
@@ -3940,6 +4021,44 @@ body:before,body:after{content:none!important;display:none!important;animation:n
             if(sub)sub.textContent=detail||'Please wait…';
             ['upload','save','check'].forEach((key,i)=>{const el=document.getElementById('adm-prod-step-'+key);if(el){el.classList.toggle('done',i<stage);el.classList.toggle('active',i===stage);}});
         }
+        // Medicine identity verification: ignore harmless name differences such as
+        // "Dolo 650 Tablet" vs "Dolo" while preserving different strengths.
+        function subhaMedicineIdentity(product) {
+            const rawName = String(product?.name || product?.product_name || '').toLocaleLowerCase().normalize('NFKC');
+            const rawSalt = String(product?.salt || product?.generic_name || product?.composition || '').toLocaleLowerCase().normalize('NFKC');
+            const all = `${rawName} ${rawSalt}`;
+            const strengthMatches = [...all.matchAll(/\b(\d+(?:\.\d+)?)\s*(mg|mcg|μg|ug|g|gm|ml|iu|units?)\b/gi)];
+            const strengths = strengthMatches.map(m => `${Number(m[1])}${m[2].toLowerCase().replace('μ','u')}`);
+            // Many catalogue names write the strength without a unit (e.g. Dolo 650).
+            // Treat that number as the same strength when the salt also says 650 mg.
+            const explicitNumbers = new Set(strengthMatches.map(m => String(Number(m[1]))));
+            for (const m of rawName.matchAll(/(?:\b|(?<=[\p{L}]))(\d{3,4})\b/gu)) if (!explicitNumbers.has(String(Number(m[1])))) strengths.push(`${Number(m[1])}unitless`);
+            const uniqueStrengths = [...new Set(strengths)].sort();
+            const clean = value => String(value || '')
+                .replace(/\b\d+(?:\.\d+)?\s*(?:mg|mcg|μg|ug|g|gm|ml|iu|units?)\b/gi, ' ')
+                .replace(/(?:\b|(?<=[\p{L}]))\d{3,4}\b/gu, ' ')
+                .replace(/\b(?:tablet|tablets|tab|tabs|capsule|capsules|cap|caps|syrup|suspension|injection|inj|strip|strips|pack|pcs|piece|pieces)\b/gi, ' ')
+                .replace(/\b\d+\s*(?:s|'s)\b/gi, ' ')
+                .replace(/[^\p{L}\p{N}]+/gu, ' ').replace(/\s+/g, ' ').trim();
+            return { name: clean(rawName), salt: clean(rawSalt), strengths: uniqueStrengths };
+        }
+        function subhaSameMedicine(a, b) {
+            const x = subhaMedicineIdentity(a), y = subhaMedicineIdentity(b);
+            if (!x.name || !y.name || x.name !== y.name) return false;
+            if (x.salt && y.salt && x.salt !== y.salt) return false;
+            // If both records carry strength, require a matching dose. A bare
+            // number in a brand name (650) may match an explicit 650mg salt entry.
+            if (x.strengths.length && y.strengths.length) {
+                const compatible = x.strengths.some(xs => y.strengths.some(ys => {
+                    if (xs === ys) return true;
+                    const xm = xs.match(/^([\d.]+)(.*)$/), ym = ys.match(/^([\d.]+)(.*)$/);
+                    return !!xm && !!ym && xm[1] === ym[1] && (xm[2] === 'unitless' || ym[2] === 'unitless');
+                }));
+                if (!compatible) return false;
+            }
+            return true;
+        }
+ 
         async function saveProductAdmin() {
             const saveBtn=document.getElementById('adm-prod-save-btn');
             if(saveBtn?.disabled)return;
@@ -3964,13 +4083,22 @@ body:before,body:after{content:none!important;display:none!important;animation:n
             let video = document.getElementById('adm-prod-video').value.trim();
             let imageFiles = Array.from(document.getElementById('adm-prod-image-file')?.files || []);
             const existingProduct = products.find(p => String(p.id) === String(id));
-            const normalizeDuplicateKey = value => String(value || '').trim().toLocaleLowerCase().replace(/\s+/g, ' ');
-            if (name && batch) {
-                const duplicate = products.find(p => String(p.id) !== String(id) && normalizeDuplicateKey(p.name) === normalizeDuplicateKey(name) && normalizeDuplicateKey(p.batch || p.batch_number || p.batch_no) === normalizeDuplicateKey(batch));
+            if (name) {
+                // Refresh the cloud inventory before checking so a product added from
+                // another admin device is also detected. Fail closed if verification fails.
+                if (supabaseClient) {
+                    const latest = await fetchAllCloudRows('subha_products');
+                    if (latest.error) throw new Error('Medicine duplicate verification could not reach cloud inventory. Please check your connection and try again.');
+                    products = (latest.data || []).map(normalizeCloudProduct).filter(p => p.id && p.name);
+                }
+                const candidate = { id, name, salt, brand };
+                const unchangedMedicineBeingEdited = existingProduct && subhaSameMedicine(candidate, existingProduct);
+                const duplicate = unchangedMedicineBeingEdited ? null : products.find(p => String(p.id) !== String(id) && subhaSameMedicine(candidate, p));
                 if (duplicate) {
+                    const safeName = String(duplicate.name || name).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
                     finish();
-                    showToast(`Duplicate product blocked: “${name}” with batch “${batch}” already exists. Edit the existing product to update its stock.`, 'error');
-                    document.getElementById('adm-prod-batch')?.focus();
+                    showToast(`Duplicate medicine blocked: “${safeName}” is already in inventory. Please edit the existing medicine and update its stock instead of adding it again.`, 'error');
+                    document.getElementById('adm-prod-name')?.focus();
                     return;
                 }
             }
@@ -4007,7 +4135,11 @@ body:before,body:after{content:none!important;display:none!important;animation:n
             const rx=document.getElementById('adm-prod-rx').checked;
             const featured=document.getElementById('adm-prod-featured').checked;
             const gallery=images.length?images:(existingProduct?.images||(image?[image]:[]));
-            const item={id,name,salt,generic_name:salt,brand,manufacturer:brand,uses,usage:uses,indications:uses,description:uses,category,category_name:category,...(selectedCategoryRecord?.id?{category_id:selectedCategoryRecord.id}:{}),batch,batch_number:batch,expiry,expiry_date:expiry,mrp:mrp||price,price,selling_price:price,stock,image,image_url:image,images:gallery,video,video_url:video,search_keywords:searchKeywords,rx,featured,updated_at:new Date().toISOString()};
+            const productOfferEnabled=!!document.getElementById('adm-prod-offer-enabled')?.checked;
+            const productOfferBuy=Math.max(1,Math.min(999,Number(document.getElementById('adm-prod-offer-buy')?.value)||1));
+            const productOfferFree=Math.max(1,Math.min(999,Number(document.getElementById('adm-prod-offer-free')?.value)||1));
+            const productOfferNote=String(document.getElementById('adm-prod-offer-note')?.value||`Buy ${productOfferBuy} Get ${productOfferFree} Free`).trim().slice(0,90);
+            const item={id,name,salt,generic_name:salt,brand,manufacturer:brand,uses,usage:uses,indications:uses,description:uses,category,category_name:category,...(selectedCategoryRecord?.id?{category_id:selectedCategoryRecord.id}:{}),batch,batch_number:batch,expiry,expiry_date:expiry,mrp:mrp||price,price,selling_price:price,stock,image,image_url:image,images:gallery,video,video_url:video,search_keywords:searchKeywords,rx,featured,product_offer_enabled:productOfferEnabled,product_offer_buy_qty:productOfferBuy,product_offer_free_qty:productOfferFree,product_offer_note:productOfferEnabled?(productOfferNote||`Buy ${productOfferBuy} Get ${productOfferFree} Free`):'',updated_at:new Date().toISOString()};
             updateProductUploadProgress(82,'Saving medicine and stock','Sending product details to the database…',1);
             if(supabaseClient){
                 const result=await upsertWithSchemaFallback('subha_products',item);
@@ -4031,7 +4163,7 @@ body:before,body:after{content:none!important;display:none!important;animation:n
             } catch(err){console.error('Product upload/save error:',err);showToast(err.message||'Product could not be saved. Please retry.','error');}
             finally{finish();}
         }
-
+ 
         function editProductAdmin(id) {
             const p = products.find(x => x.id === id);
             if (!p) return;
@@ -4057,6 +4189,11 @@ body:before,body:after{content:none!important;display:none!important;animation:n
             renderAdminProductImagePreview(editGallery);
             document.getElementById('adm-prod-rx').checked = !!p.rx;
             document.getElementById('adm-prod-featured').checked = !!p.featured;
+            const offerOn=document.getElementById('adm-prod-offer-enabled');if(offerOn)offerOn.checked=!!p.product_offer_enabled;
+            const offerBuy=document.getElementById('adm-prod-offer-buy');if(offerBuy)offerBuy.value=p.product_offer_buy_qty||1;
+            const offerFree=document.getElementById('adm-prod-offer-free');if(offerFree)offerFree.value=p.product_offer_free_qty||1;
+            const offerNote=document.getElementById('adm-prod-offer-note');if(offerNote)offerNote.value=p.product_offer_note||`Buy ${p.product_offer_buy_qty||1} Get ${p.product_offer_free_qty||1} Free`;
+            toggleProductOfferEditor();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
  
@@ -4081,6 +4218,11 @@ body:before,body:after{content:none!important;display:none!important;animation:n
             if (photoPreview) photoPreview.innerHTML = '';
             document.getElementById('adm-prod-rx').checked = false;
             document.getElementById('adm-prod-featured').checked = true;
+            const offerOn=document.getElementById('adm-prod-offer-enabled');if(offerOn)offerOn.checked=false;
+            const offerBuy=document.getElementById('adm-prod-offer-buy');if(offerBuy)offerBuy.value=1;
+            const offerFree=document.getElementById('adm-prod-offer-free');if(offerFree)offerFree.value=1;
+            const offerNote=document.getElementById('adm-prod-offer-note');if(offerNote)offerNote.value='Buy 1 Get 1 Free';
+            toggleProductOfferEditor();
         }
  
         async function saveCategoryAdmin() {
@@ -4093,7 +4235,7 @@ body:before,body:after{content:none!important;display:none!important;animation:n
             const imageFile = document.getElementById('adm-cat-image-file')?.files?.[0];
             if (imageFile) { try { image = await uploadAdminImage(imageFile, 'categories'); } catch (err) { return showToast(err.message || 'Category image upload failed.', 'error'); } }
             if (!name) return showToast('Enter Category Name', 'error');
-
+ 
             const catObj = { id, name, label_ta: name, label_en: name, label_hi: name, category_name: name, image, image_url: image, updated_at: new Date().toISOString() };
             if (supabaseClient) {
                 showToast(existingCategory ? 'Updating category in cloud…' : 'Saving category to cloud…');
@@ -4117,7 +4259,7 @@ body:before,body:after{content:none!important;display:none!important;animation:n
                         return showToast('Category update failed. ' + (updateResult.error.message || 'Check category table permissions.'), 'error');
                     }
                     if (!updateResult?.data?.length) return showToast('Category was not found in cloud. Refresh the page and try again.', 'error');
-
+ 
                     // Keep existing medicines assigned to this category after a rename.
                     if (oldName && oldName !== name) {
                         const { error: productUpdateError } = await supabaseClient.from('subha_products').update({ category: name }).eq('category', oldName);
@@ -4134,7 +4276,7 @@ body:before,body:after{content:none!important;display:none!important;animation:n
                     }
                 }
             }
-
+ 
             const normalizedCategory = { ...catObj, id:String(id), name };
             if (existingIndex >= 0) categories[existingIndex] = normalizedCategory;
             else categories.push(normalizedCategory);
@@ -4171,6 +4313,35 @@ body:before,body:after{content:none!important;display:none!important;animation:n
             if (supabaseClient) {
                 await supabaseClient.from('subha_categories').delete().eq('id', id);
             }
+        }
+ 
+        function toggleProductOfferEditor(){
+            const enabled=!!document.getElementById('adm-prod-offer-enabled')?.checked;
+            const fields=document.getElementById('adm-prod-offer-fields');
+            if(fields)fields.style.display=enabled?'grid':'none';
+        }
+ 
+        async function saveFestivalTheme(theme){
+            const allowed=['none','pongal','diwali','christmas','deepavali','newyear'];
+            if(!allowed.includes(theme))return;
+            const previous=storeSettings.festival_theme||'none';
+            storeSettings.festival_theme=theme;
+            applyFestivalTheme();
+            if(supabaseClient && appCurrentUser?.isAdmin){
+                const {error}=await supabaseClient.from('subha_settings').upsert(cloudSettingsPayload());
+                if(error){storeSettings.festival_theme=previous;applyFestivalTheme();return showToast('Festival theme save failed: '+error.message,'error');}
+            }
+            saveStateLocal();
+            const status=document.getElementById('festival-theme-status');
+            if(status)status.textContent='Current theme: '+({none:'Classic',pongal:'Pongal',diwali:'Diwali',christmas:'Christmas',deepavali:'Deepavali Lights',newyear:'New Year'}[theme]);
+            showToast('Festival theme applied.','success');
+        }
+ 
+        function applyFestivalTheme(){
+            const theme=storeSettings.festival_theme||'none';
+            document.body.dataset.festivalTheme=theme;
+            const status=document.getElementById('festival-theme-status');
+            if(status)status.textContent='Current theme: '+({none:'Classic',pongal:'Pongal',diwali:'Diwali',christmas:'Christmas',deepavali:'Deepavali Lights',newyear:'New Year'}[theme]||'Classic');
         }
  
         async function updateThemeSettings(color, dark) {
@@ -4314,7 +4485,7 @@ body:before,body:after{content:none!important;display:none!important;animation:n
             const free = Math.max(0, Number(storeSettings.special_offer_free_qty) || 0);
             return Math.floor(Math.max(0, Number(paidQty) || 0) / buy) * free;
         }
-
+ 
         function addToCart(prodId) {
             const p = products.find(x => x.id === prodId);
             if (!p) return;
@@ -4352,986 +4523,5 @@ body:before,body:after{content:none!important;display:none!important;animation:n
  
         function updateCartQty(id, delta) {
             const item = cart.find(i => i.id === id);
-            if (!item) return;
  
-            const liveProd = products.find(p => p.id === id);
-            const availableStock = liveProd ? (Number(liveProd.stock) || 0) : 999;
- 
-            const nextPaidQty = item.qty + delta;
-            const nextFreeQty = getSubhaOfferFreeQty(nextPaidQty);
-            if (delta > 0 && nextPaidQty + nextFreeQty > availableStock) {
-                return showToast(`Including ${nextFreeQty} free unit(s), the offer needs ${nextPaidQty + nextFreeQty} units. Only ${availableStock} available.`, 'error');
-            }
-
-            item.qty += delta;
-            if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
-            saveStateLocal();
-            renderCart();
-        }
- 
-        function clearCart() {
-            cart = [];
-            appliedCouponDiscount = 0;
-            appliedRewardCoins = 0;
-            const rewardInput=document.getElementById('reward-coins-use'); if(rewardInput) rewardInput.value='0';
-            currentRxImageData = '';
-            saveStateLocal();
-            renderCart();
-        }
- 
-        function syncSeparateCouponEditor(){
-            const enabled=document.getElementById('adm-coupon-enabled');if(enabled)enabled.checked=!!storeSettings.coupon_enabled;
-            const code=document.getElementById('adm-coupon-code');if(code)code.value=storeSettings.coupon_code||'SUBHA10';
-            const discount=document.getElementById('adm-coupon-discount');if(discount)discount.value=storeSettings.coupon_discount||10;
-        }
- 
-        async function persistCouponSettings(showMessage=true){
-            if(!supabaseClient)return {ok:false,error:'Cloud is not connected. Sign in as admin.'};
-            const code=String(document.getElementById('adm-coupon-code')?.value||'').trim().toUpperCase();
-            const discount=Number(document.getElementById('adm-coupon-discount')?.value||10);
-            if(!/^[A-Z0-9_-]{3,32}$/.test(code))return {ok:false,error:'Enter a valid coupon code (3–32 letters or numbers).'};
-            if(!Number.isFinite(discount)||discount<1||discount>90)return {ok:false,error:'Discount must be between 1% and 90%.'};
-            storeSettings.coupon_code=code;storeSettings.coupon_discount=discount;
-            storeSettings.coupons=[{code,discount,enabled:!!storeSettings.coupon_enabled}];
-            const {error}=await supabaseClient.from('subha_settings').upsert(cloudSettingsPayload());
-            if(error)return {ok:false,error:error.message};
-            saveStateLocal();applyStoreBranding();
-            if(showMessage)showToast('Coupon code and discount saved successfully.');
-            return {ok:true};
-        }
-        async function saveSpecialOfferSettings(){
-            if(!appCurrentUser?.isAdmin)return showToast('Admin sign-in is required to manage special offers.','error');
-            if(!supabaseClient)return showToast('Cloud connection unavailable. Offer settings were not saved.','error');
-            const enabled=!!document.getElementById('adm-special-offer-enabled')?.checked;
-            const type=document.getElementById('adm-special-offer-type')?.value||'buy_get';
-            const buy=Math.max(1,Math.min(99,Number(document.getElementById('adm-special-offer-buy')?.value)||1));
-            const free=Math.max(1,Math.min(99,Number(document.getElementById('adm-special-offer-free')?.value)||1));
-            const note=String(document.getElementById('adm-special-offer-note')?.value||'').trim().slice(0,100);
-            if(!note)return showToast('Enter the offer note customers should see.','error');
-            const previous={special_offer_enabled:storeSettings.special_offer_enabled,special_offer_type:storeSettings.special_offer_type,special_offer_buy_qty:storeSettings.special_offer_buy_qty,special_offer_free_qty:storeSettings.special_offer_free_qty,special_offer_note:storeSettings.special_offer_note};
-            Object.assign(storeSettings,{special_offer_enabled:enabled,special_offer_type:type,special_offer_buy_qty:buy,special_offer_free_qty:free,special_offer_note:note});
-            const {error}=await supabaseClient.from('subha_settings').upsert(cloudSettingsPayload());
-            if(error){Object.assign(storeSettings,previous);showToast('Offer save failed: '+error.message,'error');return;}
-            saveStateLocal();applyStoreBranding();
-            const status=document.getElementById('adm-special-offer-status');if(status)status.textContent=enabled?'Special offer saved and published to customers.':'Special offer disabled and saved.';
-            showToast(enabled?'Special offer published successfully.':'Special offer disabled successfully.','success');
-        }
-
-        async function saveSingleCoupon(){
-            const status=document.getElementById('adm-single-coupon-status');if(status)status.textContent='Saving coupon code…';
-            const r=await persistCouponSettings(false);
-            if(status)status.textContent=r.ok?'Coupon code and discount saved to cloud.':('Save failed: '+r.error);
-            showToast(r.ok?'Coupon code saved successfully.':'Coupon save failed: '+r.error,r.ok?'success':'error');
-        }
-        async function toggleSingleCoupon(){
-            if(!supabaseClient)return showToast('Cloud is not connected. Sign in as admin.','error');
-            const checkbox=document.getElementById('adm-coupon-enabled');
-            const status=document.getElementById('adm-single-coupon-status');
-            const previous=!!storeSettings.coupon_enabled;storeSettings.coupon_enabled=!!checkbox?.checked;
-            const r=await persistCouponSettings(false);
-            if(!r.ok){storeSettings.coupon_enabled=previous;if(checkbox)checkbox.checked=previous;showToast('Coupon enable setting failed: '+r.error,'error');if(status)status.textContent='Enable setting not saved.';return;}
-            if(status)status.textContent=storeSettings.coupon_enabled?'Coupon is enabled for customers.':'Coupon is disabled for customers.';
-            showToast(storeSettings.coupon_enabled?'Coupon enabled for customers.':'Coupon disabled for customers.');
-        }
-        async function savePromoVideoOnly(){
-            if(!supabaseClient||!appCurrentUser?.isAdmin)return showToast('Admin sign-in and cloud connection are required.','error');
-            const file=document.getElementById('adm-promo-video-file')?.files?.[0];if(!file)return showToast('Choose a promotional video first.','error');
-            if(file.size>50*1024*1024)return showToast('Promotional video must be 50 MB or smaller.','error');
-            const progress=document.getElementById('adm-promo-video-progress'),bar=document.getElementById('adm-promo-video-progress-bar'),label=document.getElementById('adm-promo-video-progress-label');
-            try{if(progress)progress.style.display='block';if(bar)bar.style.width='0%';if(label)label.textContent='Uploading '+file.name+' — 0%';const url=await subhaUploadStorage(file,PRODUCT_VIDEO_BUCKET,'videos','video',(percent,loaded,total)=>{if(bar)bar.style.width=percent+'%';if(label)label.textContent=`Uploading ${file.name} — ${percent}% (${(loaded/1048576).toFixed(1)} / ${(total/1048576).toFixed(1)} MB)`;});storeSettings.promo_video=url;const {error}=await supabaseClient.from('subha_settings').upsert(cloudSettingsPayload());if(error)throw error;saveStateLocal();applyStoreBranding();const preview=document.getElementById('adm-promo-video-preview');if(preview){preview.innerHTML='';const v=document.createElement('video');v.src=url;v.controls=true;v.playsInline=true;v.style.cssText='width:100%;max-width:320px;max-height:180px;background:#111;border-radius:8px;';preview.appendChild(v);}document.getElementById('adm-promo-video-file').value='';if(bar)bar.style.width='100%';if(label)label.textContent='Saved successfully — video is published.';await loadSavedPromoVideoLibrary();showToast('Promotional video uploaded and saved.');}catch(e){if(label)label.textContent='Upload/save failed: '+(e.message||e);showToast('Promotional video save failed: '+(e.message||e),'error');}
-        }
- 
-        async function saveBrandImageOnly(){
-            if(!supabaseClient||!appCurrentUser?.isAdmin)return showToast('Admin sign-in and cloud connection are required.','error');
-            const file=document.getElementById('adm-brand-image-file')?.files?.[0];if(!file)return showToast('Choose a brand image first.','error');
-            try{storeSettings.promo_image=await uploadAdminImage(file,'brand-images');const {error}=await supabaseClient.from('subha_settings').upsert(cloudSettingsPayload());if(error)throw error;saveStateLocal();applyStoreBranding();document.getElementById('adm-brand-image-file').value='';showToast('Brand image saved and published.');}catch(e){showToast('Brand image save failed: '+(e.message||e),'error');}
-        }
-        async function saveBackgroundBannerOnly(){
-            if(!supabaseClient||!appCurrentUser?.isAdmin)return showToast('Admin sign-in and cloud connection are required.','error');
-            try{const bgFile=document.getElementById('adm-bg-file')?.files?.[0],bannerFile=document.getElementById('adm-promo-file')?.files?.[0];const bgUrl=document.getElementById('adm-bg-image')?.value.trim(),bannerUrl=document.getElementById('adm-promo-image')?.value.trim();if(bgFile)storeSettings.bg_image=await uploadAdminImage(bgFile,'backgrounds');else if(bgUrl)storeSettings.bg_image=bgUrl;if(bannerFile)storeSettings.promo_image=await uploadAdminImage(bannerFile,'promo-banners');else if(bannerUrl)storeSettings.promo_image=bannerUrl;const {error}=await supabaseClient.from('subha_settings').upsert(cloudSettingsPayload());if(error)throw error;saveStateLocal();applyStoreBranding();['adm-bg-file','adm-promo-file'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});showToast('Background and promotional banner settings saved.');}catch(e){showToast('Background/banner save failed: '+(e.message||e),'error');}
-        }
-        async function savePromoTextOnly(){
-            if(!supabaseClient||!appCurrentUser?.isAdmin)return showToast('Admin sign-in and cloud connection are required.','error');
-            storeSettings.promo_title=document.getElementById('adm-promo-title')?.value.trim()||'';storeSettings.promo_sub=document.getElementById('adm-promo-sub')?.value.trim()||'';
-            const {error}=await supabaseClient.from('subha_settings').upsert(cloudSettingsPayload());if(error)return showToast('Promo text save failed: '+error.message,'error');saveStateLocal();applyStoreBranding();showToast('Promo heading and subtitle saved.');
-        }
-        async function saveThemeOnly(){
-            if(!supabaseClient||!appCurrentUser?.isAdmin)return showToast('Admin sign-in and cloud connection are required.','error');
-            const {error}=await supabaseClient.from('subha_settings').upsert(cloudSettingsPayload());if(error)return showToast('Theme save failed: '+error.message,'error');saveStateLocal();applyStoreBranding();showToast('Theme settings saved to cloud.');
-        }
- 
-        async function saveLogoOnly(){
-            if(!appCurrentUser?.isAdmin||!supabaseClient)return showToast('Admin sign-in and cloud connection are required to save the logo.','error');
-            const input=document.getElementById('adm-logo-file');const file=input?.files?.[0];const status=document.getElementById('adm-logo-save-status');
-            if(!file&&!storeSettings.logo_image)return showToast('Choose a logo image first.','error');
-            try{
-                if(file){const mime=subhaFileMime(file,'image');if(!['image/jpeg','image/png','image/webp','image/avif'].includes(mime)||file.size>8*1024*1024)throw new Error('Choose JPG, PNG, WEBP or AVIF up to 8 MB.');showToast('Uploading logo…');storeSettings.logo_image=await uploadAdminImage(file,'store-logo');}
-                const {error}=await supabaseClient.from('subha_settings').upsert(cloudSettingsPayload());if(error)throw error;
-                saveStateLocal();applyStoreBranding();
-                const box=document.getElementById('adm-logo-preview');if(box){box.innerHTML='';const img=document.createElement('img');img.src=resolveSubhaStorageUrl(storeSettings.logo_image,PRODUCT_IMAGE_BUCKET);img.alt='Saved Subha Medical logo';img.style.cssText='max-width:180px;max-height:110px;object-fit:contain;background:#fff;border:1px solid var(--border-color);border-radius:8px;padding:4px;';img.onerror=()=>{if(status)status.textContent='Logo uploaded, but the public image URL could not load. Check product-images bucket public access.';};box.appendChild(img);}
-                if(input)input.value='';if(status)status.textContent='Logo uploaded and saved to Supabase successfully.';showToast('Logo saved and published to the customer header.','success');
-            }catch(e){if(status)status.textContent='Logo save failed: '+(e.message||e);showToast('Logo upload/save failed: '+(e.message||e),'error');}
-        }
- 
-        function openProductImageZoom(src,title){
-            if(!src)return;
-            let modal=document.getElementById('subha-product-image-zoom');
-            if(!modal){modal=document.createElement('div');modal.id='subha-product-image-zoom';modal.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:18px;';modal.innerHTML=`<button type="button" aria-label="Close image" style="position:absolute;right:16px;top:16px;background:#fff;color:#111;border:0;border-radius:50%;width:42px;height:42px;font-size:25px;z-index:2;" onclick="document.getElementById('subha-product-image-zoom').remove()">×</button><div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;"><img id="subha-product-image-zoom-img" style="max-width:100%;max-height:88%;object-fit:contain;touch-action:pinch-zoom;"><div id="subha-product-image-zoom-title" style="color:#fff;text-align:center;font-weight:700;"></div></div>`;
-                modal.addEventListener('click',e=>{if(e.target===modal)modal.remove();});document.body.appendChild(modal);}
-            document.getElementById('subha-product-image-zoom-img').src=src;document.getElementById('subha-product-image-zoom-title').textContent=title||'';
-        }
- 
-        async function loadCustomerRewards() {
-            const panel=document.getElementById('customer-rewards-panel');
-            if (!appCurrentUser || appCurrentUser.isAdmin || !supabaseClient) { if(panel) panel.classList.add('hidden'); return; }
-            if(panel) panel.classList.remove('hidden');
-            const history=document.getElementById('customer-reward-history');
-            if(history) history.textContent='Loading rewards…';
-            const email=String(appCurrentUser.email||'').trim().toLowerCase();
-            const {data,error}=await supabaseClient.from('subha_reward_transactions').select('id,coins,transaction_type,order_id,created_at').eq('customer_email',email).order('created_at',{ascending:false}).limit(50);
-            if(error){ if(history) history.textContent='Rewards are not configured yet. Please ask the store administrator to apply the Rewards SQL setup.'; console.warn('Rewards load failed',error); return; }
-            const rows=data||[]; currentRewardBalance=rows.reduce((sum,r)=>sum+Number(r.coins||0),0);
-            document.getElementById('customer-reward-balance').textContent=currentRewardBalance+' coins';
-            document.getElementById('customer-reward-value').textContent='Worth ₹'+currentRewardBalance+' on your next order';
-            const cartBal=document.getElementById('cart-reward-balance'); if(cartBal) cartBal.textContent=currentRewardBalance+' coins available';
-            if(history) history.innerHTML=rows.length?rows.map(r=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--border-color);"><span>${r.transaction_type==='earned'?'Order delivered reward':r.transaction_type==='redeemed'?'Used on order':'Reward adjustment'}<small class="muted" style="display:block;">${r.created_at?new Date(r.created_at).toLocaleDateString('en-IN'):''} ${r.order_id?'• #'+r.order_id:''}</small></span><strong style="color:${Number(r.coins)>=0?'var(--success)':'var(--danger,#dc2626)'};">${Number(r.coins)>0?'+':''}${Number(r.coins)} coins</strong></div>`).join(''):'No rewards yet. Your first reward will arrive after an order is delivered.';
-            updateCartRewardPreview();
-        }
-        function updateCartRewardPreview(){
-            const input=document.getElementById('reward-coins-use'); if(!input)return;
-            const sub=cart.reduce((sum,i)=>sum+Number(i.price||0)*Number(i.qty||0),0);
-            const coupon=sub*(Number(appliedCouponDiscount)||0)/100;
-            const afterCoupon=Math.max(0,sub-coupon);
-            const requested=Math.max(0,Math.floor(Number(input.value)||0));
-            appliedRewardCoins=Math.min(requested,currentRewardBalance,Math.floor(afterCoupon));
-            const preview=document.getElementById('cart-reward-preview'); if(preview) preview.textContent='Reward discount: ₹'+appliedRewardCoins+' ('+appliedRewardCoins+' coins)';
-            const line=document.getElementById('sum-reward-discount'); if(line) line.textContent='-₹'+appliedRewardCoins.toFixed(2);
-            const total=document.getElementById('sum-total'); if(total) total.textContent='₹'+Math.max(0,afterCoupon-appliedRewardCoins).toFixed(2);
-        }
-        function useAllRewardCoins(){ const input=document.getElementById('reward-coins-use'); if(!input)return; input.value=String(Math.min(currentRewardBalance,Math.floor(cart.reduce((s,i)=>s+i.price*i.qty,0)*(1-(Number(appliedCouponDiscount)||0)/100)))); updateCartRewardPreview(); }
-        async function creditDeliveredOrderRewards(orderId){
-            if(!supabaseClient)return;
-            const {data,error}=await supabaseClient.rpc('subha_credit_order_rewards',{p_order_id:String(orderId)});
-            if(error){console.error('Reward credit failed:',error);showToast('Order delivered, but reward credit needs setup/check: '+error.message,'error');return;}
-            const credited=Number(data?.coins_credited||0);
-            if(credited>0) showToast('🎉 '+credited+' reward coins added to customer account!','success');
-        }
-        async function redeemOrderRewards(orderId,email,coins){
-            if(!coins)return {ok:true};
-            const {data,error}=await supabaseClient.rpc('subha_redeem_order_rewards',{p_order_id:String(orderId),p_customer_email:String(email).toLowerCase(),p_coins:Number(coins)});
-            return error?{ok:false,error}:{ok:true,data};
-        }
- 
-        function applyCoupon() {
-            const code = (document.getElementById('coupon-input')?.value || '').trim().toUpperCase();
-            const singleMatch = storeSettings.coupon_enabled && code === String(storeSettings.coupon_code || '').toUpperCase()
-                ? {code:storeSettings.coupon_code,discount:storeSettings.coupon_discount,enabled:true} : null;
-            const legacyCoupons = Array.isArray(storeSettings.coupons) ? storeSettings.coupons : [];
-            const match = singleMatch || legacyCoupons.find(c => c && c.enabled && String(c.code || '').toUpperCase() === code);
-            if (match) {
-                appliedCouponDiscount = Math.min(90, Math.max(1, Number(match.discount) || 10));
-                showToast(`${appliedCouponDiscount}% coupon ${match.code} applied!`);
-            } else {
-                appliedCouponDiscount = 0;
-                showToast('Invalid or disabled coupon code', 'error');
-            }
-            renderCart();
-            updateCartRewardPreview();
-        }
- 
-        function renderCart() {
-            const totalItems = cart.reduce((acc, i) => acc + i.qty, 0);
-            document.getElementById('nav-cart-count').textContent = totalItems;
- 
-            const wrap = document.getElementById('cart-items-container');
-            const summary = document.getElementById('cart-summary-card');
-            const empty = document.getElementById('cart-empty');
- 
-            if (cart.length === 0) {
-                wrap.innerHTML = '';
-                summary.classList.add('hidden');
-                empty.classList.remove('hidden');
-                return;
-            }
- 
-            empty.classList.add('hidden');
-            summary.classList.remove('hidden');
- 
-            let sub = 0;
-            wrap.innerHTML = cart.map(i => {
-                const line = i.price * i.qty;
-                sub += line;
-                const freeQty = getSubhaOfferFreeQty(i.qty);
-                i.free_qty = freeQty;
-                i.total_qty = Number(i.qty) + freeQty;
-                const prod = products.find(p => p.id === i.id) || {};
-                const isRx = prod.rx || i.rx;
-                const batchTxt = i.batch || prod.batch || '--';
-                const expTxt = formatExpiryDisplay(i.expiry || prod.expiry || '');
-                const maxStock = prod.stock !== undefined ? Number(prod.stock) : '--';
-                return `
-                    <div class="panel-card" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                        <div>
-                            <strong style="font-size:13.5px;">${i.name}</strong>
-                            ${isRx ? `<span class="rx-badge" style="margin-left:5px;">Rx Required</span>` : ''}
-                            <div class="muted">Batch: <strong>${batchTxt}</strong> • Exp: <strong>${expTxt}</strong> • Available: <strong>${maxStock}</strong></div>
-                            <div class="muted">₹${i.price.toFixed(2)} × ${i.qty} paid = <strong>₹${line.toFixed(2)}</strong></div>
-                            ${freeQty > 0 ? `<div class="subha-cart-free-qty">🎁 ${freeQty} FREE unit(s) · You receive ${i.qty + freeQty} total</div>` : ''}
-                        </div>
-                        <div style="display:flex;align-items:center;gap:6px;">
-                            <button class="secondary-btn" style="padding:4px 9px;" onclick="updateCartQty('${i.id}', -1)">-</button>
-                            <strong>${i.qty}</strong>
-                            <button class="secondary-btn" style="padding:4px 9px;" onclick="updateCartQty('${i.id}', 1)">+</button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
- 
-            const discAmt = (sub * appliedCouponDiscount) / 100;
-            updateCartRewardPreview();
-            const finalTotal = Math.max(0, sub - discAmt - appliedRewardCoins);
-            document.getElementById('sum-subtotal').textContent = `₹${sub.toFixed(2)}`;
-            document.getElementById('sum-discount').textContent = `-₹${discAmt.toFixed(2)}`;
-            document.getElementById('sum-total').textContent = `₹${finalTotal.toFixed(2)}`;
-            renderRxPreviewState();
-        }
- 
-        // Customer GPS pin: browser geolocation is requested only after the customer taps the button.
-        let subhaCustomerCoordinates = null;
-        function captureCustomerLocation() {
-            const status=document.getElementById('subha-map-status');
-            const button=document.querySelector('#subha-customer-map-panel .primary-btn');
-            if(!navigator.geolocation){if(status)status.textContent='GPS location is not supported by this browser.';return showToast('GPS is not supported on this device.','error');}
-            if(status)status.textContent='Finding your precise GPS location… Keep location services enabled.';
-            if(button){button.disabled=true;button.innerHTML='<i class="ri-loader-4-line"></i> Locating…';}
-            navigator.geolocation.getCurrentPosition(pos=>{
-                const lat=Number(pos.coords.latitude),lng=Number(pos.coords.longitude),accuracy=Math.round(pos.coords.accuracy||0);
-                subhaCustomerCoordinates={latitude:lat,longitude:lng,accuracy_m:accuracy,captured_at:new Date().toISOString(),source:'device_gps'};
-                const coords=document.getElementById('subha-map-coords');if(coords)coords.textContent=`Pinned: ${lat.toFixed(6)}, ${lng.toFixed(6)} · GPS accuracy approx. ${accuracy} m`;
-                const badge=document.getElementById('subha-gps-badge');if(badge)badge.textContent='✓ Pinned';
-                const frame=document.getElementById('subha-map-preview');if(frame){frame.src=`https://maps.google.com/maps?q=${lat},${lng}&z=17&output=embed`;frame.hidden=false;}
-                if(status)status.textContent='Your GPS pin is ready. Please check the map and make sure the typed delivery address matches this pin.';
-                if(button){button.disabled=false;button.innerHTML='<i class="ri-crosshair-2-line"></i> Update my location';}
-                showToast('Delivery GPS location pinned successfully.','success');
-            },err=>{
-                const messages={1:'Location permission was denied. Allow location access in browser settings and try again.',2:'GPS position is unavailable. Turn on device location and try again.',3:'GPS request timed out. Move near a window and retry.'};
-                if(status)status.textContent=messages[err.code]||'Unable to get GPS location. Please retry.';
-                if(button){button.disabled=false;button.innerHTML='<i class="ri-crosshair-2-line"></i> Try location again';}
-                showToast(messages[err.code]||'Could not get location.','error');
-            },{enableHighAccuracy:true,timeout:25000,maximumAge:0});
-        }
-        function openCustomerGoogleMap(){
-            const address=document.getElementById('chk-address')?.value.trim()||'';
-            const target=subhaCustomerCoordinates?`${subhaCustomerCoordinates.latitude},${subhaCustomerCoordinates.longitude}`:address;
-            if(!target)return showToast('Enter your delivery address or pin your GPS location first.','error');
-            window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(target)}`,'_blank','noopener');
-        }
-        function clearCustomerLocation(){
-            subhaCustomerCoordinates=null;
-            const frame=document.getElementById('subha-map-preview');if(frame){frame.src='about:blank';frame.hidden=true;}
-            const coords=document.getElementById('subha-map-coords');if(coords)coords.textContent='Location pin removed. You can pin again any time.';
-            const badge=document.getElementById('subha-gps-badge');if(badge)badge.textContent='Not pinned';
-            const status=document.getElementById('subha-map-status');if(status)status.textContent='GPS pin removed. Your typed address will still be saved.';
-        }
-
-        async function placeOrder(channel) {
-            const name = document.getElementById('chk-name').value.trim();
-            const phone = document.getElementById('chk-phone').value.trim();
-            const address = document.getElementById('chk-address').value.trim();
- 
-            if (!name || !phone || !address) {
-                return showToast('Please fill Patient Name, Mobile & Delivery Address', 'error');
-            }
- 
-            // 1. Validate live stock availability for every item in cart before placing order
-            for (const cartItem of cart) {
-                const liveProd = products.find(p => p.id === cartItem.id);
-                if (liveProd) {
-                    const currentStock = Number(liveProd.stock) || 0;
-                    if (cartItem.qty > currentStock) {
-                        return showToast(`Insufficient stock for ${cartItem.name}. Available: ${currentStock} units.`, 'error');
-                    }
-                }
-            }
- 
-            // 2. Enforce Rx photo upload if any medicine in cart requires prescription
-            const needsRx = cart.some(item => {
-                const prod = products.find(p => p.id === item.id);
-                return (prod && prod.rx) || item.rx;
-            });
- 
-            if (needsRx && !currentRxImageData) {
-                return showToast('Please upload a Doctor Prescription (Rx) photo for the Rx medicines in your cart!', 'error');
-            }
- 
-            const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
-            updateCartRewardPreview();
-            const rewardCoinsToUse = appCurrentUser && !appCurrentUser.isAdmin ? Math.min(appliedRewardCoins,currentRewardBalance) : 0;
-            const rewardDiscount = rewardCoinsToUse;
-            const total = Math.max(0, sub - (sub * appliedCouponDiscount) / 100 - rewardDiscount);
-            const orderedItemsSnapshot = cart.map(i => ({...i, free_qty:getSubhaOfferFreeQty(i.qty), total_qty:Number(i.qty)+getSubhaOfferFreeQty(i.qty)}));
-            // Open a tab during the original tap so mobile browsers do not block WhatsApp after async saves.
-            const whatsappTab = channel === 'WhatsApp' ? window.open('about:blank', '_blank') : null;
- 
-            if (!supabaseClient) {
-                if (whatsappTab && !whatsappTab.closed) whatsappTab.close();
-                return showToast('Order not submitted: cloud connection is unavailable. Please try again when connected.', 'error');
-            }
- 
-            const orderObj = {
-                id: 'ORD' + Date.now().toString(),
-                customer_email: appCurrentUser?.email || 'guest',
-                customer_name: name,
-                customer_phone: phone,
-                customer_pin: '',
-                address: address,
-                customer_address: address,
-                customer_location: subhaCustomerCoordinates ? {...subhaCustomerCoordinates} : null,
-                latitude: subhaCustomerCoordinates?.latitude ?? null,
-                longitude: subhaCustomerCoordinates?.longitude ?? null,
-                location_accuracy_m: subhaCustomerCoordinates?.accuracy_m ?? null,
-                google_maps_url: subhaCustomerCoordinates ? `https://www.google.com/maps/search/?api=1&query=${subhaCustomerCoordinates.latitude},${subhaCustomerCoordinates.longitude}` : (address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}` : null),
-                payment_mode: 'Cash on Delivery (COD)',
-                items: orderedItemsSnapshot,
-                total: Number(total.toFixed(2)),
-                reward_coins_used: rewardCoinsToUse,
-                reward_discount: Number(rewardDiscount.toFixed(2)),
-                rx_image: currentRxImageData || null,
-                prescription_path: null,
-                prescription_status: currentRxImageData ? 'pending' : 'not_required',
-                payment_status: 'pending',
-                payment_reference: null,
-                status: 'Order Placed',
-                created_at: new Date().toISOString(),
-                created_timestamp: Date.now(),
-                stock_restored: false
-            };
- 
-            // Save to Supabase FIRST. Never show success or deduct stock if this fails.
-            // Keep checkout compatible with the live subha_orders schema. If PostgREST
-            // reports a missing optional column, omit only that column and retry; do not
-            // discard the order or deduct stock before a successful insert.
-            let orderInsertPayload = { ...orderObj };
-            let orderSaveError = null;
-            for (let schemaAttempt = 0; schemaAttempt < 12; schemaAttempt++) {
-                const insertResult = await supabaseClient.from('subha_orders').insert(orderInsertPayload);
-                orderSaveError = insertResult.error || null;
-                if (!orderSaveError) break;
-                const missingColumnMatch = String(orderSaveError.message || '').match(/Could not find the ['"]([^'"]+)['"] column of ['"]subha_orders['"] in the schema cache/i);
-                if (!missingColumnMatch) break;
-                const missingColumn = missingColumnMatch[1];
-                if (!Object.prototype.hasOwnProperty.call(orderInsertPayload, missingColumn)) break;
-                console.warn('Order schema compatibility: omitting unavailable subha_orders column:', missingColumn);
-                delete orderInsertPayload[missingColumn];
-            }
-
-            if (orderSaveError) {
-                console.error('Order insert failed after schema compatibility checks:', orderSaveError);
-                if (whatsappTab && !whatsappTab.closed) whatsappTab.close();
-                return showToast('Order could not be saved. No stock was deducted. ' + (orderSaveError.message || 'Please try again.'), 'error');
-            }
- 
-            if (rewardCoinsToUse > 0) {
-                const redemption = await redeemOrderRewards(orderObj.id, orderObj.customer_email, rewardCoinsToUse);
-                if (!redemption.ok) {
-                    await supabaseClient.from('subha_orders').delete().eq('id', orderObj.id);
-                    if (whatsappTab && !whatsappTab.closed) whatsappTab.close();
-                    return showToast('Order was not completed because reward redemption failed: ' + redemption.error.message, 'error');
-                }
-            }
-            orders.unshift(orderObj);
-            saveStateLocal();
-            renderOrders();
- 
-            const stockResult = await deductInventoryStockForOrder(orderedItemsSnapshot);
- 
-            if (channel === 'WhatsApp') {
-                const lines = orderedItemsSnapshot.map(i => `• ${i.name} [Batch: ${i.batch || 'N/A'}] Paid: ${i.qty}${i.free_qty ? ` + Free: ${i.free_qty} (Total: ${i.total_qty})` : ''} - ₹${(i.price * i.qty).toFixed(2)}`).join('\\n');
-                const rxNote = orderObj.rx_image ? `\\n📄 Prescription: Attached in Store Order #${orderObj.id}` : '';
-                const msg = `New Medicine Order - ${storeSettings.store_name}\\nOrder ID: ${orderObj.id}\\nPatient: ${name}\\nPhone: ${phone}\\nAddress: ${address}\\n\\nItems:\\n${lines}${rxNote}\\n\\nTotal Payable: ₹${total.toFixed(2)}`;
-                const number = String(storeSettings.whatsapp || '918072956113').replace(/[^0-9]/g, '');
-                const waUrl = `https://wa.me/${number}?text=${encodeURIComponent(msg)}`;
-                if (whatsappTab && !whatsappTab.closed) whatsappTab.location.href = waUrl;
-                else window.location.href = waUrl;
-            }
- 
-            clearCart();
-            clearCustomerLocation();
-            if (stockResult.ok) {
-                showToast(`Order #${orderObj.id} saved successfully. Inventory updated.`);
-            } else {
-                showToast(`Order #${orderObj.id} was saved, but stock sync needs admin attention: ${stockResult.errors.join('; ')}`, 'error');
-            }
-        }
- 
-        function viewOrderRxById(orderId) {
-            const ord = orders.find(o => o.id === orderId);
-            if (ord && ord.rx_image) {
-                openRxModal(ord.rx_image);
-            }
-        }
- 
-        async function cancelMyOrder(orderId) {
-            if (!appCurrentUser) return showToast('Please sign in to cancel an order.', 'error');
-            const order = orders.find(o => String(o.id) === String(orderId));
-            if (!order || (order.customer_email || '').toLowerCase() !== (appCurrentUser.email || '').toLowerCase()) {
-                return showToast('Order not found for your account.', 'error');
-            }
-            if (['Delivered', 'Cancelled'].includes(order.status)) return showToast('This order can no longer be cancelled.', 'error');
-            if (!confirm('Cancel this order?')) return;
-            if (!supabaseClient) return showToast('Cloud connection unavailable. Your order was not cancelled.', 'error');
-            const { error } = await supabaseClient.from('subha_orders').update({ status: 'Cancelled' }).eq('id', orderId).eq('customer_email', appCurrentUser.email);
-            if (error) { console.error(error); return showToast('Order cancellation failed: ' + error.message, 'error'); }
-            order.status = 'Cancelled';
-            if (!order.stock_restored) {
-                const restored = await restoreInventoryStockForCancelledOrder(order.items);
-                if (restored.ok) {
-                    const flag = await supabaseClient.from('subha_orders').update({ stock_restored: true }).eq('id', orderId).eq('customer_email', appCurrentUser.email);
-                    if (!flag.error) order.stock_restored = true;
-                    else showToast('Order cancelled and stock restored, but the stock-restored marker failed: ' + flag.error.message, 'error');
-                } else {
-                    showToast('Order cancelled, but stock restoration needs admin attention: ' + restored.error, 'error');
-                }
-            }
-            saveStateLocal();
-            renderOrders();
-            if (order.stock_restored) showToast('Order cancelled successfully. Stock restored.');
-        }
- 
-        function renderOrders() {
-            const custBox = document.getElementById('customer-orders-list');
-            const admBox = document.getElementById('adm-orders-container');
- 
-            const ordersPanel = document.getElementById('customer-orders-panel');
-            if (ordersPanel) ordersPanel.classList.toggle('hidden', !appCurrentUser);
-            const myOrders = appCurrentUser
-                ? orders.filter(o => (o.customer_email || '').toLowerCase() === (appCurrentUser.email || '').toLowerCase())
-                : [];
- 
-            if (!appCurrentUser) {
-                custBox.innerHTML = 'Sign in to securely view your own orders and bills.';
-            } else custBox.innerHTML = myOrders.map(o => `
-                <div style="border:1px solid var(--border-color);border-radius:8px;padding:12px;margin-bottom:8px;">
-                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-                        <strong>#${o.id} -- ₹${Number(o.total).toFixed(2)}</strong>
-                        ${Number(o.reward_coins_used||0)>0?`<small class="muted">Used ${Number(o.reward_coins_used)} reward coins</small>`:''}
-                        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                            ${o.rx_image ? `<button class="secondary-btn" style="padding:4px 8px;font-size:11px;border-color:var(--brand);color:var(--brand);" onclick="viewOrderRxById('${o.id}')"><i class="ri-image-line"></i> View Rx</button>` : ''}
-                            ${o.status !== 'Delivered' && o.status !== 'Cancelled' ? `<button class="danger-btn" style="padding:5px 8px;font-size:11px;" onclick="cancelMyOrder('${o.id}')">Cancel Order</button>` : ''}
-                            ${o.status === 'Delivered' ? `<button class="invoice-btn" onclick="printOrderGSTBill('${o.id}')"><i class="ri-printer-line"></i> GST Bill</button>` : ''}
-                            <span class="promo-badge">${o.status}</span>
-                        </div>
-                    </div>
-                    <div class="muted" style="margin-top:4px;">${(o.items || []).map(i => `${i.name} x${i.qty}`).join(', ')}</div>
-                </div>
-            `).join('') || 'No orders recorded yet.';
- 
-            if (admBox) {
-                const statuses = ['Order Placed','Confirmed','Packed','Out for Delivery','Delivered','Cancelled'];
-                const counts = Object.fromEntries(statuses.map(st => [st, orders.filter(o => (o.status || 'Order Placed') === st).length]));
-                const activeCount = orders.filter(o => !['Delivered','Cancelled'].includes(o.status)).length;
-                const filters = ['Active','All',...statuses];
-                const filterButtons = filters.map(st => {
-                    const count = st === 'Active' ? activeCount : st === 'All' ? orders.length : counts[st];
-                    const selected = adminOrderFilter === st;
-                    return `<button type="button" onclick="setAdminOrderFilter('${st}')" style="border:1px solid ${selected?'var(--brand)':'var(--border-color)'};background:${selected?'var(--brand)':'var(--surface,#fff)'};color:${selected?'#fff':'var(--text-color)'};border-radius:20px;padding:7px 11px;font-size:12px;font-weight:700;white-space:nowrap;">${st} <span style="opacity:.8">(${count})</span></button>`;
-                }).join('');
-                let visibleOrders = [...orders].sort((a,b) => new Date(b.created_at || b.created_timestamp || 0) - new Date(a.created_at || a.created_timestamp || 0));
-                if (adminOrderFilter === 'Active') visibleOrders = visibleOrders.filter(o => !['Delivered','Cancelled'].includes(o.status));
-                else if (adminOrderFilter !== 'All') visibleOrders = visibleOrders.filter(o => (o.status || 'Order Placed') === adminOrderFilter);
-                const orderCards = visibleOrders.map(o => `
-                    <div style="border:1px solid var(--border-color);border-radius:13px;padding:13px;margin:9px 0;background:var(--surface,#fff);box-shadow:0 2px 8px rgba(15,23,42,.045);">
-                        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
-                            <div style="min-width:0;flex:1;">
-                                <strong style="overflow-wrap:anywhere;">#${o.id} · ${o.customer_name || 'Customer'}</strong>
-                                <div class="muted" style="font-size:12px;margin-top:3px;">${o.customer_phone || '-'} · ${o.created_at ? new Date(o.created_at).toLocaleString('en-IN') : '-'}</div>
-                            </div>
-                            <div style="text-align:right;"><strong style="color:var(--brand);font-size:17px;">₹${Number(o.total || 0).toFixed(2)}</strong><div style="font-size:11px;font-weight:700;margin-top:3px;">${o.status || 'Order Placed'}</div></div>
-                        </div>
-                        <div class="muted" style="font-size:12px;margin-top:7px;">${o.customer_address || o.address || 'Address not available'}</div>
-                        ${(o.google_maps_url || o.latitude != null && o.longitude != null || o.customer_location?.latitude != null) ? `<a class="invoice-btn" style="margin-top:7px;text-decoration:none;" target="_blank" rel="noopener" href="${o.google_maps_url || `https://www.google.com/maps/search/?api=1&query=${o.latitude ?? o.customer_location.latitude},${o.longitude ?? o.customer_location.longitude}`}" ><i class="ri-map-pin-line"></i> Open customer pin in Google Maps</a>` : ''}
-                        <div style="font-size:12px;margin-top:7px;line-height:1.5;">${(o.items || []).map(i => `${i.name || 'Item'} × ${i.qty || 1}`).join(' · ')}</div>
-                        <details style="margin-top:8px;"><summary class="order-detail-toggle">View full order details</summary><div class="order-detail-panel" style="margin-top:7px;"><strong>Customer:</strong> ${o.customer_name || '-'}<br><strong>Phone:</strong> ${o.customer_phone || '-'}<br><strong>Email:</strong> ${o.customer_email || '-'}<br><strong>Address:</strong> ${o.customer_address || o.address || '-'}<br>${o.latitude != null && o.longitude != null ? `<strong>GPS:</strong> ${Number(o.latitude).toFixed(6)}, ${Number(o.longitude).toFixed(6)} (±${o.location_accuracy_m || o.customer_location?.accuracy_m || '?'} m)<br>` : ''}<strong>Payment:</strong> ${o.payment_mode || 'Cash on Delivery'} / ${o.payment_status || 'pending'}<hr style="border:0;border-top:1px solid var(--border-color);">${(o.items || []).map(i => `${i.name || 'Item'} — Qty ${i.qty || 1} × ₹${Number(i.price || 0).toFixed(2)}`).join('<br>')}<br><strong>Total: ₹${Number(o.total || 0).toFixed(2)}</strong>${Number(o.reward_coins_used||0)>0?`<br><strong>Reward coins used:</strong> ${Number(o.reward_coins_used)}`:''}</div></details>
-                        <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:10px;">
-                            <select class="sort-select" style="padding:8px;min-width:150px;flex:1;" ${['Delivered','Cancelled'].includes(o.status)?'disabled':''} onchange="updateOrderStatusAdmin('${o.id}', this.value)">
-                                <option value="Order Placed" ${(!o.status || o.status === 'Order Placed')?'selected':''}>Order Placed</option>
-                                <option value="Confirmed" ${o.status === 'Confirmed'?'selected':''}>Confirmed</option>
-                                <option value="Packed" ${o.status === 'Packed'?'selected':''}>Packed</option>
-                                <option value="Out for Delivery" ${o.status === 'Out for Delivery'?'selected':''}>Out for Delivery</option>
-                                <option value="Delivered" ${o.status === 'Delivered'?'selected':''}>Delivered</option>
-                                <option value="Cancelled" ${o.status === 'Cancelled'?'selected':''}>Cancelled</option>
-                            </select>
-                            ${o.rx_image ? `<button class="secondary-btn" style="padding:7px 10px;font-size:12px;" onclick="viewOrderRxById('${o.id}')"><i class="ri-eye-line"></i> View Rx</button>` : ''}
-                            <button class="invoice-btn" onclick="printOrderGSTBill('${o.id}')"><i class="ri-printer-fill"></i> GST Bill</button>
-                        </div>
-                    </div>
-                `).join('');
-                admBox.innerHTML = `
-                    <div style="border:1px solid var(--border-color);border-radius:14px;padding:12px;margin-bottom:12px;background:var(--surface-secondary,#fff7f5);">
-                        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                            <strong><i class="ri-shopping-bag-3-line"></i> Orders · newest first</strong>
-                            <button type="button" class="secondary-btn" onclick="pullFromSupabaseSQL()" style="padding:7px 11px;font-size:12px;"><i class="ri-refresh-line"></i> Refresh orders</button>
-                        </div>
-                        <div style="display:flex;gap:7px;overflow-x:auto;padding:11px 0 2px;">${filterButtons}</div>
-                        <div class="muted" style="font-size:12px;">Showing ${visibleOrders.length} of ${orders.length} orders</div>
-                    </div>
-                    ${orderCards || '<div class="muted" style="padding:20px;text-align:center;border:1px dashed var(--border-color);border-radius:12px;">No orders in this section.</div>'}
-                `;
-            }
-        }
- 
-        let adminOrderFilter = 'Active';
-        function setAdminOrderFilter(filter) {
-            adminOrderFilter = filter;
-            renderOrders();
-            const box = document.getElementById('adm-orders-container');
-            if (box) box.scrollIntoView({behavior:'smooth',block:'start'});
-        }
- 
-        function toggleWishlist(id) {
-            if (wishlist.includes(id)) wishlist = wishlist.filter(x => x !== id);
-            else wishlist.push(id);
-            saveStateLocal();
-            renderStoreProducts();
-            renderWishlist();
-        }
- 
-        function renderWishlist() {
-            const list = products.filter(p => wishlist.includes(p.id));
-            const grid = document.getElementById('wishlist-grid');
-            const empty = document.getElementById('wishlist-empty');
-            if (list.length === 0) {
-                grid.innerHTML = '';
-                empty.classList.remove('hidden');
-            } else {
-                empty.classList.add('hidden');
-                grid.innerHTML = list.map(createProductCardHTML).join('');
-            }
-        }
- 
-        /* =========================================================================
-           11. ADVANCED HEALTH TOOLS (BMI, HYDRATION, BP, DOSE REMINDER)
-        ========================================================================= */
-        function calculateBMI() {
-            const w = parseFloat(document.getElementById('bmi-weight').value);
-            const hCm = parseFloat(document.getElementById('bmi-height').value);
-            const res = document.getElementById('bmi-result');
-            if (!w || !hCm) return (res.textContent = 'Please enter valid weight and height.');
- 
-            const hM = hCm / 100;
-            const bmi = w / (hM * hM);
-            const minIdeal = (18.5 * hM * hM).toFixed(1);
-            const maxIdeal = (24.9 * hM * hM).toFixed(1);
- 
-            let status = 'Normal Healthy Weight';
-            let color = '#16a34a';
-            if (bmi < 18.5) { status = 'Underweight'; color = '#d97706'; }
-            else if (bmi >= 25 && bmi < 30) { status = 'Overweight'; color = '#ea580c'; }
-            else if (bmi >= 30) { status = 'Obese Category'; color = '#dc2626'; }
- 
-            res.innerHTML = `Your BMI: <strong style="color:${color};font-size:14px;">${bmi.toFixed(1)} (${status})</strong><br>Ideal Weight Range for ${hCm}cm: <strong>${minIdeal} kg – ${maxIdeal} kg</strong>`;
-        }
- 
-        function calculateWater() {
-            const w = parseFloat(document.getElementById('water-weight').value);
-            const factor = parseFloat(document.getElementById('water-activity').value);
-            const res = document.getElementById('water-result');
-            if (!w) return (res.textContent = 'Please enter your body weight.');
-            const liters = ((w * factor) / 1000).toFixed(2);
-            const glasses = Math.round((w * factor) / 250);
-            res.innerHTML = `Recommended Daily Water Intake: <strong style="color:#0284c7;">${liters} Liters / day</strong> (approx. ${glasses} glasses).`;
-        }
- 
-        function checkBloodPressure() {
-            const sys = parseInt(document.getElementById('bp-sys').value);
-            const dia = parseInt(document.getElementById('bp-dia').value);
-            const res = document.getElementById('bp-result');
-            if (!sys || !dia) return (res.textContent = 'Enter both Systolic and Diastolic readings.');
- 
-            let cat = 'Normal BP';
-            let col = '#16a34a';
-            if (sys >= 140 || dia >= 90) { cat = 'High BP (Stage 2 Hypertension) -- Consult Doctor'; col = '#dc2626'; }
-            else if (sys >= 130 || dia >= 80) { cat = 'Elevated / Stage 1 Hypertension'; col = '#ea580c'; }
-            else if (sys < 90 || dia < 60) { cat = 'Low Blood Pressure (Hypotension)'; col = '#d97706'; }
- 
-            res.innerHTML = `Reading: <strong>${sys}/${dia} mmHg</strong> → <span style="color:${col};font-weight:800;">${cat}</span>`;
-        }
- 
-        const SUBHA_REMINDER_LANGUAGES = {
-            'ta-IN': { label:'Tamil', greeting:'வணக்கம்', brand:'சுபா மெடிக்கல் நினைவூட்டுகிறது', action:'தயவுசெய்து', suffix:'மருந்தை இப்போது எடுத்துக்கொள்ளுங்கள்.' , notice:'தயவுசெய்து உங்கள் மருந்தை எடுத்துக்கொள்ளுங்கள்.'},
-            'en-IN': { label:'English', greeting:'Hello', brand:'Subha Medical reminds you', action:'Please take', suffix:'now.', notice:'Please take your medicine now.'},
-            'hi-IN': { label:'Hindi', greeting:'नमस्ते', brand:'सुभा मेडिकल आपको याद दिलाता है', action:'कृपया', suffix:'दवा अभी लें।', notice:'कृपया अभी अपनी दवा लें।'},
-            'te-IN': { label:'Telugu', greeting:'నమస్కారం', brand:'సుభా మెడికల్ గుర్తు చేస్తోంది', action:'దయచేసి', suffix:'మందును ఇప్పుడు తీసుకోండి.', notice:'దయచేసి మీ మందును ఇప్పుడు తీసుకోండి.'},
-            'ml-IN': { label:'Malayalam', greeting:'നമസ്കാരം', brand:'സുഭ മെഡിക്കൽ ഓർമ്മിപ്പിക്കുന്നു', action:'ദയവായി', suffix:'മരുന്ന് ഇപ്പോൾ കഴിക്കുക.', notice:'ദയവായി നിങ്ങളുടെ മരുന്ന് ഇപ്പോൾ കഴിക്കുക.'},
-            'kn-IN': { label:'Kannada', greeting:'ನಮಸ್ಕಾರ', brand:'ಸುಭಾ ಮೆಡಿಕಲ್ ನೆನಪಿಸುತ್ತದೆ', action:'ದಯವಿಟ್ಟು', suffix:'ಔಷಧಿಯನ್ನು ಈಗ ತೆಗೆದುಕೊಳ್ಳಿ.', notice:'ದಯವಿಟ್ಟು ನಿಮ್ಮ ಔಷಧಿಯನ್ನು ಈಗ ತೆಗೆದುಕೊಳ್ಳಿ.'},
-            'bn-IN': { label:'Bengali', greeting:'নমস্কার', brand:'শুভা মেডিকেল মনে করিয়ে দিচ্ছে', action:'অনুগ্রহ করে', suffix:'ওষুধটি এখনই খান।', notice:'অনুগ্রহ করে এখনই আপনার ওষুধ খান।'},
-            'mr-IN': { label:'Marathi', greeting:'नमस्कार', brand:'सुभा मेडिकल आठवण करून देत आहे', action:'कृपया', suffix:'औषध आत्ताच घ्या.', notice:'कृपया आपले औषध आत्ताच घ्या.'},
-            'gu-IN': { label:'Gujarati', greeting:'નમસ્તે', brand:'સુભા મેડિકલ યાદ અપાવે છે', action:'કૃપા કરીને', suffix:'દવા હમણાં લો.', notice:'કૃપા કરીને તમારી દવા હમણાં લો.'},
-            'pa-IN': { label:'Punjabi', greeting:'ਸਤ ਸ੍ਰੀ ਅਕਾਲ', brand:'ਸੁਭਾ ਮੈਡੀਕਲ ਯਾਦ ਕਰਵਾ ਰਿਹਾ ਹੈ', action:'ਕਿਰਪਾ ਕਰਕੇ', suffix:'ਦਵਾਈ ਹੁਣ ਲਓ।', notice:'ਕਿਰਪਾ ਕਰਕੇ ਆਪਣੀ ਦਵਾਈ ਹੁਣ ਲਓ।'}
-        };
-        let subhaReminderAlarmTimer = null;
- 
-        async function enableTamilReminderAlerts() {
-            try {
-                if ('Notification' in window && Notification.permission === 'default') await Notification.requestPermission();
-                if ('speechSynthesis' in window) {
-                    window.speechSynthesis.cancel();
-                    const lang = document.getElementById('rem-language')?.value || 'ta-IN';
-                    const testUtterance = new SpeechSynthesisUtterance('Subha Medical');
-                    testUtterance.lang = lang; testUtterance.volume = 0;
-                    window.speechSynthesis.speak(testUtterance);
-                }
-                const selected = SUBHA_REMINDER_LANGUAGES[document.getElementById('rem-language')?.value || 'ta-IN']?.label || 'selected language';
-                showToast(`${selected} reminder voice and notifications enabled. Keep this website open.`, 'success');
-            } catch (err) {
-                console.warn('Reminder permission/audio setup:', err);
-                showToast('Voice setup could not be completed. Please allow notifications and sound in Brave settings.', 'error');
-            }
-        }
- 
-        function playSubhaReminderAlert(reminder) {
-            const lang = SUBHA_REMINDER_LANGUAGES[reminder.language] ? reminder.language : 'ta-IN';
-            const words = SUBHA_REMINDER_LANGUAGES[lang];
-            const customerName = String(reminder.customerName || appCurrentUser?.name || (lang === 'ta-IN' ? 'வாடிக்கையாளர்' : 'Customer')).trim();
-            const medicineName = String(reminder.name || (lang === 'ta-IN' ? 'மருந்து' : 'medicine')).trim();
-            const spokenMessage = `${words.greeting} ${customerName}. ${words.brand}. ${words.action} ${medicineName} ${words.suffix}`;
-            try { if ('vibrate' in navigator) navigator.vibrate([500, 250, 500]); } catch (_) {}
-            try {
-                if ('Notification' in window && Notification.permission === 'granted') {
-                    const notice = new Notification('Subha Medical – Medicine Reminder', {
-                        body: `${customerName} – ${medicineName}: ${words.notice}`,
-                        tag: `subha-dose-${reminder.id}-${new Date().toISOString().slice(0,10)}`,
-                        renotify: false
-                    });
-                    notice.onclick = () => { window.focus(); notice.close(); };
-                }
-            } catch (err) { console.warn('Notification display unavailable:', err); }
-            try {
-                if ('speechSynthesis' in window) {
-                    window.speechSynthesis.cancel();
-                    const voices = window.speechSynthesis.getVoices();
-                    const langPrefix = lang.split('-')[0].toLowerCase();
-                    const voice = voices.find(v => String(v.lang || '').toLowerCase() === lang.toLowerCase()) || voices.find(v => String(v.lang || '').toLowerCase().startsWith(langPrefix));
-                    let repetition = 0;
-                    const speakNext = () => {
-                        if (repetition >= 3) return;
-                        const utterance = new SpeechSynthesisUtterance(spokenMessage);
-                        utterance.lang = lang; utterance.rate = 0.88; utterance.pitch = 1; utterance.volume = 1;
-                        if (voice) utterance.voice = voice;
-                        utterance.onend = () => { repetition += 1; if (repetition < 3) window.setTimeout(speakNext, 900); };
-                        utterance.onerror = () => { repetition = 3; };
-                        window.speechSynthesis.speak(utterance);
-                    };
-                    speakNext();
-                }
-            } catch (err) { console.warn('Reminder voice playback unavailable:', err); }
-            showToast(`${words.label} medicine reminder: ${medicineName}`, 'success');
-        }
- 
-        function checkSubhaDoseReminders() {
-            const now = new Date();
-            const hhmm = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
-            const today = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
-            let changed = false;
-            reminders.forEach(reminder => {
-                if (reminder.time === hhmm && reminder.lastFiredDate !== today) {
-                    reminder.lastFiredDate = today;
-                    changed = true;
-                    playSubhaReminderAlert(reminder);
-                }
-            });
-            if (changed) localStorage.setItem('subha_reminders', JSON.stringify(reminders));
-        }
- 
-        function startSubhaDoseReminderChecker() {
-            if (subhaReminderAlarmTimer) clearInterval(subhaReminderAlarmTimer);
-            checkSubhaDoseReminders();
-            subhaReminderAlarmTimer = window.setInterval(checkSubhaDoseReminders, 15000);
-        }
- 
-        function addDoseReminder() {
-            const name = document.getElementById('rem-name').value.trim();
-            const time = document.getElementById('rem-time').value;
-            if (!name || !time) return showToast('Enter medicine name and time', 'error');
-            const language = document.getElementById('rem-language')?.value || 'ta-IN';
-            reminders.push({ id: Date.now(), name, time, language, customerName: appCurrentUser?.name || '', lastFiredDate: '' });
-            localStorage.setItem('subha_reminders', JSON.stringify(reminders));
-            document.getElementById('rem-name').value = '';
-            renderReminders();
-            enableTamilReminderAlerts();
-            showToast('Daily dose reminder saved!');
-        }
- 
-        function renderReminders() {
-            const box = document.getElementById('reminders-list');
-            if (!box) return;
-            box.innerHTML = reminders.map(r => `
-                <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border-color);gap:8px;">
-                    <span>⏰ <strong>${r.time}</strong> · ${SUBHA_REMINDER_LANGUAGES[r.language]?.label || 'Tamil'} -- ${String(r.name).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[ch]))}</span>
-                    <button type="button" style="color:var(--danger);background:transparent;border:0;cursor:pointer;" onclick="removeDoseReminder(${Number(r.id)})">Remove</button>
-                </div>
-            `).join('') || '<span class="muted">No active reminders set.</span>';
-        }
- 
-        function removeDoseReminder(id) {
-            reminders = reminders.filter(item => Number(item.id) !== Number(id));
-            localStorage.setItem('subha_reminders', JSON.stringify(reminders));
-            renderReminders();
-        }
- 
-        /* =========================================================================
-           12. NAVIGATION & HELPERS
-        ========================================================================= */
-        function switchView(view) {
-            if (view !== 'home') exitSearchFocusMode();
-            document.body.classList.toggle('admin-view', view === 'admin');
-            if (view === 'admin' && (!appCurrentUser || !appCurrentUser.isAdmin)) {
-                showToast('Sign in with your Admin Email first to open Admin Panel', 'error');
-                view = 'account';
-            }
- 
-            ['home', 'tools', 'wishlist', 'cart', 'account', 'admin'].forEach(v => {
-                const el = document.getElementById(`view-${v}`);
-                if (el) el.classList.toggle('hidden', v !== view);
-                const btn = document.getElementById(`bnav-${v}`);
-                if (btn) btn.classList.toggle('active', v === view);
-            });
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
- 
-        function openAdminTab(tabId, btnEl) {
-            const target=document.getElementById(tabId);
-            const wasOpen=target && !target.classList.contains('hidden') && btnEl?.classList.contains('active');
-            document.querySelectorAll('.admin-tab-pane').forEach(p => p.classList.add('hidden'));
-            document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
-            if(!wasOpen && target){target.classList.remove('hidden');btnEl?.classList.add('active');}
-        }
- 
-        function copyCouponCode() {
-            const code = String(storeSettings.coupon_code || '').toUpperCase();
-            if (!storeSettings.coupon_enabled || !code) return showToast('No active coupon right now.', 'error');
-            navigator.clipboard?.writeText(code);
-            showToast(`Coupon ${code} copied to clipboard!`);
-        }
- 
-        function openDirectWhatsApp() {
-            try {
-                const configured = (storeSettings && storeSettings.whatsapp) || '918072956113';
-                const number = String(configured).replace(/[^0-9]/g, '');
-                if (!number || number.length < 10) {
-                    showToast('WhatsApp number is not configured correctly. Please contact the store.', 'error');
-                    return;
-                }
-                const message = 'Hello Subha Medical, I need assistance ordering medicines.';
-                const waUrl = 'https://wa.me/' + number + '?text=' + encodeURIComponent(message);
-                // Direct navigation from the tap works better on mobile than opening a delayed popup.
-                window.location.assign(waUrl);
-            } catch (err) {
-                console.error('WhatsApp launch failed:', err);
-                showToast('Could not open WhatsApp. Please check your internet connection.', 'error');
-            }
-        }
- 
-        function renderAll() {
-            renderCategories();
-            renderStoreProducts();
-            renderCart();
-            renderWishlist();
-            renderReminders();
-            updateUserAuthUI();
-        }
- 
-        function showPasswordRecoveryPanel() {
-            document.getElementById('password-recovery-box')?.classList.remove('hidden');
-            switchView('account');
-            showToast('Recovery link verified. Enter and save your new password below.', 'success');
-        }
- 
-        window.addEventListener('DOMContentLoaded', () => {
-            // Surface Supabase callback errors instead of leaving a blank/404-looking screen.
-            const authParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
-            const callbackError = authParams.get('error_description') || authParams.get('error');
-            if (callbackError) {
-                console.error('Supabase auth callback error:', callbackError);
-                setTimeout(() => showToast('Email link error: ' + callbackError.replace(/\+/g, ' '), 'error'), 500);
-            }
-            // Supabase returns recovery tokens in the URL hash.
-            if (window.location.hash.includes('type=recovery')) {
-                document.getElementById('password-recovery-box')?.classList.remove('hidden');
-                switchView('account');
-            }
-            applyStoreBranding();
-            renderAll();
-            startSubhaDoseReminderChecker();
-            initSupabase().then(() => {
-                if (supabaseClient?.auth?.onAuthStateChange) {
-                    supabaseClient.auth.onAuthStateChange((event, session) => {
-                        if (event === 'PASSWORD_RECOVERY' && session) showPasswordRecoveryPanel();
-                        if (event === 'SIGNED_IN' && session?.user) {
-                            if (window.location.hash.includes('access_token=') && !window.location.hash.includes('type=recovery')) {
-                                setTimeout(() => showToast('Email confirmed or sign-in completed. You are signed in.', 'success'), 300);
-                            }
-                            appCurrentUser = { id: session.user.id, name: session.user.user_metadata?.name || session.user.user_metadata?.full_name || (session.user.email || session.user.phone || '').split('@')[0], email: (session.user.email || '').toLowerCase(), phone: session.user.phone || '', isAdmin: session.user.id === ADMIN_USER_ID };
-                            localStorage.setItem('subha_user', JSON.stringify(appCurrentUser));
-                            updateUserAuthUI();
-                            setupSubhaOrderRealtime();
-                            setTimeout(() => pullFromSupabaseSQL(), 0);
-                        }
-                    });
-                }
-            });
-            // Refresh only the order list in the background. Re-fetching the entire
-            // catalogue/settings every 30 seconds caused the product grid to rebuild
-            // and appear to blink on customer screens.
-            window.setInterval(async () => {
-                if (!supabaseClient || document.visibilityState === 'hidden' || !appCurrentUser?.id) return;
-                try {
-                    let q = supabaseClient.from('subha_orders').select('*').order('created_at', { ascending: false });
-                    if (!appCurrentUser.isAdmin) q = q.eq('customer_email', appCurrentUser.email || '');
-                    const result = await q;
-                    if (result.error) { console.warn('Background order refresh failed:', result.error); return; }
-                    orders = result.data || [];
-                    localStorage.setItem('subha_orders', JSON.stringify(orders));
-                    renderOrders();
-                } catch (err) { console.warn('Background order refresh failed:', err); }
-            }, 30000);
-        });
-    </script>
- 
-<!-- SUBHA PREMIUM VISUAL FX LAYER: visual-only enhancement; existing app logic and layout retained -->
-<style id="subha-premium-visual-fx">
-/* Stable visual polish: no fixed animated layers, blur filters, or scroll-time repaint loops. */
-:root{--subha-fx-ease:cubic-bezier(.2,.75,.25,1)}
-html{scroll-behavior:smooth}
-.p-card,.cat-card,.panel-card,.quick-action-btn,.coupon-strip,.promo-banner-card{
-  transition:box-shadow .22s ease,border-color .22s ease;
-}
-.p-card,.cat-card,.panel-card{backface-visibility:visible}
-@media(hover:hover) and (pointer:fine){
- .p-card:hover,.cat-card:hover,.panel-card:hover,.quick-action-btn:hover{
-   box-shadow:0 12px 28px rgba(15,23,42,.11);
-   border-color:rgba(13,148,136,.25);
- }
- .p-card img,.cat-card img,.promo-banner-card img{transition:transform .35s ease}
- .p-card:hover img,.cat-card:hover img,.promo-banner-card:hover img{transform:scale(1.025)}
-}
-button:focus-visible,a:focus-visible{outline:3px solid rgba(13,148,136,.45);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
-</style>
-
-
-<style id="subha-customer-engagement-polish">
-@keyframes subhaSparkle{0%,100%{transform:translateY(0) rotate(0);opacity:.55}50%{transform:translateY(-8px) rotate(12deg);opacity:1}}
-@keyframes subhaPopupIn{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
-@keyframes subhaGlow{0%,100%{box-shadow:0 8px 24px rgba(201,31,69,.12)}50%{box-shadow:0 12px 32px rgba(201,31,69,.25)}}
-.subha-welcome-card{position:fixed;z-index:10001;left:14px;right:14px;bottom:82px;max-width:440px;margin:auto;padding:17px 18px;border-radius:20px;background:linear-gradient(130deg,#fff 0%,#fff1f4 58%,#eef8ff 100%);color:#263044;border:1px solid rgba(201,31,69,.18);box-shadow:0 18px 55px rgba(15,23,42,.22);animation:subhaPopupIn .4s ease both}
-.subha-welcome-card .subha-pop-close{float:right;border:0;background:#fce4e9;border-radius:50%;width:30px;height:30px;font-size:18px}
-.subha-welcome-card .subha-pop-icon{font-size:28px;display:inline-block;animation:subhaSparkle 2s infinite}
-.subha-welcome-card h3{margin:7px 0 4px;font-size:17px;color:#a51c42}
-.subha-welcome-card p{margin:4px 0;font-size:12px;line-height:1.55}
-.subha-welcome-card button.subha-pop-action{margin-top:10px;border:0;border-radius:11px;background:linear-gradient(100deg,#c91f45,#f36b7e);color:#fff;padding:10px 15px;font-weight:800}
-.subha-location-hint{font-size:11px;color:#64748b;margin:5px 0 0}
-.subha-image-placeholder{display:flex;align-items:center;justify-content:center;flex-direction:column;color:#9aa4b2;font-size:12px;gap:5px}
-.p-card .p-img-box img{transition:transform .5s ease,filter .4s ease}
-.p-card:hover .p-img-box img{transform:scale(1.07);filter:saturate(1.08)}
-@media(prefers-reduced-motion:reduce){.subha-welcome-card,.subha-welcome-card *{animation:none!important}}
-</style>
-<script id="subha-customer-engagement-patch">
-(function(){
-  const $=id=>document.getElementById(id);
-  function popup(title,message,actionLabel,action){
-    document.getElementById('subha-engagement-popup')?.remove();
-    const el=document.createElement('section');el.id='subha-engagement-popup';el.className='subha-welcome-card';
-    el.innerHTML=`<button class="subha-pop-close" aria-label="Close">×</button><span class="subha-pop-icon">✨</span><h3>${title}</h3><p>${message}</p>${actionLabel?`<button class="subha-pop-action">${actionLabel}</button>`:''}`;
-    el.querySelector('.subha-pop-close').onclick=()=>el.remove();
-    if(actionLabel)el.querySelector('.subha-pop-action').onclick=()=>{el.remove();action&&action();};
-    document.body.appendChild(el);
-    setTimeout(()=>{if(el.isConnected){el.classList.add('subha-popup-out');setTimeout(()=>el.remove(),180);}},2000);
-  }
-  function showTamilWelcome(){
-    const now=new Date(),key='subha_tamil_greeting_'+now.toLocaleDateString('en-CA');
-    if(sessionStorage.getItem(key))return;
-    sessionStorage.setItem(key,'1');
-    const h=now.getHours(),g=h<12?'காலை வணக்கம்':h<16?'மதிய வணக்கம்':h<19?'மாலை வணக்கம்':'இனிய இரவு வணக்கம்';
-    const name=(window.appCurrentUser&&appCurrentUser.name)?appCurrentUser.name.split(' ')[0]:'நண்பரே';
-    setTimeout(()=>popup(`🌸 ${g}, ${name}!`,'Subha Medical-க்கு வரவேற்கிறோம். ஆரோக்கியமாக இருங்கள்!','சரி',null),2000);
-  }
-  function remindCart(){
-    if(!Array.isArray(window.cart)||!cart.length)return;
-    const count=cart.reduce((n,x)=>n+(Number(x.qty)||1),0);
-    setTimeout(()=>popup('🛒 உங்கள் கார்ட்டில் பொருட்கள் காத்திருக்கின்றன',`${count} பொருள்(கள்) உங்கள் கார்ட்டில் உள்ளன. தேவையானால் அளவைச் சரிபார்த்து ஆர்டரைத் தொடருங்கள்.`,`கார்ட்டைப் பார்க்க`,()=>{if(typeof switchView==='function')switchView('cart');}),3600);
-  }
-  async function reverseGeocode(lat,lng){
-    const status=$('subha-map-status'),address=$('chk-address');
-    try{
-      if(status)status.textContent='உங்கள் முகவரியை கண்டறிகிறோம்…';
-      const url=`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}&accept-language=ta,en`;
-      const res=await fetch(url,{headers:{'Accept':'application/json'}});
-      if(!res.ok)throw new Error('Address lookup unavailable');
-      const data=await res.json(),a=data.address||{};
-      const parts=[a.house_number,a.road||a.pedestrian||a.neighbourhood,a.suburb||a.village||a.town||a.city,a.district,a.state,a.postcode].filter(Boolean);
-      const found=parts.join(', ')||data.display_name||'';
-      if(address&&found){address.value=found;address.dispatchEvent(new Event('input',{bubbles:true}));if(status)status.textContent='முகவரி தானாக நிரப்பப்பட்டது. Door No / Landmark சரிபார்த்து உறுதிசெய்யவும்.';}
-      else if(status)status.textContent='முகவரி கிடைக்கவில்லை. தயவுசெய்து முகவரியை கைமுறையாக உள்ளிடவும்.';
-    }catch(e){if(status)status.textContent='தானியங்கி முகவரி கிடைக்கவில்லை. உங்கள் முகவரியை கைமுறையாக உள்ளிடவும்.';}
-  }
-  // Enhance the existing GPS success flow without replacing its map/pin handling.
-  const oldCapture=window.captureCustomerLocation;
-  if(typeof oldCapture==='function'){
-    window.captureCustomerLocation=function(){
-      const original= navigator.geolocation?.getCurrentPosition;
-      if(!original)return oldCapture();
-      // Existing function obtains the GPS pin; watch the coordinate object shortly after it completes.
-      oldCapture();
-      let tries=0;const timer=setInterval(()=>{tries++;if(typeof subhaCustomerCoordinates!=='undefined'&&subhaCustomerCoordinates){clearInterval(timer);reverseGeocode(subhaCustomerCoordinates.latitude,subhaCustomerCoordinates.longitude);}if(tries>30)clearInterval(timer);},250);
-    };
-  }
-  // Give the checkout address a clear hint that GPS can fill it; retain manual editing.
-  const addr=$('chk-address');
-  if(addr&&!$('subha-address-help')){
-    const hint=document.createElement('div');hint.id='subha-address-help';hint.className='subha-location-hint';hint.textContent='📍 GPS location pin செய்தால் கிடைக்கும் முகவரி இங்கே தானாக நிரப்பப்படும். தயவுசெய்து சரிபார்க்கவும்.';
-    addr.insertAdjacentElement('afterend',hint);
-  }
-  // Friendly Tamil status toast for live customer order changes.
-  const oldToast=window.showToast;
-  if(typeof oldToast==='function'&&!window.__subhaToastWrapped){
-    window.showToast=function(msg,type){
-      let out=String(msg||'');
-      out=out.replace(/Your Subha Medical order #(.+?) is now (.+?)\./g,'உங்கள் ஆர்டர் #$1 இப்போது $2 நிலையில் உள்ளது.');
-      return oldToast(out,type);
-    };
-    window.__subhaToastWrapped=true;
-  }
-  document.addEventListener('DOMContentLoaded',()=>{showTamilWelcome();remindCart();});
-  if(document.readyState!=='loading'){showTamilWelcome();remindCart();}
-})();
-</script>
-
-
-
-<style id="subha-scroll-stability-and-offer-polish">
-/* Stable mobile scrolling: remove continuously repainting fixed layers, blur and scroll-time transforms. */
-html{scroll-behavior:auto!important}
-body{background-attachment:scroll!important;isolation:auto!important}
-body:before,body:after{animation:none!important;display:none!important}
-.navbar,.bottom-nav,.modal-content,.modal-box,.auth-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-.p-card,.cat-card,.panel-card,.quick-action-btn,.coupon-strip,.promo-banner-card,.product-card,.category-card{transform:none!important;backface-visibility:visible!important;transition:box-shadow .18s ease,border-color .18s ease!important}
-.p-card,.cat-card,.panel-card,.quick-action-btn,.coupon-strip,.promo-banner-card{animation:none!important}
-.p-card:nth-child(n),.cat-card:nth-child(n){animation:none!important}
-.p-card:hover,.cat-card:hover,.panel-card:hover,.quick-action-btn:hover{transform:none!important}
-.p-card:after,.cat-card:after,.panel-card:after,.promo-banner-card:before{display:none!important}
-.p-card .p-img-box img,.p-card img,.cat-card img,.promo-banner-card img{transition:none!important;transform:none!important;filter:none!important}
-.subha-fx-reveal,.subha-fx-reveal.subha-fx-visible{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
-#subha-visual-progress{height:2px;box-shadow:none;transition:none!important}
-.subha-welcome-card{animation:subhaPopupIn .22s ease both}
-.subha-welcome-card.subha-popup-out{opacity:0;transform:translateY(8px);transition:opacity .18s ease,transform .18s ease}
-.subha-special-offer-strip{display:flex;align-items:center;gap:11px;margin:9px 12px;padding:13px 14px;border:1px solid #f5b6c4;border-radius:15px;background:linear-gradient(110deg,#fff0f4,#fff8ed 62%,#f0f9ff);box-shadow:0 5px 16px rgba(190,24,93,.08);color:#831843}
-.subha-special-offer-strip.hidden{display:none!important}
-.subha-offer-gift{font-size:27px;line-height:1}
-.subha-special-offer-strip strong{display:block;font-size:14px;font-weight:900}
-.subha-special-offer-strip small{display:block;margin-top:3px;color:#6b7280;font-size:11px}
-.subha-offer-tag{margin-left:auto;padding:5px 8px;border-radius:999px;background:#be123c;color:white;font-size:9px;font-weight:900;letter-spacing:.5px}
-@media(prefers-reduced-motion:reduce){.subha-welcome-card{animation:none!important}}
-</style>
-\n</body>
-</html>
+[Showing 4525 of 5509 lines. The Edit tab has the whole file.]
