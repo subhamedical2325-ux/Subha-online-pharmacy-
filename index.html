@@ -1339,8 +1339,52 @@ body.admin-view #view-admin button:active { transform: scale(.97); }
           body.search-focus-mode .navbar .search-bar { min-height:46px !important; padding:0 9px !important; }
         }
 
+
+/* Subha Medical: product-level offers and subtle seasonal ambience */
+.subha-product-offer-fields{animation:subhaOfferReveal .24s ease both}
+@keyframes subhaOfferReveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.subha-product-offer-badge{display:inline-flex;align-items:center;gap:3px;margin:4px 3px 0 0;padding:4px 7px;border-radius:7px;background:linear-gradient(110deg,#fff0c2,#ffe0a6);color:#854d0e;border:1px solid #f4c66b;font-size:10px;font-weight:900;box-shadow:0 2px 8px rgba(180,83,9,.12)}
+.festival-theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.festival-theme-btn{border:1px solid var(--border-color);border-radius:12px;background:var(--card-bg);color:var(--text-main);padding:10px 8px;font-weight:800;cursor:pointer;transition:box-shadow .2s ease,border-color .2s ease,background .2s ease}
+.festival-theme-btn:active{transform:scale(.98)}
+body[data-festival-theme="pongal"]{background-image:radial-gradient(ellipse at 4% 8%,rgba(245,158,11,.13),transparent 35%),radial-gradient(ellipse at 96% 12%,rgba(22,163,74,.10),transparent 34%),var(--bg-image)}
+body[data-festival-theme="diwali"],body[data-festival-theme="deepavali"]{background-image:radial-gradient(ellipse at 8% 6%,rgba(245,158,11,.16),transparent 28%),radial-gradient(ellipse at 92% 8%,rgba(249,115,22,.13),transparent 30%),var(--bg-image)}
+body[data-festival-theme="christmas"]{background-image:radial-gradient(ellipse at 6% 8%,rgba(22,163,74,.13),transparent 30%),radial-gradient(ellipse at 94% 8%,rgba(220,38,38,.12),transparent 30%),var(--bg-image)}
+body[data-festival-theme="newyear"]{background-image:radial-gradient(ellipse at 12% 5%,rgba(99,102,241,.13),transparent 30%),radial-gradient(ellipse at 90% 8%,rgba(217,70,239,.12),transparent 30%),var(--bg-image)}
+@media(max-width:520px){.festival-theme-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.subha-product-offer-editor{padding:11px!important}}
+@media(prefers-reduced-motion:reduce){.subha-product-offer-fields,.festival-theme-btn{animation:none!important;transition:none!important}}
+
 </style>
- </head>
+ <style>
+
+/* FESTIVAL THEME FIX: overrides the earlier global body background !important rule. */
+body[data-festival-theme="none"] {
+  background: radial-gradient(ellipse at 8% 12%,rgba(255,225,233,.55),transparent 32%),radial-gradient(ellipse at 92% 34%,rgba(219,234,254,.48),transparent 30%),#f7f8fb !important;
+}
+body[data-festival-theme="pongal"] {
+  background: radial-gradient(ellipse at 8% 12%,rgba(245,158,11,.24),transparent 34%),radial-gradient(ellipse at 92% 20%,rgba(22,163,74,.20),transparent 34%),radial-gradient(ellipse at 50% 100%,rgba(251,191,36,.12),transparent 45%),#fffaf0 !important;
+}
+body[data-festival-theme="diwali"],body[data-festival-theme="deepavali"] {
+  background: radial-gradient(ellipse at 8% 8%,rgba(251,191,36,.28),transparent 30%),radial-gradient(ellipse at 92% 18%,rgba(249,115,22,.22),transparent 32%),radial-gradient(ellipse at 50% 100%,rgba(147,51,234,.13),transparent 46%),#fff9ed !important;
+}
+body[data-festival-theme="christmas"] {
+  background: radial-gradient(ellipse at 8% 8%,rgba(22,163,74,.20),transparent 32%),radial-gradient(ellipse at 92% 14%,rgba(220,38,38,.20),transparent 32%),radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.9),transparent 48%),#f5fbf7 !important;
+}
+body[data-festival-theme="newyear"] {
+  background: radial-gradient(ellipse at 8% 8%,rgba(99,102,241,.22),transparent 32%),radial-gradient(ellipse at 92% 14%,rgba(217,70,239,.18),transparent 32%),radial-gradient(ellipse at 50% 100%,rgba(245,158,11,.13),transparent 48%),#f8f7ff !important;
+}
+.festival-theme-btn { position:relative; overflow:hidden; isolation:isolate; }
+.festival-theme-btn::after { content:""; position:absolute; inset:-80% auto -80% -35%; width:24%; transform:rotate(22deg); background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent); transition:left .65s ease; z-index:-1; }
+.festival-theme-btn:hover::after { left:125%; }
+.festival-theme-btn:focus-visible { outline:3px solid rgba(20,184,166,.35); outline-offset:2px; }
+.p-card { border:1px solid rgba(148,163,184,.20); box-shadow:0 8px 24px rgba(15,23,42,.055); transition:box-shadow .25s ease,border-color .25s ease !important; }
+.p-card:hover { box-shadow:0 14px 32px rgba(15,23,42,.11) !important; border-color:rgba(37,99,235,.24) !important; }
+.subha-product-offer-badge { animation:subhaOfferGlow 3s ease-in-out infinite; }
+@keyframes subhaOfferGlow { 0%,100%{box-shadow:0 2px 8px rgba(180,83,9,.10)} 50%{box-shadow:0 3px 14px rgba(180,83,9,.24)} }
+@media(prefers-reduced-motion:reduce){.subha-product-offer-badge{animation:none!important}.festival-theme-btn::after{transition:none!important}}
+
+</style>
+</head>
  <body>
   <!-- Toast Notifications -->
   <div id="login-heart-overlay" aria-hidden="true">
@@ -1769,6 +1813,16 @@ body.admin-view #view-admin button:active { transform: scale(.97); }
       <div style="margin-top:10px;">
        <label class="form-label">Other-language search names (Tamil, Hindi, English, etc.)</label> <input type="text" id="adm-prod-search-keywords" class="form-control" placeholder="Example: பாராசிட்டமால், पैरासिटामोल, paracetamol, fever tablet"> <small class="muted">Separate names with commas. Customers can find this medicine using any of these names or voice search.</small>
       </div>
+      <div class="subha-product-offer-editor" style="margin-top:14px;padding:14px;border:1px solid rgba(37,99,235,.18);border-radius:16px;background:linear-gradient(135deg,rgba(37,99,235,.055),rgba(20,184,166,.06));">
+       <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px;"><span style="font-size:22px;">🎁</span><strong>Optional offer for this product</strong><span class="muted" style="font-size:11px;">(only this item)</span></div>
+       <label style="display:flex;align-items:center;gap:9px;margin:8px 0;font-weight:700;"><input type="checkbox" id="adm-prod-offer-enabled" onchange="toggleProductOfferEditor()"> Enable offer for this medicine</label>
+       <div id="adm-prod-offer-fields" class="subha-product-offer-fields" style="display:none;grid-template-columns:1fr 1fr;gap:10px;">
+        <div><label class="form-label">Buy quantity</label><input type="number" id="adm-prod-offer-buy" class="form-control" min="1" max="999" value="1"></div>
+        <div><label class="form-label">Free quantity</label><input type="number" id="adm-prod-offer-free" class="form-control" min="1" max="999" value="1"></div>
+        <div style="grid-column:1/-1;"><label class="form-label">Offer message shown to customers</label><input type="text" id="adm-prod-offer-note" class="form-control" maxlength="90" value="Buy 1 Get 1 Free" placeholder="Example: Buy 10 Get 1 Free"></div>
+       </div>
+       <small class="muted">Example: Buy 1 Get 1 Free or Buy 10 Get 1 Free. This is a product-level offer label; it does not automatically change cart prices or quantities.</small>
+      </div>
       <div style="display: flex; gap: 18px; margin-top: 12px; font-size: 12.5px; font-weight: 700;">
        <label><input type="checkbox" id="adm-prod-rx"> Requires Prescription (Rx)</label> <label><input type="checkbox" id="adm-prod-featured" checked> Featured Priority</label>
       </div>
@@ -1840,6 +1894,19 @@ body.admin-view #view-admin button:active { transform: scale(.97); }
        <button class="swatch-btn" onclick="updateThemeSettings('#2563eb', false)"><span class="swatch-dot" style="background:#2563eb;"></span> Clinical Royal Blue</button>
        <button class="swatch-btn" onclick="updateThemeSettings('#16a34a', false)"><span class="swatch-dot" style="background:#16a34a;"></span> Herbal Emerald</button>
        <button class="swatch-btn" onclick="updateThemeSettings('#ff6f61', true)"><span class="swatch-dot" style="background:#0f172a;"></span> Night Dark Mode</button>
+      </div>
+      <div class="festival-theme-panel" style="margin:16px 0;padding:14px;border:1px solid var(--border-color);border-radius:16px;background:var(--card-bg);">
+       <h4 style="margin:0 0 6px;">🎉 Festival Background Themes</h4>
+       <p class="muted" style="margin:0 0 10px;font-size:12px;">Choose a seasonal background for the customer storefront. The product cards, prices and medicine details remain unchanged.</p>
+       <div class="festival-theme-grid">
+        <button type="button" class="festival-theme-btn" onclick="saveFestivalTheme('none')">✨ Classic</button>
+        <button type="button" class="festival-theme-btn" onclick="saveFestivalTheme('pongal')">🌾 Pongal</button>
+        <button type="button" class="festival-theme-btn" onclick="saveFestivalTheme('diwali')">🪔 Diwali</button>
+        <button type="button" class="festival-theme-btn" onclick="saveFestivalTheme('christmas')">🎄 Christmas</button>
+        <button type="button" class="festival-theme-btn" onclick="saveFestivalTheme('deepavali')">🪔 Deepavali Lights</button>
+        <button type="button" class="festival-theme-btn" onclick="saveFestivalTheme('newyear')">🎊 New Year</button>
+       </div>
+       <div id="festival-theme-status" class="muted" style="font-size:12px;margin-top:8px;">Current theme: Classic</div>
       </div>
       <button type="button" class="secondary-btn" style="margin-top:8px;" onclick="saveThemeOnly()"><i class="ri-save-line"></i> Save Theme Settings</button>
       <hr style="border: none; border-top: 1px solid var(--border-color); margin: 16px 0;">
@@ -2078,7 +2145,7 @@ body.admin-view #view-admin button:active { transform: scale(.97); }
             promo_title: 'Your Trusted Neighbourhood Healthcare Partner',
             promo_sub: 'பெருமாநல்லூர் – குன்னத்தூர் சாலை, வள்ளிபுரம், திருப்பூர் - 638103',
             coupon_enabled: false, coupon_code: 'SUBHA10', coupon_discount: 10,
-            special_offer_enabled: false, special_offer_type: 'buy_get', special_offer_buy_qty: 1, special_offer_free_qty: 1, special_offer_note: 'Buy 1 Get 1 Free'
+            special_offer_enabled: false, special_offer_type: 'buy_get', special_offer_buy_qty: 1, special_offer_free_qty: 1, special_offer_note: 'Buy 1 Get 1 Free', festival_theme: 'none'
         }));
  
         function formatExpiryDisplay(expStr) {
@@ -2229,7 +2296,7 @@ body.admin-view #view-admin button:active { transform: scale(.97); }
         // Only these columns are written to the public store-settings table.
         // Never send admin_pin or other local-only fields to Supabase.
         function cloudSettingsPayload() {
-            const allowed = ['store_name','whatsapp','address','gstin','dl_no','gst_rate','admin_email','theme_color','dark_mode','bg_image','logo_image','promo_image','promo_video','promo_title','promo_sub','coupon_enabled','coupon_code','coupon_discount','coupons','special_offer_enabled','special_offer_type','special_offer_buy_qty','special_offer_free_qty','special_offer_note'];
+            const allowed = ['store_name','whatsapp','address','gstin','dl_no','gst_rate','admin_email','theme_color','dark_mode','bg_image','logo_image','promo_image','promo_video','promo_title','promo_sub','coupon_enabled','coupon_code','coupon_discount','coupons','special_offer_enabled','special_offer_type','special_offer_buy_qty','special_offer_free_qty','special_offer_note','festival_theme'];
             const payload = { id: 1, whatsapp: '918072956113' };
             allowed.forEach(key => { if (Object.prototype.hasOwnProperty.call(storeSettings, key)) payload[key] = storeSettings[key]; });
             return payload;
@@ -3007,6 +3074,7 @@ body.admin-view #view-admin .primary-btn{border-radius:11px;background:linear-gr
         }
  
         function applyStoreBranding() {
+            applyFestivalTheme();
             document.documentElement.style.setProperty('--brand', storeSettings.theme_color || '#ff6f61');
             document.body.classList.toggle('dark-mode', !!storeSettings.dark_mode);
             document.documentElement.style.setProperty(
@@ -3189,6 +3257,7 @@ body.admin-view #view-admin .primary-btn{border-radius:11px;background:linear-gr
                     <div class="badge-top-left">
                         ${disc > 0 ? `<span class="discount-badge">${disc}% OFF</span>` : ''}
                         ${p.rx ? `<span class="rx-badge">Rx Required</span>` : ''}
+                        ${p.product_offer_enabled ? `<span class="subha-product-offer-badge">🎁 ${String(p.product_offer_note || `Buy ${p.product_offer_buy_qty||1} Get ${p.product_offer_free_qty||1} Free`).replace(/</g,'&lt;').replace(/>/g,'&gt;')}</span>` : ''}
                     </div>
                     <button class="wish-icon ${wished ? 'active' : ''}" onclick="toggleWishlist('${p.id}')">
                         <i class="${wished ? 'ri-heart-3-fill' : 'ri-heart-3-line'}"></i>
@@ -4095,11 +4164,19 @@ body.admin-view #view-admin .primary-btn{border-radius:11px;background:linear-gr
             const rx=document.getElementById('adm-prod-rx').checked;
             const featured=document.getElementById('adm-prod-featured').checked;
             const gallery=images.length?images:(existingProduct?.images||(image?[image]:[]));
-            const item={id,name,salt,generic_name:salt,brand,manufacturer:brand,uses,usage:uses,indications:uses,description:uses,category,category_name:category,...(selectedCategoryRecord?.id?{category_id:selectedCategoryRecord.id}:{}),batch,batch_number:batch,expiry,expiry_date:expiry,mrp:mrp||price,price,selling_price:price,stock,image,image_url:image,images:gallery,video,video_url:video,search_keywords:searchKeywords,rx,featured,updated_at:new Date().toISOString()};
+            const productOfferEnabled=!!document.getElementById('adm-prod-offer-enabled')?.checked;
+            const productOfferBuy=Math.max(1,Math.min(999,Number(document.getElementById('adm-prod-offer-buy')?.value)||1));
+            const productOfferFree=Math.max(1,Math.min(999,Number(document.getElementById('adm-prod-offer-free')?.value)||1));
+            const productOfferNote=String(document.getElementById('adm-prod-offer-note')?.value||`Buy ${productOfferBuy} Get ${productOfferFree} Free`).trim().slice(0,90);
+            const item={id,name,salt,generic_name:salt,brand,manufacturer:brand,uses,usage:uses,indications:uses,description:uses,category,category_name:category,...(selectedCategoryRecord?.id?{category_id:selectedCategoryRecord.id}:{}),batch,batch_number:batch,expiry,expiry_date:expiry,mrp:mrp||price,price,selling_price:price,stock,image,image_url:image,images:gallery,video,video_url:video,search_keywords:searchKeywords,rx,featured,product_offer_enabled:productOfferEnabled,product_offer_buy_qty:productOfferBuy,product_offer_free_qty:productOfferFree,product_offer_note:productOfferEnabled?(productOfferNote||`Buy ${productOfferBuy} Get ${productOfferFree} Free`):'',updated_at:new Date().toISOString()};
             updateProductUploadProgress(82,'Saving medicine and stock','Sending product details to the database…',1);
             if(supabaseClient){
                 const result=await upsertWithSchemaFallback('subha_products',item);
                 if(result.error){console.error('Supabase product save failed:',result.error);updateProductUploadProgress(0,'Save failed',result.error.message||'Database rejected the product.',1);throw new Error('Cloud save failed. Your form is still available. '+(result.error.message||'Check product table permissions.'));}
+                if(productOfferEnabled && !result.savedFields?.includes('product_offer_enabled')){
+                    updateProductUploadProgress(0,'Offer columns missing','Run the product-offer SQL in Supabase, then save again.',1);
+                    throw new Error('Product offer was NOT saved because the Supabase product-offer columns are missing. Run the SQL provided with this update, then save again. Your medicine form has been kept.');
+                }
             }
             updateProductUploadProgress(94,'Checking saved product','Confirming the product is present in the inventory…',2);
             let verified=false;
@@ -4145,6 +4222,11 @@ body.admin-view #view-admin .primary-btn{border-radius:11px;background:linear-gr
             renderAdminProductImagePreview(editGallery);
             document.getElementById('adm-prod-rx').checked = !!p.rx;
             document.getElementById('adm-prod-featured').checked = !!p.featured;
+            const offerOn=document.getElementById('adm-prod-offer-enabled');if(offerOn)offerOn.checked=!!p.product_offer_enabled;
+            const offerBuy=document.getElementById('adm-prod-offer-buy');if(offerBuy)offerBuy.value=p.product_offer_buy_qty||1;
+            const offerFree=document.getElementById('adm-prod-offer-free');if(offerFree)offerFree.value=p.product_offer_free_qty||1;
+            const offerNote=document.getElementById('adm-prod-offer-note');if(offerNote)offerNote.value=p.product_offer_note||`Buy ${p.product_offer_buy_qty||1} Get ${p.product_offer_free_qty||1} Free`;
+            toggleProductOfferEditor();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
  
@@ -4169,6 +4251,11 @@ body.admin-view #view-admin .primary-btn{border-radius:11px;background:linear-gr
             if (photoPreview) photoPreview.innerHTML = '';
             document.getElementById('adm-prod-rx').checked = false;
             document.getElementById('adm-prod-featured').checked = true;
+            const offerOn=document.getElementById('adm-prod-offer-enabled');if(offerOn)offerOn.checked=false;
+            const offerBuy=document.getElementById('adm-prod-offer-buy');if(offerBuy)offerBuy.value=1;
+            const offerFree=document.getElementById('adm-prod-offer-free');if(offerFree)offerFree.value=1;
+            const offerNote=document.getElementById('adm-prod-offer-note');if(offerNote)offerNote.value='Buy 1 Get 1 Free';
+            toggleProductOfferEditor();
         }
  
         async function saveCategoryAdmin() {
@@ -4261,6 +4348,38 @@ body.admin-view #view-admin .primary-btn{border-radius:11px;background:linear-gr
             }
         }
  
+        function toggleProductOfferEditor(){
+            const enabled=!!document.getElementById('adm-prod-offer-enabled')?.checked;
+            const fields=document.getElementById('adm-prod-offer-fields');
+            if(fields)fields.style.display=enabled?'grid':'none';
+        }
+
+        async function saveFestivalTheme(theme){
+            const allowed=['none','pongal','diwali','christmas','deepavali','newyear'];
+            if(!allowed.includes(theme))return;
+            const previous=storeSettings.festival_theme||'none';
+            storeSettings.festival_theme=theme;
+            applyFestivalTheme();
+            if(supabaseClient && appCurrentUser?.isAdmin){
+                const result=await upsertWithSchemaFallback('subha_settings',cloudSettingsPayload());
+                if(result.error || !result.savedFields?.includes('festival_theme')){
+                    storeSettings.festival_theme=previous;applyFestivalTheme();
+                    return showToast('Festival theme could not be saved to cloud. Run the festival_theme SQL column update and try again.','error');
+                }
+            }
+            saveStateLocal();
+            const status=document.getElementById('festival-theme-status');
+            if(status)status.textContent='Current theme: '+({none:'Classic',pongal:'Pongal',diwali:'Diwali',christmas:'Christmas',deepavali:'Deepavali Lights',newyear:'New Year'}[theme]);
+            showToast('Festival theme applied.','success');
+        }
+
+        function applyFestivalTheme(){
+            const theme=storeSettings.festival_theme||'none';
+            document.body.dataset.festivalTheme=theme;
+            const status=document.getElementById('festival-theme-status');
+            if(status)status.textContent='Current theme: '+({none:'Classic',pongal:'Pongal',diwali:'Diwali',christmas:'Christmas',deepavali:'Deepavali Lights',newyear:'New Year'}[theme]||'Classic');
+        }
+
         async function updateThemeSettings(color, dark) {
             storeSettings.theme_color = color;
             storeSettings.dark_mode = dark;
@@ -5421,5 +5540,31 @@ body:before,body:after{animation:none!important;display:none!important}
 .subha-offer-tag{margin-left:auto;padding:5px 8px;border-radius:999px;background:#be123c;color:white;font-size:9px;font-weight:900;letter-spacing:.5px}
 @media(prefers-reduced-motion:reduce){.subha-welcome-card{animation:none!important}}
 </style>
+
+<style id="subha-moving-festival-graphics">
+#subha-moving-fx{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:strict}
+#subha-moving-fx .fx-orb{position:absolute;width:clamp(54px,10vw,120px);height:clamp(54px,10vw,120px);border-radius:50%;opacity:.14;background:radial-gradient(circle at 35% 30%,#fff 0 5%,var(--fx-a,#f59e0b) 35%,transparent 72%);animation:subhaOrbDrift var(--dur,18s) ease-in-out infinite alternate;will-change:transform}
+#subha-moving-fx .fx-symbol{position:absolute;left:var(--x);top:var(--y);font-size:clamp(17px,3vw,29px);opacity:.24;filter:drop-shadow(0 3px 5px rgba(0,0,0,.12));animation:subhaSymbolFloat var(--dur,12s) ease-in-out infinite;animation-delay:var(--delay,0s);will-change:transform}
+#subha-moving-fx .fx-ring{position:absolute;width:clamp(70px,13vw,150px);aspect-ratio:1;border:2px solid var(--fx-b,#eab308);border-radius:50%;opacity:.12;animation:subhaRingDrift 22s linear infinite;will-change:transform}
+body>main.container-max{position:relative;z-index:1}
+body[data-festival-theme="pongal"]{--fx-a:#e7a21a;--fx-b:#d97706}
+body[data-festival-theme="diwali"],body[data-festival-theme="deepavali"]{--fx-a:#f59e0b;--fx-b:#f97316}
+body[data-festival-theme="christmas"]{--fx-a:#16a34a;--fx-b:#dc2626}
+body[data-festival-theme="newyear"]{--fx-a:#8b5cf6;--fx-b:#0ea5e9}
+@keyframes subhaOrbDrift{0%{transform:translate3d(-8px,0,0) scale(.88)}50%{transform:translate3d(22px,-26px,0) scale(1.08)}100%{transform:translate3d(-12px,18px,0) scale(.96)}}
+@keyframes subhaSymbolFloat{0%,100%{transform:translate3d(0,0,0) rotate(-9deg)}50%{transform:translate3d(13px,-25px,0) rotate(13deg)}}
+@keyframes subhaRingDrift{0%{transform:translate3d(0,0,0) rotate(0) scale(.85)}50%{transform:translate3d(22px,-18px,0) rotate(180deg) scale(1.08)}100%{transform:translate3d(0,0,0) rotate(360deg) scale(.85)}}
+@media(prefers-reduced-motion:reduce){#subha-moving-fx .fx-orb,#subha-moving-fx .fx-symbol,#subha-moving-fx .fx-ring{animation:none!important}}
+</style>
+<script id="subha-moving-festival-graphics-js">
+(()=>{
+ const themes={none:['✦','✧','❋','✦','◇','✧','❈','✦'],pongal:['🌾','☀️','🪁','🌼','🏺','🌾','✨','🌻'],diwali:['🪔','✨','✦','🪷','🪔','✧','🎇','✨'],deepavali:['🪔','🪔','✨','🌟','🪷','✦','🎆','🪔'],christmas:['❄️','🎄','⭐','🎁','❄️','🔔','✨','🎄'],newyear:['🎉','✨','🎊','⭐','🥳','✦','🎆','🎉']};
+ let layer;
+ function render(){if(!layer)return;layer.querySelectorAll('.fx-symbol').forEach(n=>n.remove());const items=themes[document.body.dataset.festivalTheme||'none']||themes.none;items.forEach((symbol,i)=>{const el=document.createElement('span');el.className='fx-symbol';el.textContent=symbol;el.style.setProperty('--x',(5+(i*13)%89)+'%');el.style.setProperty('--y',(12+(i*19)%76)+'%');el.style.setProperty('--dur',(10+(i%4)*3)+'s');el.style.setProperty('--delay',(-i*1.25)+'s');layer.appendChild(el);});}
+ function start(){if(layer||!document.body)return;layer=document.createElement('div');layer.id='subha-moving-fx';layer.setAttribute('aria-hidden','true');for(let i=0;i<3;i++){const orb=document.createElement('i');orb.className='fx-orb';orb.style.left=(8+i*36)+'%';orb.style.top=(13+(i%2)*48)+'%';orb.style.setProperty('--dur',(17+i*5)+'s');layer.appendChild(orb);}const ring=document.createElement('i');ring.className='fx-ring';ring.style.left='72%';ring.style.top='26%';layer.appendChild(ring);document.body.prepend(layer);render();new MutationObserver(render).observe(document.body,{attributes:true,attributeFilter:['data-festival-theme']});}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+</script>
+
 \n</body>
 </html>
